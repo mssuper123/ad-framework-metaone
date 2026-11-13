@@ -14468,7 +14468,7 @@ let _campPrefAosIds = [];
 let _campPrefApkIds = [];
 /** 表单内区域、分区域单价与素材附件的临时状态 */
 let _campDraft = { regions: [], regionUnitPrices: {}, regionEventUnitPrices: {}, regionPriceRows: [], materials: [], campaignEvents: [], extraEvents: [] };
-let _campFormState = { variantsExpanded: false, budgetActiveTab: 'budget', paramVariants: {}, clickLinksByAppId: {}, links: {}, linkParamsExpanded: {}, linkActiveTab: 'click', activeClickLinkKey: '' };
+let _campFormState = { variantsExpanded: false, budgetActiveTab: 'budget', paramVariants: {}, clickLinksByAppId: {}, impLinksByAppId: {}, links: {}, linkParamsExpanded: {}, linkActiveTab: 'click', activeClickLinkKey: '', activeImpLinkKey: '' };
 
 const CAMP_MMP_OPTS = ['AppsFlyer', 'Adjust', 'Kochava'];
 /** Campaign 表单中「全部包」选项的值 */
@@ -15014,6 +15014,7 @@ function campNormalizeCampaign(c) {
     c.linkCtvUrl = c.linkCtvUrl || '';
   }
   campMigrateCampaignAppFields(c);
+  campMigrateImpLinksByAppId(c);
   if (!c.capPeriod) c.capPeriod = 'day';
   if (!Array.isArray(c.extraEvents)) c.extraEvents = [];
   c.extraEvents = c.extraEvents.map(campNormalizeExtraEvent);
@@ -17074,7 +17075,7 @@ function buildCampaignFormInner(d) {
   const req = formOutbound ? '' : '<span class="req">*</span>';
   const linkHint = formOutbound
     ? '<div style="font-size:11px;color:#86909c;margin:0 0 8px">外放 Campaign 链接选填，填写后可在详情与列表中展示</div>'
-    : '<div style="font-size:11px;color:#86909c;margin:0 0 8px">点击链接按 App ID 分别填写；展示链接与 CTV 链接为 Campaign 级配置（各一条）</div>';
+    : '<div style="font-size:11px;color:#86909c;margin:0 0 8px">点击链接与展示链接均按 App ID 分别填写；CTV 链接为 Campaign 级配置</div>';
   const btSet = new Set((copy.budgetTypes || []).map(x => String(x).toUpperCase()));
   const paySel = copy.payType || 'CPI';
   const btCheck = (v) => `<label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" name="camp_budgetTypes" value="${v}" ${btSet.has(v) ? 'checked' : ''}> ${v}</label>`;
@@ -18212,7 +18213,7 @@ function offerGetLinkSlotUrl(camp, placementType, role) {
     return (camp.linkClickUrl || camp.linkUrl || '').trim();
   }
   if (role === 'imp') {
-    if (pt === 'VTA') return (camp.linkImpUrl || '').trim();
+    if (pt === 'VTA') return campResolveImpLinkFromCampaign(camp);
     if (pt === 'CTV') return (camp.linkCtvUrl || '').trim();
   }
   if (role === 'ctv') return (camp.linkCtvUrl || '').trim();
@@ -18234,7 +18235,7 @@ function offerResolveLinksFromCampaign(camp, placementType, selections) {
   if (pt === 'CTA') {
     linkClickUrl = baseClick;
   } else if (pt === 'VTA') {
-    linkImpUrl = (camp.linkImpUrl || '').trim();
+    linkImpUrl = campResolveImpLinkFromCampaign(camp, linkKey);
     linkClickUrl = baseClick;
   } else if (pt === 'CTV') {
     linkImpUrl = (camp.linkCtvUrl || '').trim();
@@ -18265,7 +18266,7 @@ function offerResolveLinksFromCampaign(camp, placementType, selections) {
 function campGetLinkRoleUrl(camp, role) {
   if (!camp) return '';
   if (role === 'click') return (camp.linkClickUrl || camp.linkUrl || '').trim();
-  if (role === 'imp') return (camp.linkImpUrl || '').trim();
+  if (role === 'imp') return campResolveImpLinkFromCampaign(camp);
   if (role === 'ctv') return (camp.linkCtvUrl || '').trim();
   return '';
 }
@@ -18398,7 +18399,7 @@ function campGetLinksForConsistencyCheck() {
     : Object.values(_campFormState.clickLinksByAppId || {}).find(u => String(u || '').trim());
   return {
     click: campEnsureLinkSlot('click', campLinkSlotFromUrl(clickUrl || '')),
-    imp: campEnsureLinkSlot('imp', _campFormState.links?.imp || {}),
+    imp: campEnsureLinkSlot('imp', campLinkSlotFromUrl((_campFormState.impLinksByAppId || {})[_campFormState.activeImpLinkKey] || '')),
     ctv: campEnsureLinkSlot('ctv', _campFormState.links?.ctv || {}),
   };
 }
@@ -18415,7 +18416,13 @@ function campRemoveSharedParamFromAllRoles(key) {
     campSyncLinkSlot(slot);
     _campFormState.clickLinksByAppId[linkKey] = slot.url;
   });
-  ['imp', 'ctv'].forEach(role => {
+  Object.keys(_campFormState.impLinksByAppId || {}).forEach(linkKey => {
+    const slot = campEnsureLinkSlot('imp', campLinkSlotFromUrl(_campFormState.impLinksByAppId[linkKey] || ''));
+    slot.params = (slot.params || []).filter(p => String(p.key || '').trim() !== k);
+    campSyncLinkSlot(slot);
+    _campFormState.impLinksByAppId[linkKey] = slot.url;
+  });
+  ['ctv'].forEach(role => {
     const slot = campEnsureLinkSlot(role, _campFormState.links?.[role]);
     slot.params = (slot.params || []).filter(p => String(p.key || '').trim() !== k);
     campSyncLinkSlot(slot);
@@ -18481,7 +18488,7 @@ function campRenderLinkConsistencyHint() {
   const el = document.getElementById('campLinkConsistencyHint');
   if (!el) return;
   if (!err) {
-    el.innerHTML = '<span style="color:#86909c">点击链接按 App ID 分别配置；展示/CTV 为 Campaign 级各一条。公共参数在三种链接间应保持一致。</span>';
+    el.innerHTML = '<span style="color:#86909c">点击链接与展示链接均按 App ID 分别配置；CTV 为 Campaign 级配置。公共参数在三种链接间应保持一致。</span>';
     el.className = 'camp-link-consistency-hint';
     return;
   }
@@ -18495,7 +18502,9 @@ function campListLinkSummary(c) {
   const n = Object.values(c.clickLinksByAppId || {}).filter(u => String(u || '').trim()).length;
   if (n > 1) parts.push(`${n} 条点击`);
   else if (n === 1 || (c.linkClickUrl || c.linkUrl || '').trim()) parts.push('点击');
-  if ((c.linkImpUrl || '').trim()) parts.push('展示');
+  const impN = Object.values(c.impLinksByAppId || {}).filter(u => String(u || '').trim()).length;
+  if (impN > 1) parts.push(`${impN} 条展示`);
+  else if (impN === 1 || (c.linkImpUrl || '').trim()) parts.push('展示');
   if ((c.linkCtvUrl || '').trim()) parts.push('CTV');
   return parts.join('·');
 }
@@ -18572,7 +18581,7 @@ function campFormatCampaignDetailHtml(c) {
       ${grid([
         g('MMP', campEsc(c.mmp || '—')),
         g('点击链接', campFormatClickLinksDetailHtml(c)),
-        g('展示链接', campFormatDetailLink(c.linkImpUrl)),
+        g('展示链接', campFormatImpLinksDetailHtml(c)),
         g('CTV 链接', campFormatDetailLink(c.linkCtvUrl)),
         g('多值参数', campFormatLinkParamVariantsHtml(c)),
       ])}
@@ -18784,7 +18793,7 @@ function offerCampaignHasRequiredLinks(camp, placementType) {
   const hasClick = Object.values(camp.clickLinksByAppId || {}).some(u => String(u || '').trim())
     || !!(camp.linkClickUrl || camp.linkUrl || '').trim();
   if (pt === 'CTA') return hasClick;
-  if (pt === 'VTA') return !!(camp.linkImpUrl || '').trim();
+  if (pt === 'VTA') return Object.values(camp.impLinksByAppId || {}).some(u => String(u || '').trim()) || !!(camp.linkImpUrl || '').trim();
   if (pt === 'CTV') return !!(camp.linkCtvUrl || '').trim();
   return false;
 }
@@ -21839,12 +21848,48 @@ function campMigrateClickLinksByAppId(c) {
   if (!c.linkClickUrl) c.linkClickUrl = legacy;
 }
 
+/** 展示链接与点击链接一样按端与 App ID 保存；历史单条展示链接自动补到已选 App。 */
+function campMigrateImpLinksByAppId(c) {
+  if (!c || typeof c !== 'object') return;
+  if (!c.impLinksByAppId || typeof c.impLinksByAppId !== 'object') c.impLinksByAppId = {};
+  Object.keys(c.impLinksByAppId).forEach(k => {
+    c.impLinksByAppId[k] = String(c.impLinksByAppId[k] || '').trim();
+  });
+  const hasAny = Object.values(c.impLinksByAppId).some(Boolean);
+  const legacy = String(c.linkImpUrl || '').trim();
+  if (hasAny || !legacy) return;
+  const app = c.appParentId
+    ? (typeof appMgmtList !== 'undefined' ? appMgmtList : []).find(x => x.id === c.appParentId) || null
+    : (typeof appMgmtList !== 'undefined' ? appMgmtList : []).find(x => x.name === c.appName) || null;
+  const perm = ['ios_only', 'aos_only', 'apk_only', 'dual'].includes(c.permissionScope) ? c.permissionScope : 'dual';
+  const seed = platform => {
+    const ids = platform === 'ios' ? c.iosAppIds : platform === 'aos' ? c.aosAppIds : c.apkAppIds;
+    const resolved = campResolveIdPoolSelection(app, platform, ids);
+    const selected = campIdPoolIsAll(resolved)
+      ? campBuildDeploymentIdOptions(app, platform).map(o => o.id)
+      : resolved.filter(id => id !== CAMP_APP_ID_ALL);
+    selected.forEach(id => { c.impLinksByAppId[campClickLinkKey(platform, id)] = legacy; });
+  };
+  if (perm === 'dual' || perm === 'ios_only') seed('ios');
+  if (perm === 'dual' || perm === 'aos_only') seed('aos');
+  if (perm === 'apk_only' || perm === 'dual' || perm === 'aos_only') seed('apk');
+  if (!Object.keys(c.impLinksByAppId).length) c.impLinksByAppId.legacy = legacy;
+}
+
 function campResolveClickLinkFromCampaign(camp, linkKey) {
   if (!camp) return '';
   campNormalizeCampaign(camp);
   const map = camp.clickLinksByAppId || {};
   if (linkKey && map[linkKey]) return String(map[linkKey]).trim();
   return (camp.linkClickUrl || camp.linkUrl || '').trim();
+}
+
+function campResolveImpLinkFromCampaign(camp, linkKey) {
+  if (!camp) return '';
+  campNormalizeCampaign(camp);
+  const map = camp.impLinksByAppId || {};
+  if (linkKey && map[linkKey]) return String(map[linkKey]).trim();
+  return String(camp.linkImpUrl || '').trim();
 }
 
 function offerResolveRunConfigAppLinkKey(runConfig) {
@@ -21870,6 +21915,18 @@ function campFormatClickLinksDetailHtml(c) {
   }
   const legacy = (c.linkClickUrl || c.linkUrl || '').trim();
   return legacy ? campFormatDetailLink(legacy) : '—';
+}
+
+function campFormatImpLinksDetailHtml(c) {
+  campNormalizeCampaign(c);
+  const map = c.impLinksByAppId || {};
+  const keys = Object.keys(map).filter(k => map[k]);
+  if (keys.length) return keys.sort().map(k => {
+    const idx = k.indexOf(':'); const plat = idx >= 0 ? k.slice(0, idx) : ''; const appId = idx >= 0 ? k.slice(idx + 1) : k;
+    const platLabel = plat === 'ios' ? 'iOS' : plat === 'aos' ? 'AOS' : plat === 'apk' ? 'APK' : plat;
+    return `<div style="margin-bottom:10px"><div style="color:#86909c;font-size:11px;margin-bottom:4px">${campEsc(platLabel)} · <span class="mono">${campEsc(appId)}</span></div>${campFormatDetailLink(map[k])}</div>`;
+  }).join('');
+  return campFormatDetailLink(c.linkImpUrl);
 }
 
 function campRefreshLinksSectionIfMounted() {
@@ -21977,6 +22034,7 @@ function campInitLinksFromCampaign(c) {
   campNormalizeCampaign(c);
   const copy = c || {};
   _campFormState.clickLinksByAppId = { ...(copy.clickLinksByAppId || {}) };
+  _campFormState.impLinksByAppId = { ...(copy.impLinksByAppId || {}) };
   _campFormState.links = {
     imp: campEnsureLinkSlot('imp', campLinkSlotFromUrl(copy.linkImpUrl || '')),
     ctv: campEnsureLinkSlot('ctv', campLinkSlotFromUrl(copy.linkCtvUrl || '')),
@@ -21985,10 +22043,11 @@ function campInitLinksFromCampaign(c) {
   _campFormState.variantsExpanded = false;
   _campFormState.linkParamsExpanded = {};
   const hasClick = Object.values(_campFormState.clickLinksByAppId).some(u => String(u || '').trim());
-  const impUrl = (copy.linkImpUrl || '').trim();
+  const impUrl = Object.values(_campFormState.impLinksByAppId).find(u => String(u || '').trim()) || (copy.linkImpUrl || '').trim();
   const ctvUrl = (copy.linkCtvUrl || '').trim();
   _campFormState.linkActiveTab = hasClick ? 'click' : impUrl ? 'imp' : ctvUrl ? 'ctv' : 'click';
   _campFormState.activeClickLinkKey = '';
+  _campFormState.activeImpLinkKey = '';
 }
 
 function campInitLinksUI(c) {
@@ -22006,6 +22065,7 @@ function campSetDemoLinks() {
     map[campClickLinkKey(e.platform, e.appId)] = demoClick;
   });
   _campFormState.clickLinksByAppId = map;
+  _campFormState.impLinksByAppId = Object.fromEntries(Object.keys(map).map(key => [key, demoImp]));
   _campFormState.links = {
     imp: campEnsureLinkSlot('imp', campLinkSlotFromUrl(demoImp)),
     ctv: campEnsureLinkSlot('ctv', campLinkSlotFromUrl(demoCtv)),
@@ -22022,7 +22082,7 @@ function campLinksFormMounted() {
 function campCaptureLinkParamsExpanded() {
   const exp = { ...(_campFormState.linkParamsExpanded || {}) };
   CAMP_LINK_ROLES.forEach(({ role }) => {
-    const idPrefix = role === 'click' ? campActiveClickIdPrefix() : campLinkIdPrefix(role);
+    const idPrefix = role === 'click' ? campActiveClickIdPrefix() : role === 'imp' ? 'camp_activeImp' : campLinkIdPrefix(role);
     const body = document.getElementById(idPrefix + 'ParamsBody');
     if (body) exp[role] = body.style.display !== 'none';
   });
@@ -22085,9 +22145,14 @@ function campSyncLinksFromDom() {
   document.querySelectorAll('[data-camp-click-link-key]').forEach(el => {
     _campFormState.clickLinksByAppId[el.dataset.campClickLinkKey] = (el.value || '').trim();
   });
+  _campFormState.impLinksByAppId = _campFormState.impLinksByAppId || {};
+  document.querySelectorAll('[data-camp-imp-link-key]').forEach(el => {
+    _campFormState.impLinksByAppId[el.dataset.campImpLinkKey] = (el.value || '').trim();
+  });
   if (_campFormState.linkActiveTab === 'click' && document.getElementById(campActiveClickIdPrefix() + 'Full')) {
     campSyncActiveClickLinkFromDom();
   }
+  if (_campFormState.linkActiveTab === 'imp' && document.getElementById('camp_activeImpFull')) campSyncActiveImpLinkFromDom();
   if (!campLinksFormMounted()) return;
   _campFormState.links = _campFormState.links || {};
   ['imp', 'ctv'].forEach(role => {
@@ -22105,11 +22170,13 @@ function campSyncLinksFromDom() {
 function campReadLinksFromDom() {
   campSyncLinksFromDom();
   const map = { ...(_campFormState.clickLinksByAppId || {}) };
+  const impMap = { ...(_campFormState.impLinksByAppId || {}) };
   const firstUrl = Object.values(map).find(u => String(u || '').trim()) || '';
-  const imp = _campFormState.links?.imp?.url || '';
+  const imp = Object.values(impMap).find(u => String(u || '').trim()) || _campFormState.links?.imp?.url || '';
   const ctv = _campFormState.links?.ctv?.url || '';
   return {
     clickLinksByAppId: map,
+    impLinksByAppId: impMap,
     linkClickUrl: firstUrl,
     linkImpUrl: imp,
     linkCtvUrl: ctv,
@@ -22147,6 +22214,10 @@ function campAllLinkParamKeys() {
       const k = String(p.key || '').trim();
       if (k) keys.add(k);
     });
+  });
+  Object.values(_campFormState.impLinksByAppId || {}).forEach(url => {
+    if (!url) return;
+    offerParseTrackingUrl(String(url)).params.forEach(p => { const k = String(p.key || '').trim(); if (k) keys.add(k); });
   });
   ['imp', 'ctv'].forEach(role => {
     (_campFormState.links?.[role]?.params || []).forEach(p => {
@@ -22344,7 +22415,10 @@ function campOnLinkFullBlur(role) {
 }
 
 function campToggleLinkParams(role) {
-  const idPrefix = campLinkIdPrefix(role);
+  campToggleLinkParamsByPrefix(role, campLinkIdPrefix(role));
+}
+
+function campToggleLinkParamsByPrefix(role, idPrefix) {
   const body = document.getElementById(idPrefix + 'ParamsBody');
   const btn = document.getElementById(idPrefix + 'ParamsToggle');
   if (!body) return;
@@ -22423,6 +22497,7 @@ function campLinkTabHasValue(role) {
   if (role === 'click') {
     return Object.values(_campFormState.clickLinksByAppId || {}).some(u => String(u || '').trim());
   }
+  if (role === 'imp') return Object.values(_campFormState.impLinksByAppId || {}).some(u => String(u || '').trim());
   return !!String(_campFormState.links?.[role]?.url || '').trim();
 }
 
@@ -22607,6 +22682,47 @@ function campRenderClickTabPanel(entries, map) {
     </div>`;
 }
 
+function campEnsureActiveImpLinkKey(entries) {
+  const keys = (entries || []).map(e => campClickLinkKey(e.platform, e.appId));
+  if (!_campFormState.activeImpLinkKey || !keys.includes(_campFormState.activeImpLinkKey)) _campFormState.activeImpLinkKey = keys[0] || '';
+  return _campFormState.activeImpLinkKey;
+}
+function campSelectImpLinkKey(key) {
+  if (!key || _campFormState.activeImpLinkKey === key) return;
+  campSyncLinksFromDom(); _campFormState.activeImpLinkKey = key; campRenderLinksSection();
+}
+function campSyncActiveImpLinkFromDom() {
+  const key = _campFormState.activeImpLinkKey; if (!key) return;
+  const prev = campLinkSlotFromUrl((_campFormState.impLinksByAppId || {})[key] || '');
+  const read = campReadLinkSlotFromDom('camp_activeImp', 'imp', prev); if (!read) return;
+  _campFormState.impLinksByAppId[key] = (read.url || '').trim();
+  campSyncFullUrlFieldByPrefix('camp_activeImp', read.url);
+}
+function campOnActiveImpLinkInput() { campSyncLinksFromDom(); campRenderLinkConsistencyHint(); }
+function campOnActiveImpLinkFullInput() { campSyncLinksFromDom(); }
+function campOnActiveImpLinkFullBlur() { campSyncLinksFromDom(); campRenderLinksSection(); }
+function campOnActiveImpLinkParamInput() { campSyncLinksFromDom(); campRenderLinkConsistencyHint(); }
+function campToggleActiveImpLinkParams() { campToggleLinkParamsByPrefix('imp', 'camp_activeImp'); }
+function campAddActiveImpLinkParam() {
+  campSyncLinksFromDom(); const key = _campFormState.activeImpLinkKey; if (!key) return;
+  const slot = campEnsureLinkSlot('imp', campLinkSlotFromUrl((_campFormState.impLinksByAppId || {})[key] || ''));
+  slot.params.push({key:'',value:''}); _campFormState.impLinksByAppId[key] = slot.url;
+  _campFormState.linkParamsExpanded.imp = true; campRenderLinksSection();
+}
+function campRemoveActiveImpLinkParam(idx) {
+  campSyncLinksFromDom(); const key = _campFormState.activeImpLinkKey; if (!key) return;
+  const slot = campEnsureLinkSlot('imp', campLinkSlotFromUrl((_campFormState.impLinksByAppId || {})[key] || ''));
+  slot.params.splice(idx, 1); campSyncLinkSlot(slot); _campFormState.impLinksByAppId[key] = slot.url; campRenderLinksSection();
+}
+function campRenderImpTabPanel(entries, map) {
+  if (!entries.length) return '<div class="camp-click-links-empty">请先在 App 信息中选择 App，并配置 App ID 池</div>';
+  const activeKey = campEnsureActiveImpLinkKey(entries);
+  const rows = entries.map(e => { const key = campClickLinkKey(e.platform, e.appId), keyJson = JSON.stringify(key); return `<tr class="${key===activeKey?'is-active':''}"><td style="text-align:left;white-space:nowrap">${campEsc(e.platformLabel)}</td><td style="text-align:left"><span class="mono">${campEsc(e.appId)}</span>${e.label&&e.label!==e.appId?`<div style="font-size:11px;color:#86909c;margin-top:2px">${campEsc(e.label)}</div>`:''}</td><td><textarea class="fi camp-click-link-input" data-camp-imp-link-key="${campEsc(key)}" rows="2" placeholder="粘贴或填写完整展示链接 URL" onfocus="campSelectImpLinkKey(${keyJson})" oninput="campOnActiveImpLinkInput()">${campEsc(map[key]||'')}</textarea></td></tr>`; }).join('');
+  const slot = campEnsureLinkSlot('imp', campLinkSlotFromUrl(map[activeKey] || ''));
+  const parseBlock = campRenderLinkBlockEx('imp', slot, { idPrefix:'camp_activeImp', onFullInput:'campOnActiveImpLinkFullInput()', onFullBlur:'campOnActiveImpLinkFullBlur()', onParamInput:'campOnActiveImpLinkParamInput()', onToggleParams:'campToggleActiveImpLinkParams()', onAddParam:'campAddActiveImpLinkParam()', paramHandlers:{onParamInput:'campOnActiveImpLinkParamInput()',onRemoveFn:'campRemoveActiveImpLinkParam'} });
+  return `<p style="font-size:12px;color:#86909c;margin:0 0 10px">按上方已选 App ID 分别填写展示链接；选中行下方可进行 URL 解析与参数编辑。</p><table class="dash-table camp-click-links-table"><thead><tr><th style="text-align:left;width:72px">端</th><th style="text-align:left;width:180px">App ID</th><th style="text-align:left">展示链接</th></tr></thead><tbody>${rows}</tbody></table><div class="camp-click-parse-wrap"><div class="camp-click-parse-hd">URL 解析 · 展示链接</div>${parseBlock}</div>`;
+}
+
 function campRenderLinksSection() {
   const host = document.getElementById('campLinksHost');
   if (!host) return;
@@ -22628,6 +22744,8 @@ function campRenderLinksSection() {
   let panelHtml = '';
   if (activeRole === 'click') {
     panelHtml = campRenderClickTabPanel(entries, map);
+  } else if (activeRole === 'imp') {
+    panelHtml = campRenderImpTabPanel(entries, _campFormState.impLinksByAppId || {});
   } else {
     const slot = campEnsureLinkSlot(activeRole, _campFormState.links?.[activeRole]);
     panelHtml = campRenderLinkBlock(activeRole, CAMP_LINK_ROLES.find(r => r.role === activeRole)?.label || activeRole, slot);
@@ -36516,7 +36634,8 @@ function pkgConfirmDelete(id) {
 // and later can reuse the report's permission and filter payload.
 const CR_COMPARE_FIELDS_V1=Object.fromEntries(['overview','traffic','conversion','rejection'].map(view=>[view,CR_VIEWS[view].fields.map(key=>[key,CR_METRICS[key][0],CR_METRICS[key][1]])]));
 const CR_COMPARE_CATEGORY_V1=Object.fromEntries(['overview','traffic','conversion','rejection'].map(view=>[view,CR_VIEWS[view].label]));
-function crCompareDateV1(offset){const d=new Date();d.setDate(d.getDate()+offset);return d.toISOString().slice(0,10);}
+function crCompareFormatDateV1(date){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;}
+function crCompareDateV1(offset){const d=new Date();d.setDate(d.getDate()+offset);return crCompareFormatDateV1(d);}
 let _crCompareV1={
   mode:'range',grain:'summary',timezone:'GMT+8',hideCurrentHour:true,
   refStart:crCompareDateV1(-14),refEnd:crCompareDateV1(-8),
@@ -36539,9 +36658,10 @@ function crCompareUpdateV1(){
   ['refStart','refEnd','cmpStart','cmpEnd','timezone'].forEach(key=>{const el=document.getElementById(`crCompare${key[0].toUpperCase()}${key.slice(1)}`);if(el&&el.value)_crCompareV1[key]=el.value;});
   _crCompareV1.hideCurrentHour=!!document.getElementById('crCompareHideHour')?.checked;
   if(_crCompareV1.refStart>_crCompareV1.refEnd||_crCompareV1.cmpStart>_crCompareV1.cmpEnd){showToast('结束日期不能早于开始日期');return;}
+  if(_crCompareV1.mode==='range'&&crCompareDaysV1(_crCompareV1.refStart,_crCompareV1.refEnd).length!==crCompareDaysV1(_crCompareV1.cmpStart,_crCompareV1.cmpEnd).length){showToast('区间对比的参照时间与对比时间需包含相同天数');return;}
   crRender();
 }
-function crCompareDaysV1(start,end){const out=[],cursor=new Date(`${start}T00:00:00`),last=new Date(`${end}T00:00:00`);while(cursor<=last){out.push(cursor.toISOString().slice(0,10));cursor.setDate(cursor.getDate()+1);}return out;}
+function crCompareDaysV1(start,end){const out=[],cursor=new Date(`${start}T00:00:00`),last=new Date(`${end}T00:00:00`);while(cursor<=last){out.push(crCompareFormatDateV1(cursor));cursor.setDate(cursor.getDate()+1);}return out;}
 function crCompareSeedV1(text){return [...String(text)].reduce((sum,char)=>sum+char.charCodeAt(0),0);}
 function crCompareBaseV1(){
   const filters=_cr.filters||{},rows=crBuildRows().filter(row=>Object.entries(filters).every(([key,value])=>key==='siteId'&&_cr.view==='traffic'||!value||String(value).split(',').some(token=>String(row[key]??'').toLowerCase().includes(token.trim().toLowerCase())))),base={};
@@ -36565,22 +36685,22 @@ function crComparePeriodV1(field,start,end,hour){
 }
 function crCompareFormatV1(value,type){return crFmt(value,type);}
 function crCompareDeltaV1(compare,reference,type){const delta=compare-reference;if(type==='pct')return `${delta>=0?'+':''}${delta.toFixed(2)}pp`;return `${delta>=0?'+':''}${crCompareFormatV1(delta,type)}`;}
-function crCompareChangeV1(compare,reference){if(!reference)return '—';const value=(compare-reference)/Math.abs(reference)*100;return `<span class="${value>=0?'ov-pos':'ov-neg'}">${value>=0?'+':''}${value.toFixed(1)}%</span>`;}
+function crCompareChangeV1(compare,reference,type){if(type==='pct'){if(compare===reference)return '<span style="color:#86909c">持平</span>';return `<span class="${compare>reference?'ov-pos':'ov-neg'}">${compare>reference?'↑ 上升':'↓ 下降'}</span>`;}if(!reference)return '—';const value=(compare-reference)/Math.abs(reference)*100;return `<span class="${value>=0?'ov-pos':'ov-neg'}">${value>=0?'+':''}${value.toFixed(1)}%</span>`;}
 function crCompareTabV1(){_cr.compareMode=true;_cr.reportType='common';crRender();}
 function crCompareBackV1(){_cr.compareMode=false;crRender();}
 function crCompareRenderV1(){
   const host=document.getElementById('commonReportHost');if(!host)return;
   const state=_crCompareV1;state.timezone=_cr.filters.timezone||'GMT+0';const selected=crCompareSelectedFieldsV1(),categories=Object.entries(CR_COMPARE_CATEGORY_V1),refLabel=`${state.refStart} 至 ${state.refEnd}`,cmpLabel=`${state.cmpStart} 至 ${state.cmpEnd}`;
   const fieldChecks=categories.map(([category,label])=>{const collapsed=state.collapsed[category],active=state.categories.includes(category);return `<section class="cr-compare-category ${active?'is-active':''}"><div class="cr-compare-category-head"><label><input type="checkbox" ${active?'checked':''} onchange="crCompareToggleCategoryV1('${category}')"> ${label}</label><button type="button" class="cr-compare-collapse" onclick="crCompareToggleCollapseV1('${category}')"><i class="fa-solid fa-chevron-${collapsed?'down':'up'}"></i> ${collapsed?'展开':'收起'}</button></div>${collapsed?'':`<div class="cr-compare-category-fields">${CR_COMPARE_FIELDS_V1[category].map(([key,fieldLabel])=>`<label class="cr-chip"><input type="checkbox" ${state.fields.includes(key)?'checked':''} onchange="crCompareToggleFieldV1('${key}','${category}')">${fieldLabel}</label>`).join('')}</div>`}</section>`;}).join('');
-  const summaryRows=selected.map(([key,label,type])=>{const ref=crComparePeriodV1(key,state.refStart,state.refEnd),cmp=crComparePeriodV1(key,state.cmpStart,state.cmpEnd);return `<tr><td><strong>${label}</strong></td><td>${crCompareFormatV1(ref,type)}</td><td>${crCompareFormatV1(cmp,type)}</td><td class="${cmp-ref>=0?'ov-pos':'ov-neg'}">${crCompareDeltaV1(cmp,ref,type)}</td><td>${crCompareChangeV1(cmp,ref)}</td></tr>`;}).join('');
+  const summaryRows=selected.map(([key,label,type])=>{const ref=crComparePeriodV1(key,state.refStart,state.refEnd),cmp=crComparePeriodV1(key,state.cmpStart,state.cmpEnd);return `<tr><td><strong>${label}</strong></td><td>${crCompareFormatV1(ref,type)}</td><td>${crCompareFormatV1(cmp,type)}</td><td class="${cmp-ref>=0?'ov-pos':'ov-neg'}">${crCompareDeltaV1(cmp,ref,type)}</td><td>${crCompareChangeV1(cmp,ref,type)}</td></tr>`;}).join('');
   const header=state.grain==='summary'?`<thead><tr><th>指标</th><th>参照期<br><small>${refLabel}</small></th><th>对比期<br><small>${cmpLabel}</small></th><th>差值</th><th>变化</th></tr></thead>`:`<thead><tr><th>${state.grain==='day'?'日期':'小时'}</th>${selected.map(([,label])=>`<th colspan="4" style="text-align:center;background:#f7f8fa">${label}</th>`).join('')}</tr><tr><th>参照 / 对比</th>${selected.map(()=>`<th>参照期</th><th>对比期</th><th>差值</th><th>变化</th>`).join('')}</tr></thead>`;
   let body=summaryRows;
   if(state.grain!=='summary'){
-    const refDays=crCompareDaysV1(state.refStart,state.refEnd),cmpDays=crCompareDaysV1(state.cmpStart,state.cmpEnd),rows=state.grain==='day'?Array.from({length:Math.max(refDays.length,cmpDays.length)},(_,index)=>({label:`${refDays[index]||'—'} / ${cmpDays[index]||'—'}`,refDay:refDays[index],cmpDay:cmpDays[index]})):Array.from({length:24},(_,hour)=>({label:`${String(hour).padStart(2,'0')}:00`,hour}));
+    const refDays=crCompareDaysV1(state.refStart,state.refEnd),cmpDays=crCompareDaysV1(state.cmpStart,state.cmpEnd),rows=state.grain==='day'?refDays.map((refDay,index)=>({label:`${refDay} / ${cmpDays[index]||'—'}`,refDay,cmpDay:cmpDays[index]})):Array.from({length:24},(_,hour)=>({label:`${String(hour).padStart(2,'0')}:00`,hour}));
     const currentHour=new Date().getHours();
-    body=rows.filter(row=>!(state.grain==='hour'&&state.hideCurrentHour&&row.hour>=currentHour&&state.cmpEnd===crCompareDateV1(0))).map(row=>{const cells=selected.map(([key,,type])=>{const ref=state.grain==='day'?(row.refDay?crComparePointV1(key,row.refDay):0):crComparePeriodV1(key,state.refStart,state.refEnd,row.hour),cmp=state.grain==='day'?(row.cmpDay?crComparePointV1(key,row.cmpDay):0):crComparePeriodV1(key,state.cmpStart,state.cmpEnd,row.hour);return `<td>${crCompareFormatV1(ref,type)}</td><td>${crCompareFormatV1(cmp,type)}</td><td class="${cmp-ref>=0?'ov-pos':'ov-neg'}">${crCompareDeltaV1(cmp,ref,type)}</td><td>${crCompareChangeV1(cmp,ref)}</td>`;}).join('');return `<tr><td>${row.label}</td>${cells}</tr>`;}).join('');
+    body=rows.filter(row=>!(state.grain==='hour'&&state.hideCurrentHour&&row.hour>=currentHour&&state.cmpEnd===crCompareDateV1(0))).map(row=>{const cells=selected.map(([key,,type])=>{const ref=state.grain==='day'?(row.refDay?crComparePointV1(key,row.refDay):0):crComparePeriodV1(key,state.refStart,state.refEnd,row.hour),cmp=state.grain==='day'?(row.cmpDay?crComparePointV1(key,row.cmpDay):0):crComparePeriodV1(key,state.cmpStart,state.cmpEnd,row.hour);return `<td>${crCompareFormatV1(ref,type)}</td><td>${crCompareFormatV1(cmp,type)}</td><td class="${cmp-ref>=0?'ov-pos':'ov-neg'}">${crCompareDeltaV1(cmp,ref,type)}</td><td>${crCompareChangeV1(cmp,ref,type)}</td>`;}).join('');return `<tr><td>${row.label}</td>${cells}</tr>`;}).join('');
   }
-  host.innerHTML=`<div class="cr-head"><h2>Common Report</h2><div class="cr-tabs"><button class="cr-tab" onclick="crCompareBackV1()">数据报表</button><button class="cr-tab is-active">对比视图</button></div></div><div class="cr-scroll"><div class="cr-card"><div class="cr-config" style="gap:22px;align-items:flex-start"><div class="cr-config-block"><div class="cr-config-title">对比方式</div><button class="cr-view-btn ${state.mode==='range'?'is-active':''}" onclick="crCompareSetModeV1('range')">区间对比</button><button class="cr-view-btn ${state.mode==='date'?'is-active':''}" onclick="crCompareSetModeV1('date')">指定日期对比</button><div class="cr-config-note">${state.mode==='range'?'同口径比较两个日期区间。':'将两个指定日期直接并列比较。'}</div></div><div class="cr-config-block"><div class="cr-config-title">展示粒度</div>${[['summary','汇总'],['day','按日'],['hour','按小时']].map(([key,label])=>`<button class="cr-view-btn ${state.grain===key?'is-active':''}" onclick="crCompareSetV1('grain','${key}')">${label}</button>`).join('')}<label class="cr-chip" style="display:block;margin-top:8px"><input id="crCompareHideHour" type="checkbox" ${state.hideCurrentHour?'checked':''}> 隐藏当前未完成小时</label></div><div class="cr-config-block"><div class="cr-config-title">Time zone</div><div class="cr-config-note">${state.timezone}</div></div></div><div class="cr-filter-grid" style="grid-template-columns:repeat(2,minmax(300px,1fr));margin-top:14px"><label class="cr-field-block"><span class="cr-field-label">参照时间</span><span class="cr-date-range"><input type="date" id="crCompareRefStart" value="${state.refStart}">${state.mode==='range'?`<i>至</i><input type="date" id="crCompareRefEnd" value="${state.refEnd}">`:`<input type="hidden" id="crCompareRefEnd" value="${state.refStart}">`}</span></label><label class="cr-field-block"><span class="cr-field-label">对比时间</span><span class="cr-date-range"><input type="date" id="crCompareCmpStart" value="${state.cmpStart}">${state.mode==='range'?`<i>至</i><input type="date" id="crCompareCmpEnd" value="${state.cmpEnd}">`:`<input type="hidden" id="crCompareCmpEnd" value="${state.cmpStart}">`}</span></label></div><div class="cr-actions"><button class="cm-btn cm-btn-ghost cm-btn-sm" onclick="crCompareSetV1('refStart',_crCompareV1.cmpStart);crCompareSetV1('refEnd',_crCompareV1.cmpEnd)"><i class="fa-solid fa-right-left"></i> 使用对比期作参照</button><button class="cm-btn cm-btn-primary cm-btn-sm" onclick="crCompareUpdateV1()"><i class="fa-solid fa-chart-column"></i> 开始对比</button></div></div><div class="cr-card"><div class="cr-config-title">指标分类</div><div class="cr-compare-categories">${fieldChecks}</div></div><div class="cr-card"><div class="cr-table-wrap"><table class="cr-table"><caption style="caption-side:top;text-align:left;padding:0 0 12px;font-size:13px;color:#86909c">参照期：${refLabel}　｜　对比期：${cmpLabel}　｜　时区：${state.timezone}</caption>${header}<tbody>${body||`<tr><td colspan="5" style="padding:28px;text-align:center;color:#86909c">请选择至少一个分类和指标</td></tr>`}</tbody></table></div><div class="cr-foot"><span>对比数据按当前用户可见范围生成</span><span>比例指标的差值以百分点（pp）展示</span></div></div></div>`;
+  host.innerHTML=`<div class="cr-head"><h2>Common Report</h2><div class="cr-tabs"><button class="cr-tab" onclick="crCompareBackV1()">数据报表</button><button class="cr-tab is-active">对比视图</button></div></div><div class="cr-scroll"><div class="cr-card"><div class="cr-config" style="gap:22px;align-items:flex-start"><div class="cr-config-block"><div class="cr-config-title">对比方式</div><button class="cr-view-btn ${state.mode==='range'?'is-active':''}" onclick="crCompareSetModeV1('range')">区间对比</button><button class="cr-view-btn ${state.mode==='date'?'is-active':''}" onclick="crCompareSetModeV1('date')">指定日期对比</button><div class="cr-config-note">${state.mode==='range'?'同口径比较两个日期区间。':'将两个指定日期直接并列比较。'}</div></div><div class="cr-config-block"><div class="cr-config-title">展示粒度</div>${[['summary','汇总'],['day','按日'],['hour','按小时']].map(([key,label])=>`<button class="cr-view-btn ${state.grain===key?'is-active':''}" onclick="crCompareSetV1('grain','${key}')">${label}</button>`).join('')}<label class="cr-chip" style="display:block;margin-top:8px"><input id="crCompareHideHour" type="checkbox" ${state.hideCurrentHour?'checked':''}> 隐藏当前未完成小时</label></div><div class="cr-config-block"><div class="cr-config-title">Time zone</div><div class="cr-config-note">${state.timezone}</div></div></div><div class="cr-filter-grid" style="grid-template-columns:repeat(2,minmax(300px,1fr));margin-top:14px"><label class="cr-field-block"><span class="cr-field-label">参照时间</span><span class="cr-date-range"><input type="date" id="crCompareRefStart" value="${state.refStart}">${state.mode==='range'?`<i>至</i><input type="date" id="crCompareRefEnd" value="${state.refEnd}">`:`<input type="hidden" id="crCompareRefEnd" value="${state.refStart}">`}</span></label><label class="cr-field-block"><span class="cr-field-label">对比时间</span><span class="cr-date-range"><input type="date" id="crCompareCmpStart" value="${state.cmpStart}">${state.mode==='range'?`<i>至</i><input type="date" id="crCompareCmpEnd" value="${state.cmpEnd}">`:`<input type="hidden" id="crCompareCmpEnd" value="${state.cmpStart}">`}</span></label></div><div class="cr-actions"><button class="cm-btn cm-btn-ghost cm-btn-sm" onclick="crCompareSetV1('refStart',_crCompareV1.cmpStart);crCompareSetV1('refEnd',_crCompareV1.cmpEnd)"><i class="fa-solid fa-right-left"></i> 使用对比期作参照</button><button class="cm-btn cm-btn-primary cm-btn-sm" onclick="crCompareUpdateV1()"><i class="fa-solid fa-chart-column"></i> 开始对比</button></div></div><div class="cr-card"><div class="cr-config-title">指标分类</div><div class="cr-compare-categories">${fieldChecks}</div></div><div class="cr-card"><div class="cr-table-wrap"><table class="cr-table"><caption style="caption-side:top;text-align:left;padding:0 0 12px;font-size:13px;color:#86909c">参照期：${refLabel}　｜　对比期：${cmpLabel}　｜　时区：${state.timezone}</caption>${header}<tbody>${body||`<tr><td colspan="5" style="padding:28px;text-align:center;color:#86909c">请选择至少一个分类和指标</td></tr>`}</tbody></table></div><div class="cr-foot"><span>对比数据按当前用户可见范围生成</span><span>比例指标差值以 pp 展示；变化仅展示上升、下降或持平</span></div></div></div>`;
   host.querySelector('.cr-scroll')?.insertAdjacentHTML('afterbegin',crCompareSharedFiltersV1());
 }
 const crRenderBaseCompareV1=crRender;
