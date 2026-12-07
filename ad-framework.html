@@ -35576,6 +35576,12 @@ function downloadRender(){
   const host=document.getElementById('commonReportHost');if(!host)return;
   const today=new Date(),dayStart=new Date(today);dayStart.setHours(0,0,0,0),dayEnd=new Date(today);dayEnd.setHours(23,59,59,0),toLocalInput=date=>`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}T${String(date.getHours()).padStart(2,'0')}:${String(date.getMinutes()).padStart(2,'0')}`,reports=[...new Set(downloadBuildRows().map(row=>row.report))],rows=downloadRows();
   host.innerHTML=`<div class="cr-head"><h2>Download Center</h2></div><div class="cr-scroll"><div class="cr-card"><div class="cr-filter-grid" style="grid-template-columns:minmax(260px,1fr) minmax(380px,1fr);max-width:1200px"><label class="cr-field-block"><span class="cr-field-label">Report</span><select id="downloadReport"><option value="">Please select</option>${reports.map(report=>`<option value="${report}" ${_download.report===report?'selected':''}>${report}</option>`).join('')}</select></label><label class="cr-field-block"><span class="cr-field-label">Time</span><span class="cr-date-range"><input type="datetime-local" id="downloadStart" value="${_download.start||toLocalInput(dayStart)}"><i>至</i><input type="datetime-local" id="downloadEnd" value="${_download.end||toLocalInput(dayEnd)}"></span></label></div><div class="cr-actions"><button class="cm-btn cm-btn-primary cm-btn-sm" onclick="downloadSearch()"><i class="fa-solid fa-magnifying-glass"></i> Search</button></div></div><div class="cr-card"><div class="cr-table-wrap"><table class="cr-table"><thead><tr><th>Report</th><th>Time range</th><th>Rows</th><th>Status</th><th>Create Date</th><th>Create User</th></tr></thead><tbody>${rows.map(row=>`<tr><td>${row.report}</td><td>${row.timeRange}</td><td>${row.rows.toLocaleString()}</td><td><span class="${row.status==='失败'?'cr-anomaly':row.status==='已完成'?'ov-pos':''}">${row.status}</span></td><td>${row.createDate}</td><td>${row.createUser}</td></tr>`).join('')||`<tr><td colspan="6" style="text-align:center;padding:28px;color:#86909c">暂无下载任务</td></tr>`}</tbody></table></div><div class="cr-foot"><span>共 ${rows.length} 条下载任务</span></div></div></div>`;
+  const table=host.querySelector('.cr-table');
+  if(table){
+    const heading=document.createElement('th');heading.textContent='操作';table.tHead.rows[0].appendChild(heading);
+    if(rows.length)table.tBodies[0].querySelectorAll('tr').forEach((tr,index)=>{const row=rows[index],cell=document.createElement('td'),button=document.createElement('button');button.className='cm-btn cm-btn-ghost cm-btn-sm';if(row.status==='已完成'){button.textContent='下载';button.onclick=()=>showToast('当前为演示任务，暂无实际下载文件');}else if(row.status==='失败'){button.textContent='查看原因';button.onclick=()=>showToast('演示任务生成失败，具体原因待接入');}else{button.textContent='生成中';button.disabled=true;}cell.appendChild(button);tr.appendChild(cell);});
+    else table.tBodies[0].rows[0]?.cells[0]?.setAttribute('colspan','7');
+  }
 }
 
 const crRenderBaseV13=crRender;
@@ -36711,6 +36717,46 @@ crRender=function(){
   const head=document.querySelector('#commonReportHost .cr-head');
   if(head&&!head.querySelector('[data-cr-compare-tab]'))head.insertAdjacentHTML('beforeend',`<div class="cr-tabs" style="margin-left:auto"><button class="cr-tab is-active">数据报表</button><button class="cr-tab" data-cr-compare-tab onclick="crCompareTabV1()">对比视图</button></div>`);
 };
+
+// 第三方时间与 Conversion Time 分开保存；示例数据仅用于演示日期归属差异。
+function reportMockSourceTimes(row,index){
+  const stamp=row.conversionTime||`${row.date} ${row.hour||'12:00'}:00`,date=new Date(stamp.replace(' ','T'));
+  if(Number.isNaN(date.getTime()))return row;
+  date.setHours(date.getHours()-18);
+  const sourceTime=`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')} ${String(date.getHours()).padStart(2,'0')}:${String(date.getMinutes()).padStart(2,'0')}:${String(date.getSeconds()).padStart(2,'0')}`;
+  row.installTime=sourceTime;row.eventTime=(row.eventType||row.event)==='install'?'':stamp;return row;
+}
+const conversionBuildRowsTimeBase=conversionBuildRows;
+conversionBuildRows=function(){return conversionBuildRowsTimeBase().map(reportMockSourceTimes);};
+const amsBuildRowsTimeBase=amsBuildRows;
+amsBuildRows=function(){return amsBuildRowsTimeBase().map(reportMockSourceTimes);};
+const reportTimeFilters={conversion:{},decline:{},affiliatePb:{},ams:{}};
+function reportTimeMatches(row,filters){return ['installTime','eventTime'].every(key=>{const value=String(row[key]||'').slice(0,10),start=filters[key+'Start'],end=filters[key+'End'];return (!start&&!end)||(value&&(!start||value>=start)&&(!end||value<=end));});}
+const conversionRowsTimeBase=conversionRows,declineRowsTimeBase=declineRows,affiliatePbRowsTimeBase=affiliatePbRows,amsRowsTimeBase=amsRows;
+conversionRows=function(){return conversionRowsTimeBase().filter(row=>reportTimeMatches(row,reportTimeFilters.conversion));};
+declineRows=function(){return declineRowsTimeBase().filter(row=>reportTimeMatches(row,reportTimeFilters.decline));};
+affiliatePbRows=function(){return affiliatePbRowsTimeBase().filter(row=>reportTimeMatches(row,reportTimeFilters.affiliatePb));};
+amsRows=function(){return amsRowsTimeBase().filter(row=>reportTimeMatches(row,reportTimeFilters.ams));};
+function reportTimeApply(report){
+  const host=document.getElementById('commonReportHost'),grid=host?.querySelector('.cr-filter-grid');if(!grid)return;
+  const filters=reportTimeFilters[report];
+  ['installTime','eventTime'].forEach(key=>{const label=key==='installTime'?'Install Time':'Event Time',field=document.createElement('label');field.className='cr-field-block';field.innerHTML=`<span class="cr-field-label">${label}</span><span class="cr-date-range"><input type="date" data-report-time="${key}Start" value="${campEsc(filters[key+'Start']||'')}"><i>至</i><input type="date" data-report-time="${key}End" value="${campEsc(filters[key+'End']||'')}"></span>`;grid.appendChild(field);});
+  grid.querySelectorAll('[data-report-time]').forEach(input=>input.addEventListener('change',()=>{filters[input.dataset.reportTime]=input.value;}));
+  const search=host.querySelector('.cr-actions .cm-btn-primary');search?.addEventListener('click',()=>{const renders={conversion:conversionRender,decline:declineRender,affiliatePb:affiliatePbRender,ams:amsRender};renders[report]();});
+  if(report==='ams')return;
+  const table=host.querySelector('.cr-table');if(!table)return;
+  const rows={conversion:conversionRows,decline:declineRows,affiliatePb:affiliatePbRows}[report]();
+  const headers=table.tHead?.rows[0];if(!headers)return;
+  const position=[...headers.cells].findIndex(cell=>cell.textContent.trim().startsWith('Conversion time'));
+  if(position<0)return;
+  ['Install Time','Event Time'].forEach((label,index)=>{const th=document.createElement('th');th.textContent=label;headers.insertBefore(th,headers.cells[position+1+index]||null);});
+  [...table.tBodies[0].rows].forEach((tr,index)=>{const row=rows[index];if(!row)return;['installTime','eventTime'].forEach((key,offset)=>{const td=document.createElement('td');td.textContent=row[key]||'—';tr.insertBefore(td,tr.cells[position+1+offset]||null);});});
+}
+const conversionRenderTimeBase=conversionRender,declineRenderTimeBase=declineRender,affiliatePbRenderTimeBase=affiliatePbRender,amsRenderTimeBase=amsRender;
+conversionRender=function(){conversionRenderTimeBase();reportTimeApply('conversion');};
+declineRender=function(){declineRenderTimeBase();reportTimeApply('decline');};
+affiliatePbRender=function(){affiliatePbRenderTimeBase();reportTimeApply('affiliatePb');};
+amsRender=function(){amsRenderTimeBase();reportTimeApply('ams');};
 
 // ════════════════════════════════════════
 //  INIT
