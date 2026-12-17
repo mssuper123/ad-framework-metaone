@@ -2788,6 +2788,27 @@ body.dark .app-mgmt-dep-ft button{background:#21262d;border-color:#30363d;color:
 
 /* Customer form drawer */
 .cm-drawer-panel{width:680px!important;max-width:calc(98vw - 12px)!important}
+#customerPage .cm-table-wrap{overflow:auto;background:#fafafa;padding:8px 14px}
+#customerPage .cm-table{border-collapse:separate;border-spacing:0 8px;min-width:100%}
+#customerPage .cm-table>thead{display:none}
+#customerPage .cu-card-row>td{padding:0;border:0;background:transparent}
+.cu-customer-card{display:grid;grid-template-columns:100px minmax(170px,1.4fr) minmax(100px,.6fr) minmax(100px,.7fr) minmax(160px,1fr) minmax(90px,.6fr) minmax(70px,.4fr);gap:8px 16px;align-items:start;background:#fff;border:1px solid #e5e6eb;border-radius:16px;padding:16px;min-width:1120px}
+.cu-card-logo{width:96px;height:96px;background:#f5f5f5;border:1px solid #e5e6eb;border-radius:14px;display:grid;place-items:center;color:#b8c2cc;font-size:24px}
+.cu-card-main{font-size:12px;line-height:1.9}.cu-card-main strong{font-size:15px}.cu-muted,.cu-card-info>span{color:#86909c;font-size:12px}.cu-type{background:#43beb7;color:#fff;border-radius:12px;padding:2px 9px}.cu-card-info{font-size:12px;line-height:2}.cu-card-actions{grid-column:1/-1;display:flex;justify-content:flex-end;align-items:center;flex-wrap:nowrap;gap:6px}.cu-card-actions .row-act,.cu-card-actions .row-act-icon{width:auto;min-height:30px;margin:0;padding:4px 9px;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;border:1px solid #e5e6eb;border-radius:6px;background:#fff}.cu-card-actions .row-act:hover,.cu-card-actions .row-act-icon:hover{background:#f2faf9;border-color:#8dded8}
+#customerDetailDrawer.open{display:flex;justify-content:center;align-items:center;padding:24px}
+#customerDetailDrawer .drawer-panel{position:relative;inset:auto;transform:none!important;width:min(880px,96vw)!important;height:min(460px,85vh);border-radius:16px;overflow:hidden}
+#customerDetailDrawer .drawer-hd{background:linear-gradient(115deg,#d8fbf5,#fff 75%);border:0}
+#customerDetailDrawer .drawer-body{overflow:auto;padding:0 14px 16px}
+.cu-detail-layout{display:flex;min-height:330px}.cu-detail-nav{width:150px;flex-shrink:0;border-right:1px solid #eee}.cu-detail-nav button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px 16px;cursor:pointer}.cu-detail-nav button.active{background:#b9f7ef;color:#12aaa3;border-left:3px solid #36c1b7}.cu-detail-content{padding:0 14px;flex:1;min-width:0;overflow:auto}.cu-detail-content .cust-detail-hd{display:none}
+#cmDrawer.open{display:flex;align-items:center;justify-content:center;padding:20px}
+#cmDrawer .cm-drawer-panel{position:relative;inset:auto;transform:none!important;width:720px!important;max-height:calc(100vh - 40px);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+#cmDrawer .drawer-hd{background:linear-gradient(115deg,#defaf7,#fff 72%);border-bottom:0;padding:18px 24px 8px}
+#cmDrawer .drawer-body{overflow:auto;flex:1;padding:4px 24px 16px}
+#cmDrawer .drawer-ft{padding:12px 24px;border-top:0}
+#cmDrawer .cm-logo-upload{display:flex;align-items:center;gap:16px;margin:8px 0 14px}
+#cmDrawer .cm-logo-box{width:80px;height:80px;border:1px solid #e5e6eb;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#86909c;overflow:hidden}
+#cmDrawer .cm-logo-box img{width:100%;height:100%;object-fit:cover}
+#cmDrawer .cm-add-app{width:100%;border:1px dashed #40c9c2;background:#e9fbf9;color:#18a9a2;margin-bottom:12px}
 .fg-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
 
 /* App rows in agency form */
@@ -5127,7 +5148,7 @@ body.dark #themeToggleBtn:hover{background:rgba(240,192,64,.12)}
       <table class="cm-table">
         <thead>
           <tr>
-            <th>客户名称</th><th>客户类型</th><th>App name</th><th>App ID</th><th>GEO</th><th>Budget Type</th><th>MMP</th><th>Notes</th><th>Req reasons</th><th>预算来源</th><th>提需类型</th><th>Hunt</th><th>提需人</th><th>提需部门</th><th>提需时间</th><th>提需距今</th><th class="act-col" style="min-width:220px">操作</th>
+            <th>客户名称</th><th>客户类型</th><th>App name</th><th>App ID</th><th>GEO</th><th>Budget Type</th><th>MMP</th><th>Notes</th><th>Req reasons</th><th>预算来源</th><th>提需类型</th><th>Hunt</th><th>Hunt 跟进状态</th><th>提需人</th><th>提需部门</th><th>提需时间</th><th>提需距今</th><th class="act-col" style="min-width:220px">操作</th>
           </tr>
         </thead>
         <tbody id="leadTbody"></tbody>
@@ -5823,7 +5844,7 @@ body.dark #themeToggleBtn:hover{background:rgba(240,192,64,.12)}
     </div>
     <div class="drawer-ft">
       <button class="mo-btn mo-btn-cancel" onclick="closeCmDrawer()">取消</button>
-      <button class="mo-btn mo-btn-ok" onclick="submitCmApplication()">提交申请</button>
+      <button class="mo-btn mo-btn-ok" onclick="submitCmApplication()">确认</button>
     </div>
   </div>
 </div>
@@ -9866,13 +9887,13 @@ function _renderClientAmForm(client) {
   const ids = getVisibleAmDeptIds(client);
   if (!ids.length) return `<div class="da-empty">当前权限下无可维护部门</div>`;
   const draft = _clientAmCtx?.draft || {};
-  return ids.map(id => {
+  return `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">`+ids.map(id => {
     const v = draft[id] || '';
     return `<div class="da-item">
       <div class="da-item-row"><span class="da-item-name">${getDeptNameById(id)}</span></div>
-      <input class="fi" value="${v}" placeholder="请输入 AM（非必填）" oninput="setClientAmValue(${id},this.value)">
+      <select class="fs" onchange="setClientAmValue(${id},this.value)"><option value="">请选择 AM</option>${users.filter(u=>!u.hidden&&Number(u.deptId)===Number(id)).map(u=>`<option value="${campEsc(u.name)}" ${v===u.name?'selected':''}>${campEsc(u.name)}</option>`).join('')}${v&&!users.some(u=>u.name===v&&Number(u.deptId)===Number(id))?`<option selected value="${campEsc(v)}">${campEsc(v)}</option>`:''}</select>
     </div>`;
-  }).join('');
+  }).join('')+'</div>';
 }
 function openClientAmModal(type, id) {
   const client = getParentById(id) || (type === 'agency' ? agencyClients : directClients).find(c => c.id === id);
@@ -9940,6 +9961,7 @@ function _buildDeptAssignHtml(selectedSet, reasons) {
           <label class="da-item-name" for="da_ck_${d.id}">${d.name}</label>
         </div>
         ${checked ? `<textarea class="da-reason" id="da_reason_${d.id}" oninput="deptAssignReason(${d.id},this.value)" placeholder="请输入分配原因">${reason}</textarea>` : ''}
+        ${checked ? `<div style="margin-top:8px;font-size:12px">接入人（可跨部门多选）<details style="position:relative;margin-top:4px"><summary class="fi" style="cursor:pointer;list-style:none">${(_deptAssignCtx.accessors[d.id]||[]).length ? `已选 ${(_deptAssignCtx.accessors[d.id]||[]).length} 人` : '请选择接入人'} ▾</summary><div style="position:absolute;z-index:20;top:100%;left:0;right:0;max-height:180px;overflow:auto;background:#fff;border:1px solid #e5e6eb;border-radius:4px;box-shadow:0 4px 12px #0002;padding:6px">${users.filter(u=>!u.hidden).map(u=>`<label style="display:flex;align-items:center;gap:6px;padding:5px;cursor:pointer"><input type="checkbox" ${(_deptAssignCtx.accessors[d.id]||[]).map(String).includes(String(u.id))?'checked':''} onchange="deptAssignAccessor(${d.id},'${u.id}',this.checked);this.closest('details').querySelector('summary').textContent='已选 '+(_deptAssignCtx.accessors[${d.id}]||[]).length+' 人 ▾'"> ${campEsc(u.name)} · ${campEsc(getDeptNameById(u.deptId)||'未设置部门')}</label>`).join('')||'<div>暂无可选人员</div>'}</div></details></div>` : ''}
       </div>`;
     }).join('');
     const picked = leaves.filter(d => selectedSet.has(d.id)).length;
@@ -9964,11 +9986,12 @@ function openDeptAssignModal(type, clientId) {
     clientId,
     selected: new Set(picked),
     reasons: { ...(client.deptAssignReasons || {}) },
+    accessors: Object.fromEntries(Object.entries(client.deptAccessors || {}).map(([id, values]) => [id, [...values]])),
   };
   const titleEl = document.getElementById('deptAssignTitle');
   if (titleEl) titleEl.textContent = `部门分配 · ${client.company}`;
   const subEl = document.getElementById('deptAssignSub');
-  if (subEl) subEl.textContent = '勾选部门后需填写分配原因';
+  if (subEl) subEl.textContent = '勾选部门后填写分配原因并选择接入人';
   const err = document.getElementById('err_deptAssignReason');
   if (err) err.style.display = 'none';
   const form = document.getElementById('deptAssignForm');
@@ -9985,6 +10008,12 @@ function deptAssignToggle(deptId, checked) {
 function deptAssignReason(deptId, value) {
   if (!_deptAssignCtx) return;
   _deptAssignCtx.reasons[deptId] = (value || '').trim();
+}
+function deptAssignAccessor(deptId, userId, checked) {
+  if (!_deptAssignCtx) return;
+  const values = (_deptAssignCtx.accessors[deptId] || []).map(String).filter(id => id !== String(userId));
+  if (checked) values.push(String(userId));
+  _deptAssignCtx.accessors[deptId] = values;
 }
 function closeDeptAssignModal() {
   document.getElementById('moDeptAssign').style.display = 'none';
@@ -10006,12 +10035,14 @@ function saveDeptAssign() {
     showToast('请为每个已分配部门填写原因');
     return;
   }
+  if (selected.some(id => !(_deptAssignCtx.accessors[id] || []).length)) { showToast('请为每个已分配部门选择接入人'); return; }
   if (err) err.style.display = 'none';
   const list = _deptAssignCtx.type === 'agency' ? agencyClients : directClients;
   const client = list.find(c => c.id === _deptAssignCtx.clientId);
   if (!client) return;
   client.allowedDepts = selected;
   client.deptAssignReasons = reasons;
+  client.deptAccessors = Object.fromEntries(selected.map(id => [id, [..._deptAssignCtx.accessors[id]]]));
   closeDeptAssignModal();
   renderDC();
   renderAG();
@@ -11003,7 +11034,7 @@ function renderApvList() {
 
 // Field label map (shared by showApvDetail + other detail views)
 const CM_FIELD_LABELS = {
-  company:      '客户公司名称',
+  company:      '客户名称',
   appName:      'AppName',
   iosId:        'iOS ID',
   androidId:    'Android ID',
@@ -11011,7 +11042,8 @@ const CM_FIELD_LABELS = {
   status:       '合作状态',
   accessorIds:  '接入人',
   accessTime:   '接入时间',
-  entity:       'Entity',
+  entity:       '我方主体',
+  legalName:    '客户主体',
   legalAddress: 'Legal Address',
   paymentTerms: 'Payment Terms',
   paymentMethod:'Payment Method',
@@ -11021,8 +11053,8 @@ const CM_FIELD_LABELS = {
   notes:        'Notes',
 };
 // Canonical field order for application detail display
-const CM_FIELD_ORDER_DIRECT = ['company','appName','vertical','iosId','androidId','status','accessorIds','accessTime','entity','legalAddress','paymentTerms','paymentMethod','pocName','email','otherContact','notes'];
-const CM_FIELD_ORDER_AGENCY = ['company','status','accessorIds','accessTime','entity','legalAddress','paymentTerms','paymentMethod','pocName','email','otherContact','notes'];
+const CM_FIELD_ORDER_DIRECT = ['company','appName','vertical','iosId','androidId','adTypes','mmp','legalName','status','accessorIds','accessTime','entity','legalAddress','paymentTerms','paymentMethod','pocName','email','otherContact','notes'];
+const CM_FIELD_ORDER_AGENCY = ['company','adTypes','mmp','legalName','status','accessorIds','accessTime','entity','legalAddress','paymentTerms','paymentMethod','pocName','email','otherContact','notes'];
 
 function showApvDetail(appId) {
   const a = applications.find(x => x.id === appId);
@@ -13906,7 +13938,7 @@ function renderLeadsTable() {
   const tb = document.getElementById('leadTbody');
   if (!tb) return;
   const rows = getFilteredLeads();
-  if (!rows.length) { tb.innerHTML = '<tr><td colspan="17" style="text-align:center;color:#86909c;padding:32px">暂无数据</td></tr>'; return; }
+  if (!rows.length) { tb.innerHTML = '<tr><td colspan="18" style="text-align:center;color:#86909c;padding:32px">暂无数据</td></tr>'; return; }
   tb.innerHTML = rows.map(l => {
     leadNormalizeApps(l);
     const canEdit = _canEditLead(l);
@@ -13918,6 +13950,7 @@ function renderLeadsTable() {
     const reqAtDisp = (l.reqAt && String(l.reqAt).trim()) ? appMgmtEsc(l.reqAt) : '—';
     const srcDisp = (l.leadSource && String(l.leadSource).trim()) ? appMgmtEsc(l.leadSource) : '—';
     const huntLbl = _leadHuntlistLabel(l);
+    const linkedHunt = l.huntlistRecordId ? huntList.find(h => h.id === l.huntlistRecordId && h.sourceLeadId === l.id) : null;
     return `<tr>
       <td>${appMgmtEsc(l.companyName || '—')}</td>
       <td>${l.customerType || '直客'}</td>
@@ -13931,6 +13964,7 @@ function renderLeadsTable() {
       <td>${srcDisp}</td>
       <td>${(l.reqType === '商务提需' ? '商务提需' : '组内提需')}</td>
       <td><span style="font-size:12px;font-weight:500;color:${l.huntlistRecordId ? '#00b578' : '#86909c'}">${huntLbl}</span></td>
+      <td>${appMgmtEsc(linkedHunt?.followStatus || '—')}</td>
       <td>${getUserNameById(l.createdBy)}</td>
       <td>${getDeptNameById(_leadDeptId(l)) || '—'}</td>
       <td class="mono" style="font-size:12px">${reqAtDisp}</td>
@@ -15345,9 +15379,7 @@ function campResolveCustomerRecord(c) {
 
 /** 客户接入人（谁接进来的） */
 function campResolveCustomerAccessorDisplay(c) {
-  const client = campResolveCustomerRecord(c);
-  if (!client) return '—';
-  return getClientAccessorNames(client);
+  return c.accessorId != null && c.accessorId !== '' ? (getUserNameById(Number(c.accessorId)) || '—') : '—';
 }
 
 /** 客户 AM（按 Campaign 创建人部门优先匹配负责 AM） */
@@ -15983,6 +16015,24 @@ function campUpdateCustomerSelectedDisplay() {
 
 function campOnCustomerChange() {
   campUpdateCustomerSelectedDisplay();
+  campUpdateAccessorOptions();
+}
+function campUpdateAccessorOptions(selectedId) {
+  const select = document.getElementById('camp_accessorId');
+  if (!select) return;
+  const key = document.getElementById('camp_customerKey')?.value || '';
+  const current = _campaignEditingId ? campaignList.find(c => c.id === _campaignEditingId) : null;
+  const deptId = current ? campGetCreatorDeptId(current) : getUserById(CUR_USER_ID)?.deptId;
+  const client = campResolveCustomerRecord({customerKey:key});
+  const assigned = client?.deptAccessors?.[deptId] || [];
+  const previous = selectedId == null ? '' : String(selectedId);
+  select.innerHTML = '<option value="">请选择接入人</option>' + assigned.map(id => {
+    const user = getUserById(Number(id));
+    return user && !user.hidden ? `<option value="${campEsc(String(id))}">${campEsc(user.name)}</option>` : '';
+  }).join('');
+  if (previous && assigned.map(String).includes(previous)) select.value = previous;
+  const hint = document.getElementById('camp_accessorHint');
+  if (hint) hint.textContent = `${getDeptNameById(deptId) || '当前部门'} · ${assigned.length ? '仅可选择该客户分配给本部门的接入人' : '该客户未向本部门分配接入人，请先完成客户分配'}`;
 }
 
 function campResolveIdPoolSelection(app, platform, selectedIds) {
@@ -17107,6 +17157,7 @@ function buildCampaignFormInner(d) {
             <span style="font-size:11px;color:#86909c">开启后标记为高敏 Campaign</span>
           </div>
         </div>
+        <div class="fg" style="margin-bottom:0"><label class="fl">接入人<span class="req">*</span></label><select class="fs" id="camp_accessorId"><option value="">请选择接入人</option></select><div id="camp_accessorHint" style="font-size:11px;color:#86909c;margin-top:4px"></div></div>
       </div>
     </fieldset>
     <fieldset class="camp-fieldset-wrap camp-mod-section off-mod-section" id="campMod2" data-camp-mod="campMod2">
@@ -17534,6 +17585,7 @@ function mountCampaignFormContent(base, id) {
     ck.value = base.customerKey;
     campUpdateCustomerSelectedDisplay();
   }
+  campUpdateAccessorOptions(base.accessorId);
   const ap = document.getElementById('camp_appParentId');
   if (ap && base.appParentId && [...ap.options].some(o => o.value === base.appParentId)) ap.value = base.appParentId;
   _campPrefIosIds = [...(base.iosAppIds || [])];
@@ -17719,6 +17771,7 @@ function collectCampaignFormObject() {
   return {
     advertiserType,
     customerKey,
+    accessorId: (document.getElementById('camp_accessorId')?.value || '').trim(),
     advertiserName,
     appParentId,
     appName,
@@ -17751,6 +17804,11 @@ function saveCampaignForm(saveAsStatus) {
   const isOutbound = campIsOutboundCampaign(o);
   if (!o.customerKey) { showToast('请选择客户名称'); return; }
   if (!o.advertiserName) { showToast('未解析到客户名称，请重新选择客户'); return; }
+  const editCampaign = _campaignEditingId ? campaignList.find(c => c.id === _campaignEditingId) : null;
+  const deptId = editCampaign ? campGetCreatorDeptId(editCampaign) : getUserById(CUR_USER_ID)?.deptId;
+  const assignedAccessors = campResolveCustomerRecord(o)?.deptAccessors?.[deptId] || [];
+  if (!o.accessorId || !assignedAccessors.map(String).includes(o.accessorId)) { showToast('请选择该客户在当前部门已分配的接入人'); return; }
+  if (campaignList.some(c => c.id !== _campaignEditingId && c.customerKey === o.customerKey && String(campGetCreatorDeptId(c)) === String(deptId) && c.accessorId && String(c.accessorId) === o.accessorId)) { showToast('该客户、部门和接入人的 Campaign 已存在'); return; }
   if (!o.appParentId) { showToast('请选择 App'); return; }
   if (!o.appName) { showToast('App 数据无效'); return; }
   if (!['dual', 'ios_only', 'aos_only', 'apk_only'].includes(o.permissionScope)) { showToast('请选择端权限'); return; }
@@ -29941,10 +29999,29 @@ function canSeeSubV2(sub){
     }
     return getDeptDescendants(myDept);
   })();
-  const deptHit = (sub.accessorIds||[]).some(id => allowedDeptSet.has(getUserById(id)?.deptId));
-  return deptHit || sub.createdBy === CUR_USER_ID;
+  const client = [...directClients, ...agencyClients].find(c => c.id === sub.customerId);
+  const assigned = new Set([...allowedDeptSet].flatMap(id => client?.deptAccessors?.[id] || []).map(String));
+  return (sub.accessorIds||[]).some(id => assigned.has(String(id))) || sub.createdBy === CUR_USER_ID;
 }
 function getVisibleSubsV2(parent){ return getSubsByCustomerId(parent.id).filter(canSeeSubV2); }
+function showCustomerCooperation(parentId, subId) {
+  const parent = getParentById(parentId);
+  if (!parent || !getFilteredCustomerV2().some(row => row.id === parentId)) { showToast('无权限查看'); return; }
+  const subs = getVisibleSubsV2(parent).filter(sub => !subId || sub.id === subId);
+  if (subId && !subs.length) { showToast('无权限查看'); return; }
+  const labels = [['p360','P360'],['geo','GEO'],['payableEvent','付费事件'],['payout','结算价格'],['accountAccess','账户权限'],['fixedParameters','固定参数'],['kpis','考核指标'],['otherInfo','其他信息'],['creatives','素材']];
+  const client=[...directClients,...agencyClients].find(c=>c.id===parentId);
+  const me=getUserById(CUR_USER_ID), deptIds=curPerms.dataScope==='cross'?(curPerms.crossDeptIds||[]).flatMap(id=>[...getDeptDescendants(id)]):[...getDeptDescendants(me?.deptId)];
+  const allowed=new Set(deptIds.flatMap(id=>client?.deptAccessors?.[id]||[]).map(String));
+  const columns=new Map();
+  subs.forEach(sub=>(sub.accessorIds||[]).forEach(id=>{if(curPerms.dataScope!=='all'&&!allowed.has(String(id))&&String(id)!==String(CUR_USER_ID))return;const k=String(id);if(!columns.has(k))columns.set(k,[]);columns.get(k).push(sub);}));
+  const fieldDefs=[['company','广告主名称'],['apps','应用及标识'],['mmp','MMP'],...labels,['attachments','附件']];
+  const getValue=(sub,key)=>{const info=sub.cooperation||{};if(key==='company')return parent.company;if(key==='apps')return (sub.apps||[]).map(a=>`${a.appName||'—'} · AOS: ${a.androidId||'—'} · iOS: ${a.iosId||'—'}`).join('；');if(key==='mmp')return sub.mmp;if(key==='attachments')return (info.attachments||[]).map(f=>f.name).join('、');return info[key];};
+  const content=`${columns.size?'':'<div style="padding:10px;color:#86909c">暂无可查看的接入人合作信息</div>'}<div style="overflow:auto"><table class="cm-table" style="width:100%;min-width:460px"><thead><tr><th>字段</th>${[...columns.keys()].map(id=>`<th style="min-width:180px">${campEsc(getUserNameById(Number(id))||id)}</th>`).join('')}</tr></thead><tbody>${fieldDefs.map(([key,label])=>`<tr><td style="color:#86909c;white-space:nowrap">${campEsc(label)}</td>${[...columns.values()].map(records=>`<td style="white-space:pre-wrap;overflow-wrap:anywhere">${records.map((sub,index)=>`${records.length>1?`记录 ${index+1}：`:''}${campEsc(getValue(sub,key)||'—')}`).join('<br>')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  document.querySelector('#moApvDetail .apv-title').textContent = `${parent.company || '客户'} · 合作信息`;
+  document.getElementById('apvDetailBody').innerHTML = content || '<div style="padding:20px;color:#86909c">暂无可查看的合作信息</div>';
+  openMo('moApvDetail');
+}
 function appsSummary(parent){
   const n = (parent.apps||[]).length;
   return `<span class="app-link" onclick="showUnifiedApps('${parent.id}')">${n} 个</span>`;
@@ -29969,15 +30046,16 @@ function renderCustomerSubRow(parent){
   const rows = subs.length ? subs.map(s => `<tr>
     <td>${s.applyGroup||'—'}</td><td>${getUserNameById(s.createdBy) || '—'}</td><td>${(s.accessorIds||[]).map(getUserNameById).join(' / ')||'—'}</td>
     <td>${(s.accessorIds||[]).map(id=>getDeptNameById(getUserById(id)?.deptId)).join(' / ')||'—'}</td>
-    <td>${s.accessTime||'—'}</td><td>${s.entity||'—'}</td><td>${s.legalAddress||'—'}</td><td>${s.paymentTerms||'—'}</td>
+    <td>${s.accessTime||'—'}</td><td>${campEsc((s.adTypes||[]).join(' / ')||'—')}</td><td>${campEsc(s.mmp||'—')}</td><td>${campEsc(s.legalName||'—')}</td><td>${s.entity||'—'}</td><td>${s.legalAddress||'—'}</td><td>${s.paymentTerms||'—'}</td>
     <td>${s.paymentMethod||'—'}</td><td>${s.pocName||'—'}</td><td>${s.email||'—'}</td><td>${s.otherContact||'—'}</td><td>${s.notes||'—'}</td>
     <td>
+      <button class="row-act" onclick="showCustomerCooperation('${parent.id}','${s.id}')"><i class="fa-regular fa-eye"></i> 查看合作信息</button>
       <button class="row-act" onclick="showOperationRecords('customer_sub','${s.id}','Sub ${s.id}')"><i class="fa-regular fa-clock"></i> ${L('操作记录','Operation Records')}</button>
       ${canEdit ? `<button class="row-act" onclick="openSubEdit('${parent.id}','${s.id}')">${T('edit','Edit')}</button>` : ''}
     </td>
   </tr>`).join('') : `<tr><td colspan="14" style="text-align:center;color:#9aa0aa">${T('no_visible_sub','No visible sub records')}</td></tr>`;
   return `<tr><td colspan="10"><div class="cu-sub-wrap"><table class="cu-sub-table">
-    <thead><tr><th>${T('apply_group','Applicant Group')}</th><th>${L('申请人','Applicant')}</th><th>${T('accessor','Accessor')}</th><th>${T('access_dept','Access Dept')}</th><th>${T('access_time','Access Time')}</th><th>Entity</th><th>Legal Address</th><th>Payment Terms</th><th>Payment Method</th><th>POC Name</th><th>Email</th><th>Other Contact</th><th>Notes</th><th>${T('actions','Actions')}</th></tr></thead>
+    <thead><tr><th>${T('apply_group','Applicant Group')}</th><th>${L('申请人','Applicant')}</th><th>${T('accessor','Accessor')}</th><th>${T('access_dept','Access Dept')}</th><th>${T('access_time','Access Time')}</th><th>投放类型</th><th>MMP</th><th>客户主体</th><th>我方主体</th><th>法律地址</th><th>付款条款</th><th>付款方式</th><th>联系人</th><th>邮箱</th><th>其他联系方式</th><th>备注</th><th>${T('actions','Actions')}</th></tr></thead>
     <tbody>${rows}</tbody></table></div></td></tr>`;
 }
 function openCustomerDetailDrawer(parentId){
@@ -30009,7 +30087,7 @@ function openCustomerDetailDrawer(parentId){
     </tbody></table>` : `<div style="font-size:12px;color:#9aa0aa">${L('暂无部门协作信息','No department collaboration data')}</div>`;
   const subsHtml = subs.length ? `<table class="cust-detail-table"><thead><tr>
       <th>${T('apply_group','Applicant Group')}</th><th>${L('申请人','Applicant')}</th><th>${T('accessor','Accessor')}</th><th>${T('access_dept','Access Dept')}</th><th>${T('access_time','Access Time')}</th>
-      <th>Entity</th><th>Legal Address</th><th>Payment Terms</th><th>Payment Method</th><th>POC Name</th><th>Email</th><th>Other Contact</th><th>Notes</th>
+      <th>投放类型</th><th>MMP</th><th>客户主体</th><th>我方主体</th><th>法律地址</th><th>付款条款</th><th>付款方式</th><th>联系人</th><th>邮箱</th><th>其他联系方式</th><th>备注</th><th>操作</th>
     </tr></thead><tbody>
       ${subs.map(s=>`<tr>
         <td>${s.applyGroup||'—'}</td>
@@ -30017,8 +30095,10 @@ function openCustomerDetailDrawer(parentId){
         <td>${(s.accessorIds||[]).map(getUserNameById).join(' / ')||'—'}</td>
         <td>${(s.accessorIds||[]).map(id=>getDeptNameById(getUserById(id)?.deptId)).join(' / ')||'—'}</td>
         <td>${s.accessTime||'—'}</td>
+        <td>${campEsc((s.adTypes||[]).join(' / ')||'—')}</td><td>${campEsc(s.mmp||'—')}</td><td>${campEsc(s.legalName||'—')}</td>
         <td>${s.entity||'—'}</td><td>${s.legalAddress||'—'}</td><td>${s.paymentTerms||'—'}</td><td>${s.paymentMethod||'—'}</td>
         <td>${s.pocName||'—'}</td><td>${s.email||'—'}</td><td>${s.otherContact||'—'}</td><td>${s.notes||'—'}</td>
+        <td><button class="row-act" onclick="showCustomerCooperation('${p.id}','${s.id}')">查看合作信息</button></td>
       </tr>`).join('')}
     </tbody></table>` : `<div style="font-size:12px;color:#9aa0aa">${T('no_visible_sub','No visible sub records')}</div>`;
   document.getElementById('customerDetailBody').innerHTML = `<div class="cust-detail-box">
@@ -30027,6 +30107,12 @@ function openCustomerDetailDrawer(parentId){
     <div class="cust-detail-sec"><div class="cust-detail-hd">${L('App 信息（分行）','App rows')}</div><div class="cust-detail-bd">${appsHtml}</div></div>
     <div class="cust-detail-sec"><div class="cust-detail-hd">${L('子信息（分行）','Sub-record rows')}</div><div class="cust-detail-bd">${subsHtml}</div></div>
   </div>`;
+  const detailBody=document.getElementById('customerDetailBody'), sections=[...detailBody.querySelectorAll('.cust-detail-sec')];
+  const layout=document.createElement('div'); layout.className='cu-detail-layout';
+  const nav=document.createElement('div'); nav.className='cu-detail-nav';
+  const content=document.createElement('div'); content.className='cu-detail-content';
+  ['基本信息','部门协作','应用列表','子记录'].forEach((label,index)=>{const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.className=index===0?'active':'';btn.onclick=()=>{[...nav.children].forEach((b,i)=>{b.classList.toggle('active',i===index);sections[i].style.display=i===index?'':'none';});};nav.appendChild(btn);sections[index].style.display=index===0?'':'none';content.appendChild(sections[index]);});
+  layout.append(nav,content);detailBody.replaceChildren(layout);
   document.getElementById('customerDetailDrawer').classList.add('open');
 }
 function closeCustomerDetailDrawer(){ document.getElementById('customerDetailDrawer').classList.remove('open'); }
@@ -30076,6 +30162,7 @@ function getFilteredCustomerV2(){
   });
 }
 function toggleCustomerExpand(id){ if(customerExpanded.has(id)) customerExpanded.delete(id); else customerExpanded.add(id); renderCustomerUnified(); }
+function resetCustomerFilters(){ ['cmFCompany','cmFAllowedDept','cmFAm','cmFAppId','cmFAppName','cmFAccessor','cmFAccessDept','cmFType','cmFOverallStatus'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});const archived=document.getElementById('cmFShowArchived');if(archived)archived.checked=false;renderCustomerUnified(); }
 function renderCustomerUnified(){
   const list = getFilteredCustomerV2();
   const tbody = document.getElementById('cmUnifiedTbody');
@@ -30091,18 +30178,14 @@ function renderCustomerUnified(){
         ? `<span class="st-pill st-ended">${L('已废弃','Archived')}</span>`
         : getStatusPill(p.status))
       : '—';
-    const row = `<tr>
-      <td><button class="cu-expand-btn" title="${customerExpanded.has(p.id)?T('collapse_sub','Collapse sub records'):T('expand_sub','Expand sub records')}" onclick="toggleCustomerExpand('${p.id}')"><i class="fa-solid ${customerExpanded.has(p.id)?'fa-chevron-down':'fa-chevron-right'}"></i></button></td>
-      <td class="nowrap" style="font-weight:500">${parentVisible ? `<span class="app-link" onclick="openCustomerDetailDrawer('${p.id}')">${p.company}</span>` : T('visible_sub_only','Sub-record only')}</td>
-      <td>${customerTypeLabel(p.customerType)}</td>
-      <td>${parentVisible ? appsSummary(p) : '—'}</td>
-      <td class="nowrap">${parentVisible ? appsVerticalSummary(p) : '—'}</td>
-      <td class="nowrap">${statusCell}</td>
-      <td style="min-width:230px">${parentVisible ? collab : '—'}</td>
-      <td class="nowrap">${p.createdAt||'—'}</td>
-      <td class="nowrap">${getUserNameById(p.createdBy)}</td>
-      <td class="act-col">
-        <button class="row-act" onclick="showClientApps('${p.customerType}','${p.id}')"><i class="fa-regular fa-file-lines"></i> ${T('apply_records','Records')}</button>
+    const deptNames = (p.allowedDepts||[]).map(getDeptNameById).filter(Boolean).join('、') || '—';
+    const amNames = _getDeptAmRows(p).filter(x=>x.am).map(x=>`${x.name}：${x.am}`).join('、') || '—';
+    const row = `<tr class="cu-card-row"><td colspan="10"><div class="cu-customer-card">
+      <div class="cu-card-logo"><i class="fa-regular fa-building"></i></div>
+      <div class="cu-card-main"><strong><span class="app-link" onclick="openCustomerDetailDrawer('${p.id}')">${parentVisible ? campEsc(p.company) : '仅可见子记录'}</span></strong><div><span class="cu-type">${customerTypeLabel(p.customerType)}</span> <span class="cu-muted">ID：${campEsc(p.id)}</span></div><div>应用：${parentVisible ? appsSummary(p) : '—'}</div><div>创建人：${campEsc(getUserNameById(p.createdBy)||'—')}</div><div>创建时间：${campEsc(p.createdAt||'—')}</div></div>
+      <div class="cu-card-info"><span>可用部门</span><div>${campEsc(deptNames)}</div></div><div class="cu-card-info"><span>整体状态</span><div>${statusCell}</div></div><div class="cu-card-info"><span>部门协作</span><div>${parentVisible ? collab : '—'}</div></div><div class="cu-card-info"><span>AM</span><div>${campEsc(amNames)}</div></div><div class="cu-card-info"><span>是否 KA</span><div>${p.isKA===true?'是':p.isKA===false?'否':'—'}</div></div>
+      <div class="cu-card-actions">
+        <button class="row-act" onclick="showCustomerCooperation('${p.id}')"><i class="fa-regular fa-eye"></i> 合作信息</button>
         <button class="row-act" onclick="showOperationRecords('customer','${p.id}')"><i class="fa-regular fa-clock"></i> ${L('操作记录','Operation Records')}</button>
         ${canEdit ? `<button class="row-act" onclick="openClientAmModal('${p.customerType}','${p.id}')"><i class="fa-solid fa-user-tie"></i> AM</button>
         <button class="row-act" onclick="openDeptAssignModal('${p.customerType}','${p.id}')"><i class="fa-solid fa-building-user"></i> ${T('allowed_depts','Allowed Depts')}</button>
@@ -30111,9 +30194,8 @@ function renderCustomerUnified(){
         ${isArchived
           ? `<button class="row-act-icon" onmouseenter="showTip(this,'${L('恢复','Restore')}')" onmouseleave="hideTip()" onclick="restoreClient('${p.id}')"><i class="fa-solid fa-rotate-left"></i></button>`
           : `<button class="row-act-icon danger" onmouseenter="showTip(this,'${L('废弃','Archive')}')" onmouseleave="hideTip()" onclick="archiveClient('${p.id}')"><i class="fa-solid fa-box-archive"></i></button>`}` : ''}
-      </td>
-    </tr>`;
-    return row + renderCustomerSubRow(p);
+      </div></div></td></tr>`;
+    return row;
   }).join('');
 }
 function buildUnifiedCustomerPage(){
@@ -30137,6 +30219,7 @@ function buildUnifiedCustomerPage(){
           <input type="checkbox" id="cmFShowArchived" onchange="renderCustomerUnified()">
           ${L('显示已废弃','Show archived')}
         </label>
+        <button class="cm-btn cm-btn-ghost cm-btn-sm" onclick="resetCustomerFilters()">重置</button>
       </div>
       <div class="cm-table-wrap"><table class="cm-table"><thead><tr>
         <th style="width:34px"></th><th style="min-width:150px">${T('cust_company','Company')}</th><th style="min-width:72px">${T('cust_type','Client Type')}</th><th style="min-width:84px">App</th><th style="min-width:120px">Vertical</th>
@@ -30147,8 +30230,8 @@ function buildUnifiedCustomerPage(){
 function buildParentEditFormHtml(p){
   return `<div class="fg-row"><div class="fg"><label class="fl">客户类型</label>
       <select class="fs" id="cf_type"><option value="direct" ${p.customerType==='direct'?'selected':''}>直客</option><option value="agency" ${p.customerType==='agency'?'selected':''}>代理</option></select></div>
-      <div class="fg"><label class="fl">客户公司名称</label><input class="fi" id="cf_company" value="${p.company||''}"></div></div>
-    <div class="fg"><label class="fl">整体合作状态</label><select class="fs" id="cf_status">${CUSTOMER_STATUS_OPTS.map(s=>`<option ${((p.status||'正常合作')===s)?'selected':''}>${s}</option>`).join('')}</select></div>
+      <div class="fg"><label class="fl">客户名称</label><input class="fi" id="cf_company" value="${p.company||''}"></div></div>
+    <div class="fg-row"><div class="fg"><label class="fl">整体合作状态</label><select class="fs" id="cf_status">${CUSTOMER_STATUS_OPTS.map(s=>`<option ${((p.status||'正常合作')===s)?'selected':''}>${s}</option>`).join('')}</select></div><div class="fg"><label class="fl">是否 KA</label><select class="fs" id="cf_isKA"><option value="" ${p.isKA==null?'selected':''}>未设置</option><option value="yes" ${p.isKA===true?'selected':''}>是</option><option value="no" ${p.isKA===false?'selected':''}>否</option></select></div></div>
     <div class="fg"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><label class="fl">App 列表</label><button type="button" class="cm-btn cm-btn-outline cm-btn-sm" onclick="addAppRow()"><i class="fa-solid fa-plus"></i> 添加 App</button></div>
       <div class="app-rows-wrap" id="appRowsWrap">${(p.apps||[{}]).map((a,i)=>buildAppRowHtml(i,a)).join('')}</div></div>`;
 }
@@ -30157,7 +30240,10 @@ function buildSubEditFormHtml(sub, parent){
   return `<div class="fg"><label class="fl">${T('apply_group','Applicant Group')}</label><input class="fi" id="sf_applyGroup" value="${sub.applyGroup||''}" disabled></div>
     <div class="fg"><label class="fl">${T('accessor','Accessor')}</label><select class="fs" id="sf_accessorIds" multiple size="4">${accessorOptions}</select></div>
     <div class="fg"><label class="fl">${T('access_time','Access Time')}</label><input class="fi" id="sf_accessTime" type="date" value="${sub.accessTime||''}"></div>
-    <div class="fg"><label class="fl">Entity</label><input class="fi" id="sf_entity" value="${sub.entity||''}"></div>
+    <div class="fg"><label class="fl">我方主体</label><select class="fs" id="sf_entity"><option value="">请选择我方主体</option>${customerEntityOptions(sub.entity)}</select></div>
+    <div class="fg"><label class="fl">Type</label><div>${['CTV','VTA','CTA'].map(x=>`<label style="margin-right:12px"><input type="checkbox" name="sf_adTypes" value="${x}" ${(sub.adTypes||[]).includes(x)?'checked':''}> ${x}</label>`).join('')}</div></div>
+    <div class="fg"><label class="fl">MMP</label><select class="fs" id="sf_mmp"><option value="">请选择</option>${['Appsflyer','Adjust','Singular','Tenjin','其他','Kochava','Branch',...(['Apptrove','Others'].includes(sub.mmp)?[sub.mmp]:[])].map(x=>`<option ${sub.mmp===x?'selected':''}>${x}</option>`).join('')}</select></div>
+    <div class="fg"><label class="fl">客户主体</label><input class="fi" id="sf_legalName" value="${campEsc(sub.legalName||'')}"></div>
     <div class="fg"><label class="fl">Legal Address</label><input class="fi" id="sf_legalAddress" value="${sub.legalAddress||''}"></div>
     <div class="fg-row"><div class="fg"><label class="fl">Payment Terms</label><input class="fi" id="sf_paymentTerms" value="${sub.paymentTerms||''}"></div><div class="fg"><label class="fl">Payment Method</label><input class="fi" id="sf_paymentMethod" value="${sub.paymentMethod||''}"></div></div>
     <div class="fg-row"><div class="fg"><label class="fl">POC Name</label><input class="fi" id="sf_pocName" value="${sub.pocName||''}"></div><div class="fg"><label class="fl">Email</label><input class="fi" id="sf_email" value="${sub.email||''}"></div></div>
@@ -30169,35 +30255,54 @@ function collectParentEditData(){
     appName:r.querySelector('[data-role=appName]')?.value.trim()||'', vertical:r.querySelector('[data-role=vertical]')?.value.trim()||'',
     iosId:r.querySelector('[data-role=iosId]')?.value.trim()||'', androidId:r.querySelector('[data-role=androidId]')?.value.trim()||'',
   })).filter(a => a.appName || a.iosId || a.androidId);
-  return { customerType:document.getElementById('cf_type')?.value||'direct', company:document.getElementById('cf_company')?.value.trim()||'', status:document.getElementById('cf_status')?.value||'正常合作', apps };
+  const kaValue=document.getElementById('cf_isKA')?.value||'';
+  return { customerType:document.getElementById('cf_type')?.value||'direct', company:document.getElementById('cf_company')?.value.trim()||'', status:document.getElementById('cf_status')?.value||'正常合作', isKA:kaValue===''?null:kaValue==='yes', apps };
 }
 function collectSubEditData(){
   const accessorIds = normalizeAccessorIds(Array.from(document.getElementById('sf_accessorIds')?.selectedOptions||[]).map(o=>parseInt(o.value)));
   return {
-    accessorIds,
+    accessorIds, adTypes:Array.from(document.querySelectorAll('input[name="sf_adTypes"]:checked')).map(el=>el.value), mmp:document.getElementById('sf_mmp')?.value||'', legalName:document.getElementById('sf_legalName')?.value.trim()||'',
     accessTime:document.getElementById('sf_accessTime')?.value||'', entity:document.getElementById('sf_entity')?.value.trim()||'',
     legalAddress:document.getElementById('sf_legalAddress')?.value.trim()||'', paymentTerms:document.getElementById('sf_paymentTerms')?.value.trim()||'',
     paymentMethod:document.getElementById('sf_paymentMethod')?.value.trim()||'', pocName:document.getElementById('sf_pocName')?.value.trim()||'',
     email:document.getElementById('sf_email')?.value.trim()||'', otherContact:document.getElementById('sf_otherContact')?.value.trim()||'', notes:document.getElementById('sf_notes')?.value.trim()||''
   };
 }
+function campPreviewCustomerLogo(input){
+  const box = input.closest('.cm-logo-upload')?.querySelector('.cm-logo-box');
+  const file = input.files?.[0];
+  if (!box) return;
+  if (!file) { box.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i>'; return; }
+  const reader = new FileReader();
+  reader.onload = () => { const img = document.createElement('img'); img.alt = '客户公司 Logo'; img.src = reader.result; box.replaceChildren(img); };
+  reader.readAsDataURL(file);
+}
+function customerEntityOptions(value){const options=['Moboost','MingleAds','Vibewave','Adachieve','Smartlead','Apptimi','Tarrific','NashFlow','Upstrive','RTB MAX','Adnov','Advibrance','Other'];if(value&&!options.includes(value))options.push(value);return options.map(x=>`<option value="${campEsc(x)}" ${value===x?'selected':''}>${campEsc(x)}</option>`).join('');}
+function customerCoopMulti(key,label,options){return `<div class="fg"><label class="fl">${label}<span class="req">*</span></label><details class="ov-multi"><summary>请选择${label}</summary><div class="ov-multi-menu">${options.map(x=>`<label><input type="checkbox" value="${campEsc(x)}" onchange="customerCoopMultiChange('${key}',this)">${campEsc(x)}</label>`).join('')}</div><input type="hidden" id="cf_coop_${key}" value=""></details></div>`;}
+function customerCoopMultiChange(key,input){const box=input.closest('details'),values=[...box.querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value);box.querySelector('input[type=hidden]').value=values.join(', ');box.querySelector('summary').textContent=values.length?values.join(', '):'请选择'+(key==='geo'?'投放地区':'付费事件');}
 function buildUnifiedCustomerFormHtml(data){
   const d = data || {};
   const accessorOptions = users.map(u => `<option value="${u.id}" ${(d.accessorIds||[]).includes(u.id)?'selected':''}>${u.name}（${getDeptNameById(u.deptId)}）</option>`).join('');
   const apps = d.apps && d.apps.length ? d.apps : [{}];
   return `
-    <div class="fg-row"><div class="fg"><label class="fl">客户类型<span class="req">*</span></label>
-      <select class="fs" id="cf_type"><option value="direct" ${(d.customerType||'direct')==='direct'?'selected':''}>直客</option><option value="agency" ${(d.customerType||'direct')==='agency'?'selected':''}>代理</option></select></div>
-      <div class="fg"><label class="fl">客户公司名称<span class="req">*</span></label><input class="fi" id="cf_company" value="${d.company||''}"></div></div>
-    <div class="fg"><label class="fl">接入时间</label><input class="fi" id="cf_accessTime" type="date" value="${d.accessTime||new Date().toISOString().slice(0,10)}"></div>
-    <div class="fg"><label class="fl">接入人</label><select class="fs" id="cf_accessorIds" multiple size="4">${accessorOptions}</select></div>
-    <div class="fg-row"><div class="fg"><label class="fl">Entity</label><input class="fi" id="cf_entity" value="${d.entity||''}"></div><div class="fg"><label class="fl">Legal Address</label><input class="fi" id="cf_legalAddr" value="${d.legalAddress||''}"></div></div>
-    <div class="fg-row"><div class="fg"><label class="fl">Payment Terms</label><input class="fi" id="cf_payTerms" value="${d.paymentTerms||''}"></div><div class="fg"><label class="fl">Payment Method</label><input class="fi" id="cf_payMethod" value="${d.paymentMethod||''}"></div></div>
-    <div class="fg-row"><div class="fg"><label class="fl">POC Name</label><input class="fi" id="cf_pocName" value="${d.pocName||''}"></div><div class="fg"><label class="fl">Email</label><input class="fi" id="cf_email" value="${d.email||''}"></div></div>
-    <div class="fg"><label class="fl">Other Contact</label><input class="fi" id="cf_otherContact" value="${d.otherContact||''}"></div>
-    <div class="fg"><label class="fl">Notes</label><textarea class="ft" id="cf_notes">${d.notes||''}</textarea></div>
-    <div class="fg"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><label class="fl">App 列表</label><button type="button" class="cm-btn cm-btn-outline cm-btn-sm" onclick="addAppRow()"><i class="fa-solid fa-plus"></i> 添加 App</button></div>
-      <div class="app-rows-wrap" id="appRowsWrap">${apps.map((a,i)=>buildAppRowHtml(i,a)).join('')}</div></div>`;
+    <div class="fg"><label class="fl">客户公司标识</label><div class="cm-logo-upload"><label class="cm-logo-box" for="cf_logo"><i class="fa-solid fa-cloud-arrow-up"></i></label><input id="cf_logo" type="file" accept="image/png,image/jpeg" style="display:none" onchange="campPreviewCustomerLogo(this)"><span style="font-size:11px;color:#86909c">建议：1024×1024 格式：PNG、JPG</span></div></div>
+    <div class="fg-row"><div class="fg"><label class="fl">客户名称<span class="req">*</span></label><input class="fi" id="cf_company" value="${campEsc(d.company||'')}" placeholder="请输入客户名称"></div><div class="fg"><label class="fl">客户类型<span class="req">*</span></label>
+      <select class="fs" id="cf_type"><option value="direct" ${(d.customerType||'direct')==='direct'?'selected':''}>直客</option><option value="agency" ${(d.customerType||'direct')==='agency'?'selected':''}>代理</option></select></div></div>
+    <div class="fg-row"><div class="fg"><label class="fl">接入人<span class="req">*</span></label><select class="fs" id="cf_accessorIds"><option value="">请选择接入人</option>${accessorOptions}</select></div><div class="fg"><label class="fl">接入时间<span class="req">*</span></label><input class="fi" id="cf_accessTime" type="date" value="${d.accessTime||new Date().toISOString().slice(0,10)}"></div></div>
+    <div class="fg-row"><div class="fg"><label class="fl">客户主体</label><input class="fi" id="cf_legalName" value="${campEsc(d.legalName||'')}"></div><div class="fg"><label class="fl">法律地址</label><input class="fi" id="cf_legalAddr" value="${campEsc(d.legalAddress||'')}"></div></div>
+    <div class="fg"><label class="fl">我方主体</label><select class="fs" id="cf_entity"><option value="">请选择我方主体</option>${customerEntityOptions(d.entity)}</select></div>
+    <div class="fg-row"><div class="fg"><label class="fl">付款条款</label><input class="fi" id="cf_payTerms" value="${d.paymentTerms||''}"></div><div class="fg"><label class="fl">付款方式</label><input class="fi" id="cf_payMethod" value="${d.paymentMethod||''}"></div></div>
+    <div class="fg-row"><div class="fg"><label class="fl">联系人姓名</label><input class="fi" id="cf_pocName" value="${d.pocName||''}"></div><div class="fg"><label class="fl">邮箱</label><input class="fi" id="cf_email" value="${d.email||''}"></div></div>
+    <div class="fg-row"><div class="fg"><label class="fl">其他联系方式</label><input class="fi" id="cf_otherContact" value="${d.otherContact||''}"></div><div class="fg"><label class="fl">备注</label><input class="fi" id="cf_notes" value="${campEsc(d.notes||'')}"></div></div>
+    <div class="fg"><button type="button" class="cm-btn cm-btn-sm cm-add-app" onclick="addAppRow()">＋ 新增 App</button>
+      <div class="app-rows-wrap" id="appRowsWrap">${apps.map((a,i)=>buildAppRowHtml(i,a)).join('')}</div></div>
+    <div style="border-top:1px solid #e5e6eb;padding-top:14px"><h4>合作信息</h4><div style="font-size:12px;color:#86909c;margin-bottom:10px">广告主名称、应用名称和应用 ID 使用上方填写的信息。</div>
+    <div class="fg"><label class="fl">投放类型<span class="req">*</span></label><div style="display:flex;gap:16px">${['CTV','VTA','CTA'].map(x=>`<label><input type="checkbox" name="cf_adTypes" value="${x}" ${(d.adTypes||[]).includes(x)?'checked':''}> ${x}</label>`).join('')}</div></div>
+    <div class="fg"><label class="fl">MMP<span class="req">*</span></label><select class="fs" id="cf_mmp"><option value="">请选择</option>${['Appsflyer','Adjust','Singular','Tenjin','其他','Kochava','Branch',...(['Apptrove','Others'].includes(d.mmp)?[d.mmp]:[])].map(x=>`<option value="${x}" ${d.mmp===x?'selected':''}>${x}</option>`).join('')}</select></div>
+    <div class="fg"><label class="fl">P360 状态<span class="req">*</span></label><select class="fs" id="cf_coopP360"><option value="">请选择</option>${['Subscribed, but no access','Not subscribed','Yes, they give us access'].map(value=>`<option value="${value}">${value}</option>`).join('')}</select></div>
+    ${customerCoopMulti('geo','投放地区',OFF_AUDIENCE_ATTR_COUNTRY_CODES)}${customerCoopMulti('payableEvent','付费事件',OFF_AUDIENCE_EVENTS)}
+    ${[['payout','结算价格',true],['accountAccess','账户权限',true],['fixedParameters','固定参数',true],['kpis','考核指标',true],['otherInfo','其他信息',false],['creatives','素材',false]].map(([key,label,required])=>`<div class="fg"><label class="fl">${label}${required?'<span class="req">*</span>':''}</label><textarea class="ft" id="cf_coop_${key}"></textarea></div>`).join('')}
+    <div class="fg"><label class="fl">附件</label><input class="fi" type="file" id="cf_coopAttachment" multiple></div></div>`;
 }
 function collectUnifiedCustomerFormData(){
   const accessorIds = normalizeAccessorIds(Array.from(document.getElementById('cf_accessorIds')?.selectedOptions||[]).map(o=>parseInt(o.value)));
@@ -30208,11 +30313,11 @@ function collectUnifiedCustomerFormData(){
     androidId:r.querySelector('[data-role=androidId]')?.value.trim()||'',
   })).filter(a => a.appName || a.iosId || a.androidId);
   return {
-    customerType: document.getElementById('cf_type')?.value || 'direct',
+    logo:document.getElementById('cf_logo')?.files?.[0] || null, customerType: document.getElementById('cf_type')?.value || 'direct',
     company: document.getElementById('cf_company')?.value.trim() || '',
     status: '正常合作',
     accessTime: document.getElementById('cf_accessTime')?.value || '',
-    accessorIds, entity: document.getElementById('cf_entity')?.value.trim()||'',
+    accessorIds, adTypes:Array.from(document.querySelectorAll('input[name="cf_adTypes"]:checked')).map(el=>el.value), mmp:document.getElementById('cf_mmp')?.value||'', legalName:document.getElementById('cf_legalName')?.value.trim()||'', entity: document.getElementById('cf_entity')?.value.trim()||'',
     legalAddress: document.getElementById('cf_legalAddr')?.value.trim()||'',
     paymentTerms: document.getElementById('cf_payTerms')?.value.trim()||'',
     paymentMethod: document.getElementById('cf_payMethod')?.value.trim()||'',
@@ -30220,6 +30325,7 @@ function collectUnifiedCustomerFormData(){
     email: document.getElementById('cf_email')?.value.trim()||'',
     otherContact: document.getElementById('cf_otherContact')?.value.trim()||'',
     notes: document.getElementById('cf_notes')?.value.trim()||'',
+    cooperation: {p360:document.getElementById('cf_coopP360')?.value||'', ...Object.fromEntries(['geo','payableEvent','payout','accountAccess','fixedParameters','kpis','otherInfo','creatives'].map(k=>[k,document.getElementById('cf_coop_'+k)?.value.trim()||''])), attachments:Array.from(document.getElementById('cf_coopAttachment')?.files||[])},
     apps
   };
 }
@@ -30277,6 +30383,11 @@ function submitCmApplication() {
   const d = collectUnifiedCustomerFormData();
   if (!d.company) { showToast(T('company_required', 'Company is required')); return; }
   if (!d.accessorIds.length) { showToast(T('accessor_required', 'Select at least one accessor')); return; }
+  if (!d.accessTime) { showToast('请选择接入时间'); return; }
+  if (!d.adTypes.length) { showToast('请选择 Type'); return; }
+  if (!d.mmp) { showToast('请选择 MMP'); return; }
+  if (!d.apps.length || d.apps.some(app => !app.appName || !app.androidId || !app.iosId)) { showToast('请填写 App name、AOS app id 和 iOS app id'); return; }
+  for (const [key,label] of [['p360','P360'],['geo','GEO'],['payableEvent','Payable event'],['payout','Payout'],['accountAccess','Account access'],['fixedParameters','Fixed parameters'],['kpis','KPIs']]) { if (!d.cooperation[key]) { showToast(`请填写合作信息 ${label}`); return; } }
   const huntRefId = _cmDrawerFromHuntId;
   applications.push({ id: 'APP' + String(nextAppId++).padStart(3, '0'), type: d.customerType, approvalType: 'customer', applicantId: CUR_USER_ID, submittedAt: new Date().toISOString().slice(0, 10), status: 'pending', rejectReason: '', approvedAt: '', data: d });
   if (huntRefId) {
@@ -30363,7 +30474,7 @@ function saveCmEdit(){
   const p = getParentById(editingParentId); if (!p) return;
   if (cmEditMode === 'parent') {
     const d = collectParentEditData();
-    p.customerType = d.customerType; p.company = d.company; p.status = d.status; p.apps = d.apps;
+    p.customerType = d.customerType; p.company = d.company; p.status = d.status; p.isKA = d.isKA; p.apps = d.apps;
     addOperationLog('customer', p.id, '编辑', `编辑父信息：${p.company || p.id}`);
   } else {
     const d = collectSubEditData();
@@ -30463,7 +30574,7 @@ confirmBizConfig = function(){
     const pid = (a.type === 'direct' ? 'DC' : 'AG') + String(Math.floor(Math.random()*900)+100);
     const apps = a.data.apps?.length ? a.data.apps : [{ appName:a.data.appName||'', vertical:a.data.vertical||'', iosId:a.data.iosId||'', androidId:a.data.androidId||'' }];
     customerParents.push({
-      id: pid, customerType:a.type, company:a.data.company, apps,
+      id: pid, customerType:a.type, company:a.data.company, logo:a.data.logo||null, apps,
       status:CUSTOMER_STATUS_OPTS.includes(a.data.status)?a.data.status:'正常合作', allowedDepts:selected,
       deptStatuses:{}, deptAM:{}, deptAssignReasons:{}, createdAt:today, createdBy:a.applicantId
     });
@@ -30471,7 +30582,7 @@ confirmBizConfig = function(){
     customerSubs.push({
       id:newSubId, customerId:pid, applyGroup:getDeptNameById(getUserById(a.applicantId)?.deptId)||'—',
       accessorIds:normalizeAccessorIds(a.data.accessorIds || [a.applicantId]), accessTime:a.data.accessTime||today,
-      entity:a.data.entity||'', legalAddress:a.data.legalAddress||'', paymentTerms:a.data.paymentTerms||'', paymentMethod:a.data.paymentMethod||'',
+      cooperation:a.data.cooperation||null, apps:a.data.apps||[], adTypes:a.data.adTypes||[], mmp:a.data.mmp||'', legalName:a.data.legalName||'', entity:a.data.entity||'', legalAddress:a.data.legalAddress||'', paymentTerms:a.data.paymentTerms||'', paymentMethod:a.data.paymentMethod||'',
       pocName:a.data.pocName||'', email:a.data.email||'', otherContact:a.data.otherContact||'', notes:a.data.notes||'',
       status:normalizeCustomerStatus(a.data.status), createdBy:a.applicantId, createdAt:today
     });
@@ -30492,12 +30603,10 @@ confirmBizConfig = function(){
     const p = getParentById(linkedId);
     if (p) {
       const incoming = normalizeAccessorIds(a.data.accessorIds || [a.applicantId]);
-      const first = getSubsByCustomerId(linkedId)[0];
-      if (first) first.accessorIds = normalizeAccessorIds([...(first.accessorIds||[]), ...incoming]);
       const linkedSubId = `SUB-${linkedId}-${Date.now()}`;
       customerSubs.push({
         id:linkedSubId, customerId:linkedId, applyGroup:getDeptNameById(getUserById(a.applicantId)?.deptId)||'—',
-        accessorIds:incoming, accessTime:a.data.accessTime||today, entity:a.data.entity||'', legalAddress:a.data.legalAddress||'',
+        accessorIds:incoming, accessTime:a.data.accessTime||today, cooperation:a.data.cooperation||null, apps:a.data.apps||[], adTypes:a.data.adTypes||[], mmp:a.data.mmp||'', legalName:a.data.legalName||'', entity:a.data.entity||'', legalAddress:a.data.legalAddress||'',
         paymentTerms:a.data.paymentTerms||'', paymentMethod:a.data.paymentMethod||'', pocName:a.data.pocName||'', email:a.data.email||'',
         otherContact:a.data.otherContact||'', notes:a.data.notes||'', status:normalizeCustomerStatus(a.data.status), createdBy:a.applicantId, createdAt:today
       });
