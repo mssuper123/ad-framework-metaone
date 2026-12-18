@@ -761,6 +761,24 @@ body.dark .cs-item:hover{background:#1c2128}
 body>#cluesPage,body>#huntlistPage,body>#customerPlaceholderPage,body>#campaignPage,body>#campaignFormPage,body>#offerPage,body>#offerFormPage,body>#abtestPage,body>#toolsPage,body>#datapackagePage,body>#dashboardPage,body>#customerPage,body>#pidPage,body>#apvCenterPage,body>#appPage{
   display:none!important;flex:none!important;width:0!important;height:0!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important;padding:0!important;margin:0!important;
 }
+#pkgPerfPage{flex:1;min-height:0;overflow:auto;padding:16px;font-size:13px}
+#pkgPerfPage .cr-filter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#pkgPerfPage :is(select,input){width:100%;min-width:0;font-size:12px}
+#pkgPerfPage header,#pkgPerfPage .cr-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#pkgPerfPage header{margin-bottom:14px;font-size:14px}
+#pkgPerfPage :is(span,small,p){font-size:12px;color:#86909c}
+#pkgPerfPage small{display:block;margin-top:4px}
+#pkgPerfPage p{text-align:center;padding:24px}
+#pkgPerfPage .cm-table{min-width:0;font-size:12px}
+#pkgPerfPage :is(th,td){text-align:right;white-space:nowrap;padding:10px 8px;vertical-align:middle;font-variant-numeric:tabular-nums}
+#pkgPerfPage :is(th,td):first-child{text-align:left;position:sticky;left:0;background:white;z-index:2;font-weight:600}
+#pkgPerfPage th button{background:none;border:none;color:inherit;cursor:pointer;font:inherit;padding:0}
+#pkgPerfPage th button:hover{color:#00afa5}
+#pkgPerfPage tfoot{font-weight:600;background:#f5fbfa}
+#pkgPerfPage .pkg-perf-track{height:4px;width:88px;margin:5px 0 0 auto;border-radius:3px;background:#e4f6f4}
+.pkg-perf-track div{height:100%;border-radius:3px;background:#18b9ac}
+body.dark #pkgPerfPage :is(.cr-card,td:first-child,tfoot){background:#161b22;color:#e6edf3;border-color:#30363d}
+@media(max-width:900px){#pkgPerfPage .cr-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #campaignFormPage,#offerFormPage{padding:0}
 #campaignFormPage .camp-fp-shell,#offerFormPage .camp-fp-shell{flex:1;display:flex;flex-direction:column;min-height:0;background:#fff;border:1px solid #EBEDF0;border-radius:12px;box-shadow:0 1px 6px rgba(0,0,0,.05);overflow:hidden}
 #campaignFormPage .camp-fp-hd,#offerFormPage .camp-fp-hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid #EBEDF0;flex-shrink:0;background:#fff}
@@ -1413,7 +1431,6 @@ button.camp-hs-pill--on:hover{background:#ffccc7}
 .off-aud-behavior-rule .off-aud-rule-main{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center}
 .off-aud-beh-row{display:flex;flex-wrap:nowrap;align-items:center;gap:5px 6px;min-height:32px;flex:1;min-width:0;overflow-x:auto}
 .off-aud-beh-row::-webkit-scrollbar{height:4px}
-.off-aud-beh-metric{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;border-left:1px solid #ebedf0;padding-left:8px;margin-left:2px}
 .off-audience-card .off-aud-ctrl,
 .off-audience-card .off-aud-rule-builder select.fs,
 .off-audience-card .off-aud-attr-rule .fs,
@@ -1440,30 +1457,18 @@ button.camp-hs-pill--on:hover{background:#ffccc7}
 .off-aud-behavior-rule .off-aud-ev-type{width:96px;flex:0 0 96px}
 .off-aud-behavior-rule .off-aud-ev-name{width:120px;flex:0 0 120px}
 .off-aud-behavior-rule .off-aud-ev-action{width:76px;flex:0 0 76px}
-.off-aud-behavior-rule .off-aud-ev-metric{width:84px;flex:0 0 84px}
-.off-aud-behavior-rule .off-aud-ev-op{width:52px;flex:0 0 52px}
-.off-aud-behavior-rule .off-aud-ev-val{width:52px;min-width:48px;flex:0 0 52px}
 .off-aud-behavior-actions{flex-direction:row!important;align-items:center!important;gap:6px!important;padding-top:0!important;flex-shrink:0}
 .off-aud-rule-label{width:22px;height:22px;border-radius:4px;background:#1677ff;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;align-self:center}
 .off-aud-beh-label{background:#1677ff}
 .off-aud-rule-main{flex:1;min-width:0}
 .off-aud-rule-line1{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin-bottom:8px}
 .off-aud-rule-line2{display:flex;flex-wrap:nowrap;align-items:center;gap:8px}
-.off-aud-date-picker{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;min-width:0;min-height:32px;padding:4px 8px;border:1px solid #e0e3eb;border-radius:6px;background:#fff;box-sizing:border-box}
-.off-aud-date-picker>i{color:#86909c;font-size:13px;flex-shrink:0;line-height:1}
-.off-aud-date-picker .off-aud-ev-date{width:76px;flex:0 0 76px;border:none;background:transparent;padding:0 4px;height:32px!important;min-height:32px;line-height:20px;font-size:13px}
-.off-aud-ev-date-range{display:none!important}
-.off-aud-ev-date-custom{display:inline-flex;align-items:center;gap:4px}
-.off-aud-ev-date-custom .fi{width:118px;min-width:100px}
-.off-aud-src-device{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;flex:1 1 100%;min-width:280px}
+.off-aud-src-device{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;flex:1 1 100%;min-width:0;font-size:12px}
 .off-aud-src-device .off-aud-dev-lbl{font-size:12px;color:#86909c;white-space:nowrap}
-.off-aud-src-device .off-aud-dev-id-type{width:72px;flex:0 0 72px}
-.off-aud-src-device .off-aud-dev-metric{width:96px;flex:0 0 96px}
-.off-aud-src-device .off-aud-dev-range{width:72px;flex:0 0 72px;text-align:center}
-.off-aud-src-device .off-aud-dev-op{width:56px;flex:0 0 56px}
-.off-aud-src-device .off-aud-dev-val{width:64px;flex:0 0 64px;text-align:center}
-.off-aud-src-device .off-aud-dev-unit{font-size:12px;color:#4e5969;white-space:nowrap}
-.off-aud-src-rule.is-device-active .off-aud-src-op{display:none}
+.off-aud-src-device .off-aud-dev-op{width:58px;flex:none}
+.off-aud-src-device .fi{width:56px;flex:none;text-align:center;padding:0 4px}
+.off-aud-src-rule .off-aud-src-device .fs{padding-left:8px}
+.off-aud-rule-builder .off-aud-attr-upload{background:none;border:0;cursor:pointer}
 .off-aud-seg-catalog{display:flex;flex-direction:column;gap:8px}
 .off-aud-seg-catalog-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:#fff;border:1px solid #ebedf0;border-radius:8px;cursor:pointer}
 .off-aud-seg-catalog-item:hover{border-color:#bad7ff;background:#f7fbff}
@@ -1494,8 +1499,6 @@ button.camp-hs-pill--on:hover{background:#ffccc7}
 .off-aud-attr-rule:last-child{margin-bottom:0}
 .off-aud-attr-rule .off-aud-attr-field{width:112px;min-width:96px;flex:0 0 112px}
 .off-aud-attr-rule .off-aud-attr-op{width:80px;min-width:72px;flex:0 0 80px}
-.off-aud-attr-rule .off-aud-attr-ua-type{width:88px;min-width:72px;flex:0 0 88px}
-.off-aud-attr-rule .off-aud-attr-ua-channel{min-width:128px;flex:1 1 128px;max-width:200px}
 .off-aud-attr-val-wrap{display:flex;align-items:center;gap:6px;flex:1;min-width:120px}
 .off-aud-attr-val-wrap .off-aud-attr-val-sel{flex:1 1 160px;min-width:140px;max-width:220px}
 .off-aud-attr-val-wrap .off-aud-attr-val{flex:1;min-width:100px}
@@ -1518,14 +1521,12 @@ button.camp-hs-pill--on:hover{background:#ffccc7}
 .off-aud-src-group:last-child{margin-bottom:0}
 .off-aud-src-group .off-aud-inner-rail{margin-bottom:0}
 .off-aud-src-rule{flex-wrap:wrap;align-items:center}
-.off-aud-src-rule .off-aud-src-field{width:132px;min-width:108px;max-width:148px;flex:0 0 132px}
+.off-aud-src-rule .off-aud-src-field{width:148px;min-width:108px;max-width:148px;flex:0 0 148px}
 .off-aud-src-rule .off-aud-src-op{width:72px;min-width:64px;flex:0 0 72px}
 .off-aud-src-rule .off-aud-attr-val-wrap{flex:1 1 200px;min-width:160px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .off-aud-src-rule .off-aud-src-apps{min-width:120px;max-width:200px;height:32px}
 .off-aud-src-rule .off-aud-src-target{width:100px;flex:0 0 100px}
 .off-aud-src-rule .off-aud-src-cat,.off-aud-src-rule .off-aud-src-app-sel{min-width:108px;max-width:160px;flex:0 0 auto}
-.off-aud-src-rule .off-aud-src-days{width:72px;flex:0 0 72px;text-align:center}
-.off-aud-src-rule .off-aud-src-traffic-type{min-width:100px;max-width:140px;flex:0 0 auto}
 .off-aud-src-adx-sel{min-width:140px;max-width:200px;height:32px;margin:0}
 .off-aud-src-ds-chks{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap}
 .off-aud-src-ds-chks label{display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;white-space:nowrap}
@@ -3436,7 +3437,7 @@ body.dark #themeToggleBtn:hover{background:rgba(240,192,64,.12)}
 .ov-channel-types{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.ov-channel-type{height:29px;padding:0 10px;border:1px solid #cfe4e8;border-radius:999px;background:#fff;color:#55717a;font-size:12px;cursor:pointer}.ov-channel-type.is-active{background:#e3fbfb;border-color:#21c4c8;color:#078f95;font-weight:700}.ov-channel-grid{display:grid;grid-template-columns:minmax(320px,.9fr) minmax(420px,1.1fr);gap:12px;margin-bottom:12px}.ov-channel-chart{height:300px;position:relative}.ov-channel-ranks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ov-channel-rank-card{padding:14px}.ov-channel-rank-card h4{margin:0 0 8px;font-size:13px;color:#263643}.ov-channel-rank{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;gap:7px;align-items:center;padding:8px 3px;border-bottom:1px solid #edf1f3;font-size:12px}.ov-channel-rank:last-child{border-bottom:0}.ov-channel-rank-no{color:#8a98a8;font-weight:700}.ov-channel-rank-no.top-1{color:#b7791f}.ov-channel-rank-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#344451;font-weight:600}.ov-channel-rank-type{font-size:10px;color:#8a98a8}.ov-channel-rank-value{text-align:right;color:#263743}.ov-channel-rank-pct{text-align:right;color:#8a98a8;font-size:11px}.ov-channel-table{min-width:1450px}.ov-channel-table th{cursor:pointer;user-select:none}.ov-channel-table th:hover{color:#16898e}.ov-channel-sort{color:#16898e}.ov-channel-caption{margin-top:4px;color:#8a98a8;font-size:11px}
 .ov-app-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}.ov-app-rank-card{padding:14px}.ov-app-rank-card h4{margin:0 0 8px;font-size:13px;color:#263643}.ov-app-rank{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:9px 3px;border-bottom:1px solid #edf1f3;font-size:12px}.ov-app-rank:last-child{border-bottom:0}.ov-app-rank-no{color:#8a98a8;font-weight:700}.ov-app-rank-no.top-1{color:#b7791f}.ov-app-rank-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#344451;font-weight:600}.ov-app-rank-value{text-align:right;color:#263743}.ov-app-rank-pct{text-align:right;color:#8a98a8;font-size:11px}.ov-app-grid{display:grid;grid-template-columns:minmax(320px,.9fr) minmax(420px,1.1fr);gap:12px;margin-bottom:12px}.ov-app-chart{height:300px;position:relative}.ov-app-category-list{display:flex;flex-direction:column;gap:2px}.ov-app-category-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 3px;border-bottom:1px solid #edf1f3;font-size:12px}.ov-app-category-row:last-child{border-bottom:0}.ov-app-category-rank{color:#8a98a8}.ov-app-category-name{color:#344451;font-weight:600}.ov-app-category-value{text-align:right;color:#263743}.ov-app-category-pct{text-align:right;color:#8a98a8;font-size:11px}.ov-app-table{min-width:1450px}.ov-app-table th{cursor:pointer;user-select:none}.ov-app-table th:hover{color:#16898e}.ov-app-sort{color:#16898e}.ov-app-caption{margin-top:4px;color:#8a98a8;font-size:11px}
 .ov-advertiser-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}.ov-advertiser-card{padding:14px}.ov-advertiser-card h4{margin:0 0 8px;font-size:13px;color:#263643}.ov-advertiser-rank{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:9px 3px;border-bottom:1px solid #edf1f3;font-size:12px}.ov-advertiser-rank:last-child{border-bottom:0}.ov-advertiser-no{color:#8a98a8;font-weight:700}.ov-advertiser-no.top-1{color:#b7791f}.ov-advertiser-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#344451;font-weight:600}.ov-advertiser-value{text-align:right;color:#263743}.ov-advertiser-pct{text-align:right;color:#8a98a8;font-size:11px}.ov-advertiser-table{min-width:1480px}.ov-advertiser-table th{cursor:pointer;user-select:none}.ov-advertiser-table th:hover{color:#16898e}.ov-advertiser-sort{color:#16898e}.ov-advertiser-caption{margin-top:4px;color:#8a98a8;font-size:11px}
-.ov-reject-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}.ov-reject-kpi{padding:17px 18px;border-left:4px solid #ef5350}.ov-reject-kpi span{display:block;color:#7b8797;font-size:12px}.ov-reject-kpi strong{display:block;margin-top:7px;color:#cf1322;font-size:24px}.ov-reject-charts{margin-bottom:12px}.ov-reject-chart{height:360px;position:relative}.ov-reject-tabs{display:flex;gap:6px}.ov-reject-tab{height:30px;padding:0 13px;border:1px solid #cfe4e8;border-radius:6px;background:#fff;color:#55717a;font-size:12px;cursor:pointer}.ov-reject-tab.is-active{background:#17bfc4;border-color:#17bfc4;color:#fff}.ov-reject-table th{cursor:pointer;user-select:none}.ov-reject-table th:hover,.ov-reject-sort{color:#16898e!important}.ov-reject-modal{position:fixed;inset:0;z-index:950;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.48)}.ov-reject-modal.is-open{display:flex}.ov-reject-modal-box{width:760px;max-width:calc(100vw - 32px);max-height:calc(100vh - 40px);display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:16px;box-shadow:0 24px 70px rgba(15,23,42,.24)}.ov-reject-modal-hd{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid #edf1f3}.ov-reject-modal-hd h3{margin:0;font-size:16px;color:#263643}.ov-reject-modal-close{width:30px;height:30px;border:0;border-radius:7px;background:#f2f4f7;color:#667085;cursor:pointer}.ov-reject-modal-body{overflow:auto;padding:16px 20px 20px}.ov-reject-entity-link{border:0;background:transparent;padding:0;color:#087fef;font:inherit;font-weight:700;cursor:pointer}.ov-reject-entity-link:hover{text-decoration:underline}@media(max-width:980px){.ov-reject-kpis{grid-template-columns:1fr}.ov-reject-chart{height:300px}}
+.ov-reject-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}.ov-reject-kpi{padding:17px 18px;border-left:4px solid #ef5350}.ov-reject-kpi span{display:block;color:#7b8797;font-size:12px}.ov-reject-kpi strong{display:block;margin-top:7px;color:#cf1322;font-size:24px}.ov-reject-charts{margin-bottom:12px}.ov-reject-chart{height:clamp(460px,40vw,540px);position:relative}.ov-reject-tabs{display:flex;gap:6px}.ov-reject-tab{height:30px;padding:0 13px;border:1px solid #cfe4e8;border-radius:6px;background:#fff;color:#55717a;font-size:12px;cursor:pointer}.ov-reject-tab.is-active{background:#17bfc4;border-color:#17bfc4;color:#fff}.ov-reject-table th{cursor:pointer;user-select:none}.ov-reject-table th:hover,.ov-reject-sort{color:#16898e!important}.ov-reject-modal{position:fixed;inset:0;z-index:950;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.48)}.ov-reject-modal.is-open{display:flex}.ov-reject-modal-box{width:760px;max-width:calc(100vw - 32px);max-height:calc(100vh - 40px);display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:16px;box-shadow:0 24px 70px rgba(15,23,42,.24)}.ov-reject-modal-hd{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid #edf1f3}.ov-reject-modal-hd h3{margin:0;font-size:16px;color:#263643}.ov-reject-modal-close{width:30px;height:30px;border:0;border-radius:7px;background:#f2f4f7;color:#667085;cursor:pointer}.ov-reject-modal-body{overflow:auto;padding:16px 20px 20px}.ov-reject-entity-link{border:0;background:transparent;padding:0;color:#087fef;font:inherit;font-weight:700;cursor:pointer}.ov-reject-entity-link:hover{text-decoration:underline}@media(max-width:980px){.ov-reject-kpis{grid-template-columns:1fr}.ov-reject-chart{height:300px}}
 .ov-rank-list{display:flex;flex-direction:column;gap:8px}.ov-rank-row{display:grid;grid-template-columns:28px minmax(0,1fr) 100px;gap:8px;align-items:center;cursor:pointer;padding:5px 4px;border-radius:6px}.ov-rank-row:hover{background:#f3fbfc}.ov-rank-no{color:#90a3ae;font-size:12px}.ov-rank-name{font-size:12px;color:#33454f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ov-rank-value{text-align:right;color:#263743;font-size:12px;font-weight:650}.ov-bar-track{height:5px;background:#edf2f4;border-radius:999px;overflow:hidden;margin-top:4px}.ov-bar{height:100%;background:linear-gradient(90deg,#22c7ca,#71d9dc);border-radius:999px}
 .ov-table-wrap{overflow:auto;border:1px solid #edf1f3;border-radius:8px}.ov-table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}.ov-table th{background:#f7fafb;color:#778594;font-weight:600;text-align:left;padding:10px;border-bottom:1px solid #e7eef1}.ov-table td{padding:10px;border-bottom:1px solid #edf1f3;color:#344451}.ov-table tbody tr:last-child td{border-bottom:0}.ov-table tbody tr:hover{background:#f5fcfc}.ov-link{color:#087fef;cursor:pointer;font-weight:600}.ov-link:hover{text-decoration:underline}.ov-right{text-align:right!important}.ov-muted{color:#8997a5!important}.ov-empty{padding:30px;text-align:center;color:#8a98a8}.ov-section-title{font-size:13px;font-weight:700;color:#53636f;margin:3px 0 10px}.ov-chip{display:inline-flex;border-radius:999px;background:#eefafa;color:#148a8f;padding:3px 7px;font-size:10px;margin-right:4px}.ov-quality-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}.ov-quality-kpi{padding:14px;border-left:3px solid #f15b5b}.ov-quality-kpi strong{display:block;font-size:21px;color:#ee5353;margin-top:6px}.ov-detail-metrics{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #e8eef1;border-radius:8px;overflow:hidden;margin-bottom:14px}.ov-detail-metrics>div{padding:12px;border-right:1px solid #e8eef1}.ov-detail-metrics>div:last-child{border-right:0}.ov-detail-metrics span{display:block;color:#8796a5;font-size:12px}.ov-detail-metrics strong{display:block;margin-top:6px;font-size:18px;color:#263742}
 @media(max-width:1280px){.ov-filter-grid{grid-template-columns:repeat(4,1fr)}.ov-kpi-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:820px){.ov-scroll{padding:12px}.ov-grid-2,.ov-grid-equal{grid-template-columns:1fr}.ov-filter-grid,.ov-kpi-grid,.ov-quality-grid{grid-template-columns:repeat(2,1fr)}.ov-head{display:block}.ov-updated{padding-top:6px}}
@@ -3707,7 +3708,13 @@ body.dark #themeToggleBtn:hover{background:rgba(240,192,64,.12)}
         </div>
       </div>
       <div class="nav-item" data-page="tools" onclick="navTo(this)"><span class="ni"><i class="fa-solid fa-screwdriver-wrench"></i></span><span class="nl" data-i18n-page="tools"></span><span class="nav-tip" data-i18n-page="tools"></span></div>
-      <div class="nav-item" data-page="datapackage" onclick="navTo(this)"><span class="ni"><i class="fa-solid fa-cubes"></i></span><span class="nl" data-i18n-page="datapackage"></span><span class="nav-tip" data-i18n-page="datapackage"></span></div>
+      <div class="nav-section" id="sec-datapackage">
+        <div class="nav-sec-hd" id="hd-datapackage" onclick="toggleSec('datapackage')"><span class="ni"><i class="fa-solid fa-cubes"></i></span><span class="nl" data-i18n-page="datapackage"></span><i class="fa-solid fa-chevron-down nav-caret"></i><span class="nav-tip" data-i18n-page="datapackage"></span></div>
+        <div class="nav-children" id="children-datapackage">
+          <div class="nav-child" data-page="datapackage" onclick="navChild(this,'datapackage')"><span class="nav-dot"></span><span class="nl" data-i18n-page="pkg_pack"></span><span class="nav-tip" data-i18n-page="pkg_pack"></span></div>
+          <div class="nav-child" data-page="pkg_perf" onclick="navChild(this,'datapackage')"><span class="nav-dot"></span><span class="nl" data-i18n-page="pkg_perf"></span><span class="nav-tip" data-i18n-page="pkg_perf"></span></div>
+        </div>
+      </div>
     </div>
 
     <!-- 审批中心 -->
@@ -5286,6 +5293,7 @@ body.dark #themeToggleBtn:hover{background:rgba(240,192,64,.12)}
   </div>
 </div>
 
+<div id="pkgPerfPage" style="display:none"></div>
 <div id="datapackagePage" style="display:none">
   <div class="lh-card" style="min-height:0;display:flex;flex-direction:column">
     <div class="pkg-filter">
@@ -7162,7 +7170,7 @@ const PAGE_TO_MENU = {
   dashboard_monitor:'dashboard_monitor', dashboard_overview:'dashboard_overview', dashboard_ctit:'dashboard_ctit', dashboard_itet:'dashboard_itet',
   clues:'clues', huntlist:'huntlist', customer:'customer',
   channel:'channel', app:'app', pid:'pid', event:'event', campaign:'campaign', campaign_outbound:'campaign_outbound', offer:'offer',
-  abtest:'abtest', reports:'reports', finance:'finance', tools:'tools', datapackage:'datapackage',
+  abtest:'abtest', reports:'reports', finance:'finance', tools:'tools', datapackage:'datapackage', pkg_perf:'datapackage',
   settings:'settings', dept:'dept', roles:'roles_mgmt',
   myapps:'myapps', pendingapps:'pendingapps',
 };
@@ -7244,6 +7252,8 @@ const PAGES = {
   finance_rate:{icon:'fa-money-bill-transfer',zh:'汇率管理',   en:'Exchange Rates'},
   finance_template:{icon:'fa-file-lines',     zh:'发票模板',en:'Invoice Templates'},
   tools:      {icon:'fa-screwdriver-wrench',  zh:'工具箱',     en:'Toolbox'},
+  pkg_pack:{icon:'fa-cubes', zh:'打包', en:'Packaging'},
+  pkg_perf:{icon:'fa-chart-column', zh:'数据表现', en:'Data Performance'},
   datapackage:{icon:'fa-cubes',               zh:'数据包',     en:'Data Packages'},
   settings:   {icon:'fa-gear',               zh:'设置',       en:'Settings'},
   clues:      {icon:'fa-lightbulb',           zh:'线索管理',   en:'Clues'},
@@ -8505,11 +8515,13 @@ function applyRolePermissions(roleId) {
   const normalizeDataScope = s => ['all','dept','cross'].includes(s) ? s : 'dept';
   curPerms = {menus: menuSet, buttons: btnSet, dataScope: normalizeDataScope(perms.dataScope || 'all'), crossDeptIds: perms.crossDeptIds || []};
   curRoleId = roleId;
+  _cr.rows = null; // 角色切换后按当前部门范围重建报表数据
+  pkgPerfFilters = {};
 
   // ── Nav leaf items ──
   document.querySelectorAll('.nav-item[data-page], .nav-child[data-page]').forEach(el => {
     const mid = PAGE_TO_MENU[el.dataset.page] || el.dataset.page;
-    if (el.dataset.page === 'tools' || el.dataset.page === 'datapackage') { el.style.display = ''; return; }
+    if (el.dataset.page === 'tools' || mid === 'datapackage') { el.style.display = ''; return; }
     el.style.display = menuPermVisible(menuSet, mid) ? '' : 'none';
   });
   // ── Nav sections ──
@@ -8534,7 +8546,7 @@ function applyRolePermissions(roleId) {
     (menuSet.has('adcenter') || adcenterKids.some(id => menuSet.has(id))) ? '' : 'none';
 
   // ── If current page is hidden, go to first visible ──
-  if (!menuPermVisible(menuSet, curPage) && curPage !== 'tools' && curPage !== 'datapackage') {
+  if (!menuPermVisible(menuSet, curPage) && curPage !== 'tools' && curPage !== 'datapackage' && curPage !== 'pkg_perf') {
     const fallback = Object.entries(PAGE_TO_MENU).find(([pageId, mid]) => menuPermVisible(menuSet, mid) || menuPermVisible(menuSet, pageId));
     if (fallback) {
       const el = document.querySelector(`[data-page="${fallback[0]}"]`);
@@ -8551,6 +8563,7 @@ function applyRolePermissions(roleId) {
     if (curPage === 'offer') initOfferPage();
     if (curPage === 'abtest') initAbtestPage();
     if (curPage === 'tools') initToolboxPage();
+    if (curPage === 'pkg_perf') initPkgPerf(true);
     if (curPage === 'datapackage') initDatapackagePage();
     if (isDashboardMonitorPage(curPage)) initDashboardPage();
     if (curPage === 'pid')      initPidPage();
@@ -11706,7 +11719,7 @@ function appMgmtEsc(s) {
 let appMgmtList = [
   { id:'APP_001', systemId:'APP20260415001', name:'Lucky Casino Pro', emoji:'🎰', category:'game', storeLabelZh:'游戏', storeLabelEn:'Game',
     storeTagKeys:['as_recommend','gs_top'],
-    tags:['Betting'], bizKeys:['betting'], risk:'reject-high', grade:'A', rejectRisk:'high', throttleRisk:'mid',
+    tags:['Betting'], businessPath:{zh:['博彩', 'Betting'],en:['Gambling', 'Betting']}, bizKeys:['betting'], risk:'reject-high', grade:'A', rejectRisk:'high', throttleRisk:'mid',
     platCounts:{ ios:3, android:5, apk:3 },
     deployments:{
       ios:[
@@ -11730,7 +11743,7 @@ let appMgmtList = [
   },
   { id:'APP_002', systemId:'APP20260412002', name:'Crypto Wallet Plus', emoji:'👛', category:'finance', storeLabelZh:'金融', storeLabelEn:'Finance',
     storeTagKeys:['as_editor','gs_recommend'],
-    tags:['金融','Web3'], bizKeys:['finance','web3'], risk:'rate-mid', grade:'B', rejectRisk:'none', throttleRisk:'mid',
+    tags:['金融','Web3'], businessPath:{zh:['金融', 'Web3'],en:['Finance', 'Web3']}, bizKeys:['finance','web3'], risk:'rate-mid', grade:'B', rejectRisk:'none', throttleRisk:'mid',
     platCounts:{ ios:2, android:3, apk:1 },
     deployments:{
       ios:[
@@ -11749,7 +11762,7 @@ let appMgmtList = [
   },
   { id:'APP_003', systemId:'APP20260308003', name:'Social Connect', emoji:'💬', category:'social', storeLabelZh:'社交', storeLabelEn:'Social',
     storeTagKeys:['as_new','gs_editor'],
-    tags:['社交'], bizKeys:['social'], risk:'rate-low', grade:'A', rejectRisk:'low', throttleRisk:'low',
+    tags:['社交'], businessPath:{zh:['社交', '即时通讯'],en:['Social', 'Messaging']}, bizKeys:['social'], risk:'rate-low', grade:'A', rejectRisk:'low', throttleRisk:'low',
     platCounts:{ ios:4, android:4, apk:0 },
     deployments:{
       ios:[{ regionZh:'美国', flag:'🇺🇸', appleId:'5544332211', subId:'IOS-US-003', status:'ok', version:'3.2.1', minOs:'iOS 15.0+', age:'12+', size:'88.0 MB', released:'2026-02-14', updated:'2026-04-11', storeUrl:'https://apps.apple.com/us/app/id5544332211' }],
@@ -11759,7 +11772,7 @@ let appMgmtList = [
   },
   { id:'APP_004', systemId:'APP20260201004', name:'E-Commerce Hub', emoji:'🛒', category:'ecom', storeLabelZh:'电商', storeLabelEn:'E-commerce',
     storeTagKeys:['as_recommend','gs_recommend'],
-    tags:['电商','工具'], bizKeys:['ecom','tool'], risk:'rate-mid', grade:'C', rejectRisk:'mid', throttleRisk:'high',
+    tags:['电商','工具'], businessPath:{zh:['电商', '综合购物'],en:['E-commerce', 'Shopping']}, bizKeys:['ecom','tool'], risk:'rate-mid', grade:'C', rejectRisk:'mid', throttleRisk:'high',
     platCounts:{ ios:1, android:2, apk:2 },
     deployments:{
       ios:[{ regionZh:'中国', flag:'🇨🇳', appleId:'1122334455', subId:'IOS-CN-004', status:'ok', version:'4.0.0', minOs:'iOS 13.0+', age:'12+', size:'210 MB', released:'2025-10-01', updated:'2026-03-30', storeUrl:'https://apps.apple.com/cn/app/id1122334455' }],
@@ -11775,7 +11788,7 @@ let appMgmtList = [
   },
   { id:'APP_005', systemId:'APP20260120005', name:'Fitness Tracker Pro', emoji:'🏃', category:'health', storeLabelZh:'健康', storeLabelEn:'Health',
     storeTagKeys:['as_editor','gs_top'],
-    tags:['健康'], bizKeys:['health'], risk:'rate-low', grade:'B', rejectRisk:'none', throttleRisk:'low',
+    tags:['健康'], businessPath:{zh:['健康', '运动健身'],en:['Health', 'Fitness']}, bizKeys:['health'], risk:'rate-low', grade:'B', rejectRisk:'none', throttleRisk:'low',
     platCounts:{ ios:2, android:1, apk:2 },
     deployments:{
       ios:[
@@ -20179,7 +20192,7 @@ function offerValidateNewOfferPayload(o, camp) {
   if (chErr) return chErr;
   const clickRedirectErr = offerValidateClickRedirectConfig(o.clickRedirectConfig);
   if (clickRedirectErr) return clickRedirectErr;
-  const audErr = offerValidateAudienceConfig(o.audienceConfig, camp);
+  const audErr = offerValidateAudienceConfig(o.audienceConfig, camp, o.offerKind);
   if (audErr) return audErr;
   const runErr = offerValidateRunConfig(o.runConfig, camp, o.placementType);
   if (runErr) return runErr;
@@ -25240,8 +25253,6 @@ const OFF_AUDIENCE_OFFLINE_TAG_FIELDS = [
   { id: 'language', label: '语言', placeholder: '如 en, zh' },
   { id: 'country', label: '国家/地区', placeholder: '如 US, CN' },
   { id: 'os', label: '操作系统', placeholder: '如 iOS, Android' },
-  { id: 'gender', label: '性别', placeholder: 'male / female' },
-  { id: 'age', label: '年龄段', placeholder: '如 18-25' },
 ];
 const OFF_AUDIENCE_OFFLINE_TAG_OPS = [
   { v: 'eq', l: '等于' },
@@ -25276,6 +25287,7 @@ const OFF_AUDIENCE_BEHAVIOR_EVENT_TREE = [
       { id: 'checkout', label: 'checkout' },
     ],
   },
+  { id: 'custom', get label() { return L('自定义','Custom'); }, events: [] },
 ];
 const OFF_AUDIENCE_EVENTS = OFF_AUDIENCE_BEHAVIOR_EVENT_TREE.flatMap(t => t.events.map(e => e.id));
 const OFF_AUDIENCE_ATTR_GEO_LABELS = {
@@ -25287,48 +25299,30 @@ const OFF_AUDIENCE_ATTR_GEO_LABELS = {
 };
 const OFF_AUDIENCE_ATTR_COUNTRY_CODES = ['US', 'CN', 'CA', 'UK', 'DE', 'FR', 'JP', 'KR', 'TW', 'AU', 'HK', 'SG', 'VN', 'TH', 'PH', 'ID', 'IN', 'BR', 'MX'];
 const OFF_AUDIENCE_ATTR_OS_OPTS = [
-  { v: 'all', l: 'all' },
-  { v: 'ios', l: 'ios' },
-  { v: 'aos', l: 'aos' },
-];
-const OFF_AUDIENCE_ATTR_UA_TYPES = [
-  { v: 'ios', l: 'ios' },
-  { v: 'aos', l: 'aos' },
-  { v: 'tv', l: 'tv' },
-];
-const OFF_AUDIENCE_ATTR_UA_TV_CHANNELS = [
-  { v: 'ruku', l: 'Roku' },
-  { v: 'apple', l: 'Apple TV' },
-  { v: 'fire_tv', l: 'Fire TV' },
-  { v: 'android_tv', l: 'Android TV' },
-  { v: 'samsung', l: 'Samsung TV' },
+  { v: 'ios', l: 'iOS' },
+  { v: 'aos', l: 'Android' },
+  { v: 'others', l: 'Others' },
 ];
 const OFF_AUDIENCE_ATTR_FIELDS = [
-  { id: 'language', label: 'language', hint: '选择语言；「是」表示命中所选语言，「不是」表示排除' },
-  { id: 'country', label: 'country', hint: '选择国家；「是」表示命中所选国家，「不是」表示排除' },
-  { id: 'region', label: 'region', hint: '选择投放区域；「是」表示命中所选区域，「不是」表示排除' },
-  { id: 'os', label: 'os', hint: '选择操作系统（all / ios / aos）；「是」/「不是」。Offer 配置时须与 Campaign App ID 版本一致' },
-  { id: 'brand', label: 'brand', hint: '选择设备品牌；支持多选。亦可上传名单文件（xlsx/txt）' },
-  { id: 'model', label: 'model', hint: '选择机型；支持多选。亦可上传名单文件（xlsx/txt）' },
-  { id: 'osversion', label: 'os version', hint: '系统版本：最小=不低于，最大=不高于，区间=闭区间' },
-  { id: 'gender', label: 'gender', hint: '选择性别' },
-  { id: 'age', label: 'age', hint: '选择年龄段，支持多选' },
-  { id: 'ip', label: 'ip', hint: '填写 IP 段位，如 222.111；支持 是 / 不是 / 含 / 不含' },
-  { id: 'ua', label: 'ua', hint: '选择终端类型 ios / aos / tv；tv 时可指定渠道（如 Roku、Apple TV）' },
+  { id: 'language', label: 'Language', hint: '选择语言；「是」表示命中所选语言，「不是」表示排除' },
+  { id: 'country', label: 'Country', hint: '选择国家；「是」表示命中所选国家，「不是」表示排除' },
+  { id: 'city', label: 'City', get hint() { return L('选择或输入城市','Select or enter a city'); } },
+  { id: 'os', label: 'OS', hint: '选择操作系统（iOS / Android / Others）；「是」/「不是」。Offer 配置时须与 Campaign App ID 版本一致' },
+  { id: 'brand', label: 'Brand', hint: '选择设备品牌；支持手动输入。亦可上传名单文件（xlsx/txt）' },
+  { id: 'model', label: 'Model', hint: '选择机型；支持手动输入。亦可上传名单文件（xlsx/txt）' },
+  { id: 'osversion', label: 'OS Version', hint: '系统版本：最小=不低于，最大=不高于，区间=闭区间' },
+  { id: 'ip', label: 'IP', hint: '填写 IP 段位，如 222.111；支持 是 / 不是' },
 ];
-const OFF_AUDIENCE_ATTR_CATEGORICAL = new Set(['language', 'country', 'region', 'os', 'brand', 'model', 'gender', 'age']);
+const OFF_AUDIENCE_ATTR_CATEGORICAL = new Set(['language', 'country', 'city', 'os', 'brand', 'model']);
 const OFF_AUDIENCE_ATTR_OPS = {
   language: [{ v: 'is', l: '是' }, { v: 'is_not', l: '不是' }],
   country: [{ v: 'is', l: '是' }, { v: 'is_not', l: '不是' }],
-  region: [{ v: 'is', l: '是' }, { v: 'is_not', l: '不是' }],
+  city: [{ v: 'is', l: '是' }, { v: 'is_not', l: '不是' }],
   os: [{ v: 'is', l: '是' }, { v: 'is_not', l: '不是' }],
   brand: [{ v: 'is', l: '是' }, { v: 'is_not', l: '不是' }],
   model: [{ v: 'is', l: '是' }, { v: 'is_not', l: '不是' }],
-  gender: [{ v: 'is', l: '是' }, { v: 'is_not', l: '不是' }],
-  age: [{ v: 'is', l: '是' }, { v: 'is_not', l: '不是' }],
-  ip: [{ v: 'is', l: '是' }, { v: 'is_not', l: '不是' }, { v: 'contains', l: '含' }, { v: 'not_contains', l: '不含' }],
-  ua: [{ v: 'is', l: '是' }, { v: 'is_not', l: '不是' }],
-  osversion: [{ v: 'min', l: '最小' }, { v: 'max', l: '最大' }, { v: 'range', l: '区间' }],
+  ip: [{ v: 'is', l: '是' }, { v: 'is_not', l: '不是' }],
+  osversion: [{ v: 'min', l: '≥' }, { v: 'max', l: '≤' }, { v: 'range', l: '区间' }],
 };
 const OFF_AUDIENCE_ATTR_VALUE_OPTIONS = {
   language: [
@@ -25354,25 +25348,14 @@ const OFF_AUDIENCE_ATTR_VALUE_OPTIONS = {
     { v: 'pixel8', l: 'Pixel 8' },
     { v: 'redmi_note', l: 'Redmi Note' },
   ],
-  gender: [
-    { v: 'male', l: '男' },
-    { v: 'female', l: '女' },
-  ],
-  age: [
-    { v: '18-24', l: '18-24' },
-    { v: '25-34', l: '25-34' },
-    { v: '35-44', l: '35-44' },
-    { v: '45-54', l: '45-54' },
-    { v: '55+', l: '55+' },
-  ],
   country: OFF_AUDIENCE_ATTR_COUNTRY_CODES.map(v => ({ v, l: OFF_AUDIENCE_ATTR_GEO_LABELS[v] || v })),
-  region: (typeof CAMP_REGION_OPTS !== 'undefined' ? CAMP_REGION_OPTS : ['ALL', 'US', 'SEA']).map(v => ({ v, l: OFF_AUDIENCE_ATTR_GEO_LABELS[v] || v })),
+  city: ['New York','London','Tokyo','Singapore','Berlin','Shanghai'].map(v=>({v,l:v})),
   os: OFF_AUDIENCE_ATTR_OS_OPTS,
 };
 function offerCampPermissionScopeToOsAllowed(scope) {
   if (scope === 'ios_only') return ['ios'];
   if (scope === 'aos_only' || scope === 'apk_only') return ['aos'];
-  return ['all', 'ios', 'aos'];
+  return ['ios', 'aos', 'others'];
 }
 function offerGetAttrOsAllowedValues(camp) {
   if (_audTagScope === 'pkg') return OFF_AUDIENCE_ATTR_OS_OPTS.map(o => o.v);
@@ -25381,7 +25364,7 @@ function offerGetAttrOsAllowedValues(camp) {
     const pt = document.getElementById('off_placement')?.value || '';
     const platforms = offerGetRunPlatformsForOffer({ placementType: pt, runConfig: _offerFormState.runConfig }, camp);
     if (platforms.length === 1) return platforms[0] === 'apk' || platforms[0] === 'aos' ? ['aos'] : ['ios'];
-    if (platforms.includes('ios') && platforms.includes('aos')) return ['all', 'ios', 'aos'];
+    if (platforms.includes('ios') && platforms.includes('aos')) return ['ios', 'aos', 'others'];
   }
   if (!camp) return OFF_AUDIENCE_ATTR_OS_OPTS.map(o => o.v);
   campNormalizeCampaign(camp);
@@ -25447,8 +25430,7 @@ function audTagSyncFromDom() {
   const root = audTagStateRoot();
   const attrHost = document.getElementById(audTagElId('AttributeRules'));
   if (!attrHost) return root;
-  const attrSecOp = document.querySelector('[data-combine-scope="attr-section"]')?.dataset?.combineOp;
-  if (attrSecOp) root.userAttributes.groupCombineOp = offerNormalizeCombineOp(attrSecOp);
+  root.tagCombineOp = root.userAttributes.groupCombineOp = root.userBehavior.groupCombineOp = root.userSource.groupCombineOp = 'and';
   const attrGroups = [];
   document.querySelectorAll(`${audTagSel('AttributeRules')} > .off-aud-attr-group`).forEach(groupEl => {
     const rules = [...groupEl.querySelectorAll('.off-aud-attr-rule')].map(el => offerReadAttributeRuleFromEl(el));
@@ -25457,8 +25439,6 @@ function audTagSyncFromDom() {
     }
   });
   root.userAttributes.groups = attrGroups;
-  const behSecOp = document.querySelector('[data-combine-scope="beh-section"]')?.dataset?.combineOp;
-  if (behSecOp) root.userBehavior.groupCombineOp = offerNormalizeCombineOp(behSecOp);
   const behGroups = [];
   document.querySelectorAll(`${audTagSel('BehaviorRules')} > .off-aud-beh-group`).forEach(groupEl => {
     const rules = [...groupEl.querySelectorAll('.off-aud-behavior-rule')].map(el => offerReadBehaviorRuleFromEl(el));
@@ -25467,8 +25447,6 @@ function audTagSyncFromDom() {
     }
   });
   root.userBehavior.eventGroups = behGroups;
-  const srcSecOp = document.querySelector('[data-combine-scope="src-section"]')?.dataset?.combineOp;
-  if (srcSecOp) root.userSource.groupCombineOp = offerNormalizeCombineOp(srcSecOp);
   const srcGroups = [];
   document.querySelectorAll(`${audTagSel('SourceRules')} > .off-aud-src-group`).forEach(groupEl => {
     const rules = [...groupEl.querySelectorAll('.off-aud-src-rule')].map(el => offerReadSourceRuleFromEl(el));
@@ -25477,8 +25455,6 @@ function audTagSyncFromDom() {
     }
   });
   root.userSource.groups = srcGroups;
-  const tagOp = document.querySelector('[data-combine-scope="tag"]')?.dataset?.combineOp;
-  if (tagOp) root.tagCombineOp = offerNormalizeCombineOp(tagOp);
   if (_audTagScope === 'off') {
     const ac = offerGetAudienceState();
     if (ac.realtime?.tagConditions) {
@@ -25504,9 +25480,9 @@ function offerMigrateAttrOperator(op, attrId) {
     return 'min';
   }
   if (attrId === 'ip') {
-    if (['is', 'is_not', 'contains', 'not_contains'].includes(o)) return o;
+    if (['is', 'is_not'].includes(o)) return o;
     if (o === 'eq' || o === 'in') return 'is';
-    if (o === 'ne' || o === 'not_in') return 'is_not';
+    if (o === 'not_contains' || o === 'ne' || o === 'not_in') return 'is_not';
     return 'is';
   }
   if (o === 'is' || o === 'is_not') return o;
@@ -25540,39 +25516,20 @@ function offerNormalizeAttributeRule(r) {
       valueMax: '',
     };
   }
-  if (field.id === 'ua') {
-    const ops = OFF_AUDIENCE_ATTR_OPS.ua;
-    const op = offerMigrateAttrOperator(r.operator, 'ua');
-    const safeOp = ops.some(x => x.v === op) ? op : ops[0].v;
-    const tvChannelIds = new Set(OFF_AUDIENCE_ATTR_UA_TV_CHANNELS.map(c => c.v));
-    let uaType = String(r.uaType || '').trim();
-    let value = String(r.value != null ? r.value : '').trim();
-    if (!['ios', 'aos', 'tv'].includes(uaType)) {
-      if (['ios', 'aos'].includes(value)) uaType = value;
-      else if (tvChannelIds.has(value)) uaType = 'tv';
-      else uaType = 'ios';
-    }
-    if (uaType !== 'tv') value = uaType;
-    else if (!tvChannelIds.has(value)) value = '';
-    return { attribute: 'ua', operator: safeOp, uaType, value, valueMax: '' };
-  }
   const ops = OFF_AUDIENCE_ATTR_OPS[field.id] || OFF_AUDIENCE_ATTR_OPS.language;
   const op = offerMigrateAttrOperator(r.operator, field.id);
   const safeOp = ops.some(x => x.v === op) ? op : ops[0].v;
   let value = String(r.value != null ? r.value : '').trim();
   if (field.id === 'os' && value === 'android') value = 'aos';
+  if (field.id === 'brand' || field.id === 'model') {
+    value = OFF_AUDIENCE_ATTR_VALUE_OPTIONS[field.id].find(o=>o.l===value)?.v || value;
+  }
   return {
     attribute: field.id,
     operator: safeOp,
     value,
     valueMax: '',
   };
-}
-function offerAttrUaTypeLabel(uaType) {
-  return OFF_AUDIENCE_ATTR_UA_TYPES.find(t => t.v === uaType)?.l || uaType || '—';
-}
-function offerAttrUaChannelLabel(channel) {
-  return OFF_AUDIENCE_ATTR_UA_TV_CHANNELS.find(c => c.v === channel)?.l || channel || '—';
 }
 function offerFormatAttrValueLabel(attrId, value) {
   if (!value) return '—';
@@ -25592,12 +25549,6 @@ function offerFormatAttributeRuleDetail(r) {
     if (r.operator === 'range') return `${campEsc(m.label)} ${campEsc(opL)} ${campEsc(r.value || '—')} ~ ${campEsc(r.valueMax || '—')}`;
     return `${campEsc(m.label)} ${campEsc(opL)} ${campEsc(r.value || '—')}`;
   }
-  if (r.attribute === 'ua') {
-    if (r.uaType === 'tv') {
-      return `${campEsc(m.label)} ${campEsc(opL)} tv · ${campEsc(offerAttrUaChannelLabel(r.value))}`;
-    }
-    return `${campEsc(m.label)} ${campEsc(opL)} ${campEsc(offerAttrUaTypeLabel(r.uaType))}`;
-  }
   const valL = offerFormatAttrValueLabel(r.attribute, r.value);
   return `${campEsc(m.label)} ${campEsc(opL)} ${campEsc(valL)}`;
 }
@@ -25612,13 +25563,14 @@ function offerCombineOpJoin(op) {
 }
 function offerRenderLogicBadge(op, onClick) {
   const n = offerNormalizeCombineOp(op);
+  if (!onClick) return `<span class="off-aud-rule-rail-badge" style="cursor:default">${L('且','AND')}</span>`;
   const click = onClick ? ` onclick="${onClick}"` : '';
   return `<button type="button" class="off-aud-rule-rail-badge" data-combine-op="${n}"${click} title="点击切换且/或">${offerCombineOpCn(n)}</button>`;
 }
 function offerRenderSectionInnerRail(scope, combineOp, bodyHtml) {
   const op = offerNormalizeCombineOp(combineOp);
   return `<div class="off-aud-inner-rail" data-combine-scope="${scope}" data-combine-op="${op}">
-    <div class="off-aud-rule-rail">${offerRenderLogicBadge(op, `offerToggleCombineOp('${scope}')`)}<span class="off-aud-rule-rail-line"></span></div>
+    <div class="off-aud-rule-rail">${offerRenderLogicBadge('and')}<span class="off-aud-rule-rail-line"></span></div>
     <div class="off-aud-inner-body">${bodyHtml}</div>
   </div>`;
 }
@@ -25629,19 +25581,10 @@ function offerToggleCombineOp(scope, gi) {
   audTagMutateSync();
   const ac = audTagStateRoot();
   const flip = op => (offerNormalizeCombineOp(op) === 'and' ? 'or' : 'and');
-  if (scope === 'tag') {
-    ac.tagCombineOp = flip(ac.tagCombineOp);
-    if (_audTagScope !== 'pkg' && ac.realtime?.tagConditions) ac.realtime.tagConditions.tagCombineOp = ac.tagCombineOp;
-  } else if (scope === 'attr-section') {
-    ac.userAttributes.groupCombineOp = flip(ac.userAttributes.groupCombineOp);
-  } else if (scope === 'attr-group' && ac.userAttributes.groups[gi]) {
+  if (scope === 'attr-group' && ac.userAttributes.groups[gi]) {
     ac.userAttributes.groups[gi].combineOp = flip(ac.userAttributes.groups[gi].combineOp);
-  } else if (scope === 'beh-section') {
-    ac.userBehavior.groupCombineOp = flip(ac.userBehavior.groupCombineOp);
   } else if (scope === 'beh-group' && ac.userBehavior.eventGroups[gi]) {
     ac.userBehavior.eventGroups[gi].combineOp = flip(ac.userBehavior.eventGroups[gi].combineOp);
-  } else if (scope === 'src-section') {
-    ac.userSource.groupCombineOp = flip(ac.userSource.groupCombineOp);
   } else if (scope === 'src-group' && ac.userSource.groups[gi]) {
     ac.userSource.groups[gi].combineOp = flip(ac.userSource.groups[gi].combineOp);
   }
@@ -25654,25 +25597,21 @@ function offerToggleCombineOp(scope, gi) {
 }
 function offerNormalizeAttributeGroup(g) {
   g = g || {};
-  const rules = Array.isArray(g.rules) ? g.rules.map(offerNormalizeAttributeRule) : [];
+  const rules = Array.isArray(g.rules) ? g.rules.filter(r=>OFF_AUDIENCE_ATTR_FIELDS.some(f=>f.id===r.attribute)).map(offerNormalizeAttributeRule) : [];
   return { combineOp: offerNormalizeCombineOp(g.combineOp), rules };
 }
 function offerMigrateUserAttributesRules(ua) {
   ua = ua || {};
   if (Array.isArray(ua.groups)) {
     const groups = ua.groups.map(offerNormalizeAttributeGroup).filter(g => (g.rules || []).length);
-    return { expanded: ua.expanded !== false, groupCombineOp: offerNormalizeCombineOp(ua.groupCombineOp), groups };
+    return { expanded: ua.expanded !== false, groupCombineOp: 'and', groups };
   }
   const rules = [];
   if (Array.isArray(ua.rules) && ua.rules.length) {
-    rules.push(...ua.rules.map(offerNormalizeAttributeRule));
+    rules.push(...ua.rules.filter(r=>OFF_AUDIENCE_ATTR_FIELDS.some(f=>f.id===r.attribute)).map(offerNormalizeAttributeRule));
   } else {
     const lang = String(ua.language != null ? ua.language : '').trim();
     if (lang) rules.push({ attribute: 'language', operator: 'is', value: lang });
-    const gender = String(ua.gender != null ? ua.gender : '').trim();
-    if (gender) rules.push({ attribute: 'gender', operator: 'is', value: gender });
-    const age = String(ua.age != null ? ua.age : '').trim();
-    if (age) rules.push({ attribute: 'age', operator: 'is', value: age });
     const os = ua.osVersion || {};
     if (os.minVersion && os.eliminate) {
       rules.push({ attribute: 'osversion', operator: 'range', value: String(os.minVersion).trim(), valueMax: String(os.eliminate).trim() });
@@ -25703,11 +25642,7 @@ function offerAttrOpLabel(attrId, op) {
   return ops.find(o => o.v === op)?.l || op;
 }
 function offerBuildDefaultBehaviorRule() {
-  return {
-    datePreset: 'yesterday', dateFrom: '', dateTo: '',
-    action: 'done', eventType: 'standard', eventName: 'install',
-    metric: 'count', operator: 'gte', value: 1,
-  };
+  return { action: 'done', eventType: 'standard', eventName: 'install' };
 }
 function offerGetBehaviorEventTypeMeta(typeId) {
   return OFF_AUDIENCE_BEHAVIOR_EVENT_TREE.find(t => t.id === typeId) || OFF_AUDIENCE_BEHAVIOR_EVENT_TREE[0];
@@ -25717,10 +25652,7 @@ function offerGetBehaviorEventsForType(typeId) {
 }
 function offerResolveBehaviorEventType(eventName, hintType) {
   const name = String(eventName || '').trim();
-  if (hintType && OFF_AUDIENCE_BEHAVIOR_EVENT_TREE.some(t => t.id === hintType)) {
-    const events = offerGetBehaviorEventsForType(hintType);
-    if (events.some(e => e.id === name)) return hintType;
-  }
+  if (OFF_AUDIENCE_BEHAVIOR_EVENT_TREE.some(t => t.id === hintType)) return hintType;
   for (const t of OFF_AUDIENCE_BEHAVIOR_EVENT_TREE) {
     if (t.events.some(e => e.id === name)) return t.id;
   }
@@ -25736,17 +25668,13 @@ function offerBehaviorEventNameLabel(typeId, eventName) {
 function offerFormatBehaviorRuleDetail(r, ri) {
   r = offerNormalizeBehaviorRule(r);
   const act = r.action === 'not_done' ? '未做过' : '做过';
-  const d = offerResolveBehaviorDates(r);
-  const metric = r.metric === 'days' ? '天数' : '总次数';
-  const op = r.operator === 'lte' ? '≤' : r.operator === 'eq' ? '=' : '≥';
   const typeL = offerBehaviorEventTypeLabel(r.eventType);
   const evL = offerBehaviorEventNameLabel(r.eventType, r.eventName);
   const lbl = typeof ri === 'number' ? offerBehaviorRuleLabel(ri) : '';
-  return `${lbl} ${campEsc(d.label)} ${campEsc(d.from)}~${campEsc(d.to)} ${act} · ${campEsc(typeL)} / ${campEsc(evL)} · ${metric}${op}${r.value}${r.metric === 'days' ? '天' : '次'}`;
+  return `${lbl} ${act} · ${campEsc(typeL)} / ${campEsc(evL)}`;
 }
 function offerMigrateLegacyAudience(cfg) {
   if (cfg.userAttributes || cfg.userBehavior) return cfg;
-  const gt = cfg.generalTags || {};
   const os = cfg.osVersion || {};
   const dataPackages = (Array.isArray(cfg.dataPackages) ? cfg.dataPackages : []).map(p => ({
     fileName: String(p?.fileName || '').trim(),
@@ -25768,8 +25696,6 @@ function offerMigrateLegacyAudience(cfg) {
       brandFiles: cfg.brandFiles || [],
       modelFiles: cfg.modelFiles || [],
       osVersion: { special: os.special || '', minVersion: os.minVersion || '', eliminate: os.eliminate || '' },
-      gender: gt.gender || '',
-      age: gt.age || '',
     }),
     userBehavior: {
       expanded: true,
@@ -25898,7 +25824,7 @@ function offerNormalizeOfflineTagFilterRule(r) {
 }
 function offerNormalizeOfflineTagFilter(tf) {
   tf = tf || {};
-  const rules = Array.isArray(tf.rules) ? tf.rules.map(offerNormalizeOfflineTagFilterRule) : [];
+  const rules = Array.isArray(tf.rules) ? tf.rules.filter(r=>OFF_AUDIENCE_OFFLINE_TAG_FIELDS.some(f=>f.id===r.field)).map(offerNormalizeOfflineTagFilterRule) : [];
   return { enabled: !!tf.enabled, rules };
 }
 function offerOfflineTagFieldMeta(fieldId) {
@@ -25930,7 +25856,7 @@ function offerNormalizeRealtimeBlock(rt, legacyFlat) {
     userSource: legacyFlat?.userSource,
   };
   const tc = offerBuildDefaultTagConditions();
-  tc.tagCombineOp = offerNormalizeCombineOp(tcRaw.tagCombineOp || legacyFlat?.tagCombineOp);
+  tc.tagCombineOp = 'and';
   tc.userAttributes = offerMigrateUserAttributesRules(tcRaw.userAttributes || legacyFlat?.userAttributes);
   tc.userBehavior = offerMigrateUserBehavior(tcRaw.userBehavior || legacyFlat?.userBehavior);
   tc.userSource = offerMigrateUserSourceRules(tcRaw.userSource || legacyFlat?.userSource, tcRaw.userSource?.deviceActive);
@@ -26044,7 +25970,7 @@ function offerComputeAudienceTrafficVolumes(ac) {
   const offVol = cap != null ? Math.max(0, cap - (rtVol || 0)) : null;
   return { cap, capInfo, realtimePercent: ts.realtimePercent, offlinePercent: ts.offlinePercent, rtVol, offVol };
 }
-function offerValidateAudienceConfig(ac, camp) {
+function offerValidateAudienceConfig(ac, camp, kind = document.getElementById('off_kind')?.value) {
   ac = offerNormalizeAudienceConfig(ac);
   if (!camp && typeof offerGetSelectedCampaign === 'function') camp = offerGetSelectedCampaign();
   const mode = ac.dataMode;
@@ -26090,7 +26016,7 @@ function offerValidateAudienceConfig(ac, camp) {
           if (attrErr) return attrErr.replace('用户属性', '离线标签过滤 · 用户属性');
           const behErr = offerValidateUserBehaviorRules(ac.userBehavior);
           if (behErr) return behErr.replace('用户行为', '离线标签过滤 · 用户行为');
-          const srcErr = offerValidateUserSourceRules(ac.userSource);
+          const srcErr = offerValidateUserSourceRules(ac.userSource, kind);
           if (srcErr) return srcErr.replace('用户来源', '离线标签过滤 · 用户来源');
         }
       } else {
@@ -26104,12 +26030,12 @@ function offerValidateAudienceConfig(ac, camp) {
     if (attrErr) return attrErr;
     const behErr = offerValidateUserBehaviorRules(ac.userBehavior);
     if (behErr) return behErr;
-    const srcErr = offerValidateUserSourceRules(ac.userSource);
+    const srcErr = offerValidateUserSourceRules(ac.userSource, kind);
     if (srcErr) return srcErr;
   }
   return null;
 }
-function offerValidateUserSourceRules(us) {
+function offerValidateUserSourceRules(us, kind) {
   const groups = us?.groups || [];
   for (let gi = 0; gi < groups.length; gi++) {
     for (let ri = 0; ri < (groups[gi].rules || []).length; ri++) {
@@ -26117,14 +26043,21 @@ function offerValidateUserSourceRules(us) {
       if (r.field === 'app') {
         if (!r.value) return `用户来源第 ${gi + 1} 组第 ${ri + 1} 条：请选择${r.appTarget === 'app' ? '具体 App' : 'App 分类'}`;
       } else if (r.field === 'datasource') {
-        if (!r.channels.length) return `用户来源第 ${gi + 1} 组第 ${ri + 1} 条：请至少选择 AMS 或 ADX`;
+        if (!r.channels.length) return `用户来源第 ${gi + 1} 组第 ${ri + 1} 条：请至少选择一个数据来源`;
         if (r.channels.includes('adx') && !r.adxIds.length) return `用户来源第 ${gi + 1} 组第 ${ri + 1} 条：已选 ADX，请选择具体 ADX 平台`;
       } else if (r.field === 'datapackage') {
         if (!r.value) return `用户来源第 ${gi + 1} 组第 ${ri + 1} 条：请选择 Data Package`;
-      } else if (r.field === 'device_active') {
-        const v = r.metricValue;
-        if (v == null || Number.isNaN(v)) return `用户来源第 ${gi + 1} 组第 ${ri + 1} 条：请填写 Device active 数值`;
-        if (r.metricType === 'active_freq' && v <= 0) return `用户来源第 ${gi + 1} 组第 ${ri + 1} 条：活跃频次须大于 0`;
+      } else if (r.field === 'device_active' || r.field === 'inactivity_window') {
+        const active = r.field === 'device_active';
+        const prefix = L(`用户来源第 ${gi+1} 组第 ${ri+1} 条：`,`Source group ${gi+1}, rule ${ri+1}: `);
+        if (!active && kind && kind!=='RT') return prefix + L('Inactivity Window 仅适用于 RT Offer，请移除该条件或切换至 RT','Remove Inactivity Window or switch to an RT Offer');
+        const positive = v => Number.isSafeInteger(Number(v)) && Number(v)>=1;
+        const days = r.operator==='range' ? [r.days,r.daysMax] : [r.days];
+        if (days.some(d=>!positive(d) || (active && Number(d)>14))) {
+          return prefix + (active ? L('活跃天数须为 1–14 的整数','Enter 1–14 whole days') : L('不活跃天数须为正整数','Enter a positive whole number of days'));
+        }
+        if (r.operator==='range' && Number(r.days)>Number(r.daysMax)) return prefix + L('起始天数不能大于结束天数','Start must not exceed end');
+        if (active && !positive(r.count)) return prefix + L('活跃次数须为至少 1 的整数','Activity count must be a positive integer');
       }
     }
   }
@@ -26160,8 +26093,6 @@ function offerValidateUserAttributeRules(ua, camp) {
         }
       } else if (r.attribute === 'ip') {
         if (!r.value) return `用户属性第 ${gi + 1} 组第 ${ri + 1} 条：请填写 ip 段位`;
-      } else if (r.attribute === 'ua') {
-        if (r.uaType === 'tv' && !r.value) return `用户属性第 ${gi + 1} 组第 ${ri + 1} 条：请选择 TV 渠道`;
       }
     }
   }
@@ -26415,9 +26346,9 @@ function offerMigrateUserBehavior(ub) {
   ub = ub || {};
   if (Array.isArray(ub.eventGroups)) {
     const eventGroups = ub.eventGroups.map(offerNormalizeBehaviorGroup).filter(g => (g.rules || []).length);
-    return { expanded: ub.expanded !== false, groupCombineOp: offerNormalizeCombineOp(ub.groupCombineOp), eventGroups };
+    return { expanded: ub.expanded !== false, groupCombineOp: 'and', eventGroups };
   }
-  const rules = Array.isArray(ub.eventRules) ? ub.eventRules.map(offerNormalizeBehaviorRule) : [];
+  let rules = Array.isArray(ub.eventRules) ? ub.eventRules.map(offerNormalizeBehaviorRule) : [];
   if (!rules.length) rules = [offerBuildDefaultBehaviorRule()];
   return { expanded: ub.expanded !== false, groupCombineOp: 'and', eventGroups: [{ combineOp: 'and', rules }] };
 }
@@ -26435,24 +26366,11 @@ function offerNormalizeUserSegments(seg) {
 function offerNormalizeBehaviorRule(r) {
   r = r || {};
   const action = r.action === 'not_done' ? 'not_done' : 'done';
-  const metric = r.metric === 'days' ? 'days' : 'count';
-  const op = ['gte', 'lte', 'eq'].includes(r.operator) ? r.operator : 'gte';
-  const val = parseInt(r.value, 10);
-  const eventName = String(r.eventName != null ? r.eventName : 'install').trim() || 'install';
-  const eventType = offerResolveBehaviorEventType(eventName, r.eventType);
+  const name = String(r.eventName ?? '').trim();
+  const eventType = offerResolveBehaviorEventType(name, r.eventType);
   const events = offerGetBehaviorEventsForType(eventType);
-  const safeName = events.some(e => e.id === eventName) ? eventName : (events[0]?.id || 'install');
-  return {
-    datePreset: r.datePreset === 'custom' ? 'custom' : (r.datePreset === 'last7' ? 'last7' : 'yesterday'),
-    dateFrom: String(r.dateFrom != null ? r.dateFrom : '').trim(),
-    dateTo: String(r.dateTo != null ? r.dateTo : '').trim(),
-    action,
-    eventType,
-    eventName: safeName,
-    metric,
-    operator: op,
-    value: Number.isNaN(val) ? 1 : val,
-  };
+  const eventName = eventType === 'custom' || events.some(e=>e.id===name) ? name : events[0]?.id || '';
+  return { action, eventType, eventName };
 }
 function offerNormalizeAudienceConfig(cfg, dataSourceHint) {
   cfg = offerMigrateLegacyAudience(cfg || {});
@@ -26470,7 +26388,7 @@ function offerNormalizeAudienceConfig(cfg, dataSourceHint) {
       basicAlgoSplit: { ...v2.realtime.basicAlgoSplit },
       algorithm: { ...v2.realtime.algorithm },
       tagConditions: {
-        tagCombineOp: offerNormalizeCombineOp(tc.tagCombineOp),
+        tagCombineOp: 'and',
         userAttributes: v2.realtime.tagConditions.userAttributes,
         userBehavior: v2.realtime.tagConditions.userBehavior,
         userSource: v2.realtime.tagConditions.userSource,
@@ -26484,7 +26402,7 @@ function offerNormalizeAudienceConfig(cfg, dataSourceHint) {
       algorithm: { ...v2.offline.algorithm },
       tagFilter: offerNormalizeOfflineTagFilter(v2.offline.tagFilter),
     },
-    tagCombineOp: offerNormalizeCombineOp(cfg.tagCombineOp || tc.tagCombineOp),
+    tagCombineOp: 'and',
     userAttributes: tc.userAttributes,
     userBehavior: tc.userBehavior,
     userSource: tc.userSource,
@@ -26944,29 +26862,6 @@ function offerAudienceEstimate() {
   showToast('受众预估已完成（演示数据）');
 }
 function offerBehaviorRuleLabel(i) { return String.fromCharCode(65 + (i % 26)); }
-function offerResolveBehaviorDates(rule) {
-  rule = offerNormalizeBehaviorRule(rule);
-  const pad = n => String(n).padStart(2, '0');
-  const fmt = dt => `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
-  const now = new Date();
-  const labels = { yesterday: '昨日', last7: '过去7天', custom: '自定义' };
-  let from = rule.dateFrom;
-  let to = rule.dateTo;
-  const label = labels[rule.datePreset] || '昨日';
-  if (rule.datePreset === 'yesterday') {
-    const y = new Date(now);
-    y.setDate(y.getDate() - 1);
-    from = to = fmt(y);
-  } else if (rule.datePreset === 'last7') {
-    const end = new Date(now);
-    end.setDate(end.getDate() - 1);
-    const start = new Date(end);
-    start.setDate(start.getDate() - 6);
-    from = fmt(start);
-    to = fmt(end);
-  }
-  return { label, from: from || '—', to: to || '—', isCustom: rule.datePreset === 'custom' };
-}
 function offerReadAttributeRuleFromEl(el) {
   const attribute = el.querySelector('.off-aud-attr-field')?.value;
   const operator = el.querySelector('.off-aud-attr-op')?.value;
@@ -26984,11 +26879,6 @@ function offerReadAttributeRuleFromEl(el) {
       operator,
       value: el.querySelector('.off-aud-attr-val-os')?.value ?? el.querySelector('.off-aud-attr-val')?.value,
     });
-  }
-  if (attribute === 'ua') {
-    const uaType = el.querySelector('.off-aud-attr-ua-type')?.value || 'ios';
-    const channel = el.querySelector('.off-aud-attr-ua-channel')?.value || '';
-    return offerNormalizeAttributeRule({ attribute, operator, uaType, value: uaType === 'tv' ? channel : uaType });
   }
   if (attribute === 'ip') {
     return offerNormalizeAttributeRule({
@@ -27021,8 +26911,13 @@ function offerRenderAttributeValueInput(rule, gi, ri) {
   if (rule.attribute === 'ip') {
     return `<input class="fi off-aud-attr-val" type="text" value="${campEsc(rule.value)}" placeholder="如 222.111" oninput="offerSyncAudienceFromDom()">`;
   }
-  if (rule.attribute === 'ua') {
-    return offerRenderAttributeUaValue(rule, gi, ri);
+  if (['brand','model','city'].includes(rule.attribute) && !offerAttrValueIsFileRef(rule.value)) {
+    const id = audTagElId('Suggestions') + gi + '-' + ri;
+    const opts = OFF_AUDIENCE_ATTR_VALUE_OPTIONS[rule.attribute];
+    const text = opts.find(o=>o.v===rule.value)?.l || rule.value;
+    const upload = rule.attribute==='city' ? '' : `<button type="button" class="off-aud-attr-upload" onclick="offerTriggerAttrRuleFile(${gi},${ri},'${rule.attribute}')">${L('上传','Upload')}</button>`;
+    return `<input class="fi off-aud-attr-val" list="${id}" value="${campEsc(text)}" placeholder="${L('选择或输入','Select or type')}" oninput="offerSyncAudienceFromDom()">
+      <datalist id="${id}">${opts.map(o=>`<option value="${campEsc(o.l)}"></option>`).join('')}</datalist>${upload}`;
   }
   if (OFF_AUDIENCE_ATTR_CATEGORICAL.has(rule.attribute)) {
     if ((rule.attribute === 'brand' || rule.attribute === 'model') && offerAttrValueIsFileRef(rule.value)) {
@@ -27038,11 +26933,7 @@ function offerRenderAttributeValueInput(rule, gi, ri) {
       .concat(opts.map(o =>
         `<option value="${campEsc(o.v)}"${selectedVal === o.v ? ' selected' : ''}>${campEsc(o.l)}</option>`
       )).join('');
-    let upload = '';
-    if (rule.attribute === 'brand' || rule.attribute === 'model') {
-      upload = `<span class="off-aud-attr-upload" onclick="offerTriggerAttrRuleFile(${gi},${ri},'${rule.attribute}')"><i class="fa-solid fa-upload"></i> 上传</span>`;
-    }
-    return `<select class="fs off-aud-attr-val-sel" onchange="offerSyncAudienceFromDom()">${optsHtml}</select>${upload}`;
+    return `<select class="fs off-aud-attr-val-sel" onchange="offerSyncAudienceFromDom()">${optsHtml}</select>`;
   }
   return `<input class="fi off-aud-attr-val" type="text" value="${campEsc(rule.value)}" oninput="offerSyncAudienceFromDom()">`;
 }
@@ -27059,7 +26950,7 @@ function offerRenderAttributeRuleRow(rule, gi, ri, totalInGroup, totalGroups) {
     <select class="fs off-aud-attr-field" onchange="offerOnAttributeFieldChange(${gi},${ri})">${fieldOpts}</select>
     <select class="fs off-aud-attr-op" onchange="offerOnAttributeOpChange(${gi},${ri})">${opOpts}</select>
     <span class="off-aud-attr-val-wrap">${valHtml}</span>
-    <span class="off-aud-attr-hint" title="${campEsc(meta.hint)}" onclick="showToast(${JSON.stringify(meta.hint)})"><i class="fa-regular fa-circle-question"></i></span>
+    <span class="off-aud-attr-hint" title="${campEsc(meta.hint)}" onclick="showToast(this.title)"><i class="fa-regular fa-circle-question"></i></span>
     <button type="button" class="off-aud-attr-add-sib" onclick="offerAddAttributeRuleSibling(${gi},${ri})" title="同级新增"><i class="fa-solid fa-plus"></i> 新增</button>
     <button type="button" class="off-aud-attr-del" onclick="offerRemoveAttributeRule(${gi},${ri})" title="删除">×</button>
   </div>`;
@@ -27121,29 +27012,6 @@ function offerRemoveAttributeRule(gi, ri) {
     audTagRerender();
   }
 }
-function offerRenderAttributeUaValue(rule, gi, ri) {
-  rule = offerNormalizeAttributeRule(rule);
-  const typeOpts = OFF_AUDIENCE_ATTR_UA_TYPES.map(t =>
-    `<option value="${t.v}"${rule.uaType === t.v ? ' selected' : ''}>${campEsc(t.l)}</option>`
-  ).join('');
-  const channelOpts = OFF_AUDIENCE_ATTR_UA_TV_CHANNELS.map(c =>
-    `<option value="${c.v}"${rule.value === c.v ? ' selected' : ''}>${campEsc(c.l)}</option>`
-  ).join('');
-  const channelSel = rule.uaType === 'tv'
-    ? `<select class="fs off-aud-attr-ua-channel" onchange="offerSyncAudienceFromDom()"><option value="">请选择渠道</option>${channelOpts}</select>`
-    : '';
-  return `<select class="fs off-aud-attr-ua-type" onchange="offerOnAttributeUaTypeChange(${gi},${ri})">${typeOpts}</select>${channelSel}`;
-}
-function offerOnAttributeUaTypeChange(gi, ri) {
-  audTagMutateSync();
-  const rule = audTagStateRoot().userAttributes.groups[gi]?.rules[ri];
-  if (!rule) return;
-  const row = document.querySelector(`${audTagSel('AttributeRules')} .off-aud-attr-rule[data-group-idx="${gi}"][data-rule-idx="${ri}"]`);
-  const uaType = row?.querySelector('.off-aud-attr-ua-type')?.value || 'ios';
-  rule.uaType = uaType;
-  rule.value = uaType === 'tv' ? '' : uaType;
-  offerRefreshAttributeRuleValueWrap(gi, ri);
-}
 function offerRefreshAttributeRuleValueWrap(gi, ri) {
   const rule = audTagStateRoot().userAttributes.groups[gi]?.rules[ri];
   const row = document.querySelector(`${audTagSel('AttributeRules')} .off-aud-attr-rule[data-group-idx="${gi}"][data-rule-idx="${ri}"]`);
@@ -27174,10 +27042,6 @@ function offerOnAttributeFieldChange(gi, ri) {
   const newAttr = fieldEl?.value || 'language';
   const ops = OFF_AUDIENCE_ATTR_OPS[newAttr] || OFF_AUDIENCE_ATTR_OPS.language;
   const base = { attribute: newAttr, operator: ops[0].v, value: '', valueMax: '' };
-  if (newAttr === 'ua') {
-    base.uaType = 'ios';
-    base.value = 'ios';
-  }
   g.rules[ri] = offerNormalizeAttributeRule(base);
   offerRefreshAttributeRules();
 }
@@ -27189,31 +27053,14 @@ function offerClearAttributeFileRef(gi, ri) {
 }
 const OFF_AUDIENCE_SOURCE_FIELDS = [
   { id: 'app', label: 'App', hint: '是/不是 + App 分类或具体 App' },
-  { id: 'datasource', label: 'DataSource', hint: '是/不是 + AMS / ADX（ADX 可指定具体平台）' },
+  { id: 'datasource', label: 'DataSource', hint: '是/不是 + AMS / ADX / 其他' },
   { id: 'datapackage', label: 'Data Package', hint: '是/不是 + 人工数据包；可用于剔除黑名单包等精细过滤' },
-  { id: 'traffic', label: 'traffic', hint: '是/不是 + Wi-Fi / carrier' },
-  { id: 'device_active', label: 'Device active', hint: '设备标识 + 活跃指标 + 时间范围 + 比较符 + 数值' },
-  { id: 'inactivity_window', label: 'Inactivity Window', hint: '不活跃窗口天数：≥ / ≤ / =' },
-];
-const OFF_AUDIENCE_SOURCE_TRAFFIC_TYPES = [
-  { v: 'wifi', l: 'Wi-Fi' },
-  { v: 'carrier', l: 'carrier' },
-];
-const OFF_AUDIENCE_DEVICE_ID_TYPES = [
-  { v: 'gaid', l: 'GAID' },
-  { v: 'idfa', l: 'IDFA' },
-  { v: 'idfv', l: 'IDFV' },
-  { v: 'ua', l: 'UA' },
-  { v: 'ip', l: 'IP' },
-];
-const OFF_AUDIENCE_DEVICE_METRIC_TYPES = [
-  { v: 'active_freq', l: '活跃频次' },
-  { v: 'recent_active', l: '最近活跃' },
+  { id: 'device_active', label: 'Device activity', get hint() { return L('设置 1–14 天内的设备活跃次数，次数至少为 1','Set activity count (at least 1) over 1–14 days'); } },
+  { id: 'inactivity_window', label: 'Inactivity Window', get hint() { return L('设置不活跃天数，支持最大、最小或区间','Inactive days, by maximum, minimum or range'); } },
 ];
 const OFF_AUDIENCE_SOURCE_APP_OPS = [{ v: 'is', l: '是' }, { v: 'is_not', l: '不是' }];
 const OFF_AUDIENCE_SOURCE_DS_OPS = [{ v: 'is', l: '是' }, { v: 'is_not', l: '不是' }];
-const OFF_AUDIENCE_SOURCE_METRIC_OPS = [{ v: 'gte', l: '≥' }, { v: 'lte', l: '≤' }, { v: 'eq', l: '=' }];
-const OFF_AUDIENCE_SOURCE_DAY_OPTS = [1, 3, 7, 14, 30, 60, 90, 180];
+const OFF_AUDIENCE_SOURCE_METRIC_OPS = [{ v:'gt', l:'>' }, { v:'lt', l:'<' }, { v:'gte', l:'≥' }, { v:'lte', l:'≤' }, { v:'eq', l:'=' }];
 const OFF_AUDIENCE_ADX_PLATFORMS = [
   { id: 'google_adx', label: 'Google AdX' },
   { id: 'pubmatic', label: 'PubMatic' },
@@ -27229,36 +27076,27 @@ function offerSourceMetricOpLabel(op) {
   return OFF_AUDIENCE_SOURCE_METRIC_OPS.find(o => o.v === op)?.l || op;
 }
 function offerNormalizeSourceChannels(raw) {
-  if (Array.isArray(raw)) return raw.map(String).map(s => s.trim()).filter(c => c === 'ams' || c === 'adx');
-  return String(raw || '').split(',').map(s => s.trim()).filter(c => c === 'ams' || c === 'adx');
+  if (Array.isArray(raw)) return raw.map(String).map(s => s.trim()).filter(c => c === 'ams' || c === 'adx' || c === 'other');
+  return String(raw || '').split(',').map(s => s.trim()).filter(c => c === 'ams' || c === 'adx' || c === 'other');
 }
 function offerNormalizeSourceAdxIds(raw) {
   const allowed = new Set(OFF_AUDIENCE_ADX_PLATFORMS.map(a => a.id));
   if (Array.isArray(raw)) return raw.map(String).map(s => s.trim()).filter(id => allowed.has(id));
   return String(raw || '').split(',').map(s => s.trim()).filter(id => allowed.has(id));
 }
-function offerNormalizeSourceDays(d) {
-  const n = parseInt(d, 10);
-  return OFF_AUDIENCE_SOURCE_DAY_OPTS.includes(n) ? n : 7;
-}
-function offerBuildDefaultDeviceActiveFields() {
-  return { deviceIdType: 'gaid', metricType: 'recent_active', timeRangeDays: 7, operator: 'gte', metricValue: 7 };
-}
-function offerDeviceMetricUnit(metricType) {
-  return metricType === 'active_freq' ? '次' : '天';
-}
-function offerNormalizeDeviceActiveFields(r) {
-  r = r || {};
-  const deviceIdType = OFF_AUDIENCE_DEVICE_ID_TYPES.some(t => t.v === r.deviceIdType) ? r.deviceIdType : 'gaid';
-  const metricType = OFF_AUDIENCE_DEVICE_METRIC_TYPES.some(t => t.v === r.metricType) ? r.metricType : 'recent_active';
-  const timeRangeDays = metricType === 'active_freq'
-    ? offerNormalizeSourceDays(r.timeRangeDays != null ? r.timeRangeDays : r.days)
-    : offerNormalizeSourceDays(r.timeRangeDays);
-  const operator = ['gte', 'lte', 'eq'].includes(r.operator) ? r.operator : 'gte';
-  let metricValue = parseInt(r.metricValue != null ? r.metricValue : r.days, 10);
-  if (Number.isNaN(metricValue)) metricValue = metricType === 'active_freq' ? 1 : 7;
-  metricValue = Math.max(0, metricValue);
-  return { deviceIdType, metricType, timeRangeDays, operator, metricValue };
+function offerNormalizeSourceWindow(field, r) {
+  const active = field === 'device_active';
+  const legacy = r.metricType === 'recent_active' ? r.metricValue : r.timeRangeDays;
+  const operator = ['min','max','range'].includes(r.operator) ? r.operator :
+    r.operator === 'eq' ? 'range' : r.operator === 'gte' && !active ? 'min' : 'max';
+  const days = legacy ?? r.days ?? 7;
+  const rule = { field, operator, days, daysMax: operator === 'range' ? (r.daysMax ?? (r.operator==='eq' ? days : '')) : '' };
+  if (active) {
+    const op = r.countOp ?? (r.metricType==='active_freq' ? r.operator : 'gte');
+    rule.countOp = OFF_AUDIENCE_SOURCE_METRIC_OPS.some(o=>o.v===op) ? op : 'gte';
+    rule.count = r.count ?? (r.metricType==='active_freq' ? r.metricValue : 1);
+  }
+  return rule;
 }
 function offerMigrateLegacySourceRule(r) {
   r = { ...r };
@@ -27286,19 +27124,14 @@ function offerNormalizeSourceRule(r) {
     let value = String(r.value != null ? r.value : '').trim();
     if (appTarget === 'app' && value.includes(',')) value = value.split(',')[0].trim();
     const appCategory = String(r.appCategory != null ? r.appCategory : '').trim();
-    return { field, operator, appTarget, value, appCategory, channels: [], adxIds: [], days: offerNormalizeSourceDays(r.days) };
+    return { field, operator, appTarget, value, appCategory, channels: [], adxIds: [], days: 7 };
   }
   if (field === 'datasource') {
     const operator = OFF_AUDIENCE_SOURCE_DS_OPS.some(o => o.v === r.operator) ? r.operator : 'is';
     const channels = offerNormalizeSourceChannels(r.channels != null ? r.channels : r.value);
     let adxIds = offerNormalizeSourceAdxIds(r.adxIds);
     if (adxIds.length > 1) adxIds = [adxIds[0]];
-    return { field, operator, appTarget: 'category', value: '', appCategory: '', channels, adxIds, days: 7, trafficType: 'wifi' };
-  }
-  if (field === 'traffic') {
-    const operator = OFF_AUDIENCE_SOURCE_APP_OPS.some(o => o.v === r.operator) ? r.operator : 'is';
-    const trafficType = OFF_AUDIENCE_SOURCE_TRAFFIC_TYPES.some(t => t.v === r.trafficType) ? r.trafficType : 'wifi';
-    return { field, operator, trafficType, appTarget: 'category', value: '', appCategory: '', channels: [], adxIds: [], days: 7 };
+    return { field, operator, appTarget: 'category', value: '', appCategory: '', channels, adxIds, days: 7 };
   }
   if (field === 'datapackage') {
     const operator = OFF_AUDIENCE_SOURCE_APP_OPS.some(o => o.v === r.operator) ? r.operator : 'is';
@@ -27307,21 +27140,7 @@ function offerNormalizeSourceRule(r) {
     if (!allowed.has(value)) value = '';
     return { field, operator, appTarget: 'category', value, appCategory: '', channels: [], adxIds: [], days: 7 };
   }
-  if (field === 'device_active') {
-    const dev = offerNormalizeDeviceActiveFields(r);
-    return {
-      field,
-      ...dev,
-      appTarget: 'category',
-      value: '',
-      appCategory: '',
-      channels: [],
-      adxIds: [],
-      days: dev.metricValue,
-    };
-  }
-  const operator = ['gte', 'lte', 'eq'].includes(r.operator) ? r.operator : 'gte';
-  return { field, operator, appTarget: 'category', value: '', appCategory: '', channels: [], adxIds: [], days: offerNormalizeSourceDays(r.days) };
+  return offerNormalizeSourceWindow(field, r);
 }
 function offerMigrateUserSourceRules(us, fallbackDevice) {
   us = us || {};
@@ -27329,14 +27148,14 @@ function offerMigrateUserSourceRules(us, fallbackDevice) {
   let result;
   if (Array.isArray(us.groups)) {
     const groups = us.groups.map(g => offerNormalizeSourceGroup(g)).filter(g => (g.rules || []).length);
-    result = { expanded: us.expanded !== false, groupCombineOp: offerNormalizeCombineOp(us.groupCombineOp), groups };
+    result = { expanded: us.expanded !== false, groupCombineOp: 'and', groups };
   } else {
     const rules = [];
     const cat = String(us.appCategory != null ? us.appCategory : '').trim();
     if (cat) rules.push({ field: 'app', operator: 'is', appTarget: 'category', value: cat });
     const apps = [...(Array.isArray(us.selectedApps) ? us.selectedApps : [])].map(a => String(a).trim()).filter(Boolean);
     if (apps.length) rules.push({ field: 'app', operator: 'is', appTarget: 'app', value: apps[0], appCategory: cat });
-    const data = [...(Array.isArray(us.dataChannels) ? us.dataChannels : [])].filter(c => c === 'ams' || c === 'adx');
+    const data = [...(Array.isArray(us.dataChannels) ? us.dataChannels : [])].filter(c => c === 'ams' || c === 'adx' || c === 'other');
     if (data.length) rules.push({ field: 'datasource', operator: 'is', channels: data });
     if (!rules.length) rules.push(offerBuildDefaultSourceRule());
     result = { expanded: us.expanded !== false, groupCombineOp: 'and', groups: [{ combineOp: 'and', rules: rules.map(offerNormalizeSourceRule) }] };
@@ -27347,18 +27166,14 @@ function offerMigrateUserSourceRules(us, fallbackDevice) {
     const op = da.operator === 'lte' ? 'lte' : da.operator === 'eq' ? 'eq' : 'gte';
     result.groups[0].rules.push(offerNormalizeSourceRule({
       field: 'device_active',
-      deviceIdType: 'gaid',
-      metricType: 'recent_active',
-      timeRangeDays: 30,
-      operator: op,
-      metricValue: da.days || 7,
+      operator: op==='lte' ? 'max' : 'min', days: da.days || 7,
     }));
   }
   return result;
 }
 function offerNormalizeSourceGroup(g) {
   g = g || {};
-  const rules = Array.isArray(g.rules) ? g.rules.map(offerNormalizeSourceRule) : [];
+  const rules = Array.isArray(g.rules) ? g.rules.filter(r=>r.field!=='traffic').map(offerNormalizeSourceRule) : [];
   return { combineOp: offerNormalizeCombineOp(g.combineOp), rules };
 }
 function offerRenderAudienceSectionEmpty(hint) {
@@ -27375,13 +27190,10 @@ function offerSourceDsOpLabel(op) {
 }
 function offerSourceOpsForField(fieldId) {
   if (fieldId === 'datasource') return OFF_AUDIENCE_SOURCE_DS_OPS;
-  if (fieldId === 'traffic' || fieldId === 'datapackage') return OFF_AUDIENCE_SOURCE_APP_OPS;
-  if (fieldId === 'device_active') return [];
-  if (fieldId === 'inactivity_window') return OFF_AUDIENCE_SOURCE_METRIC_OPS;
+  if (fieldId === 'device_active' || fieldId === 'inactivity_window') return [
+    {v:'max',l:L('最大','Max')}, {v:'min',l:L('最小','Min')}, {v:'range',l:L('区间','Range')}
+  ];
   return OFF_AUDIENCE_SOURCE_APP_OPS;
-}
-function offerSourceTrafficTypeLabel(type) {
-  return OFF_AUDIENCE_SOURCE_TRAFFIC_TYPES.find(t => t.v === type)?.l || type;
 }
 function offerReadSourceRuleFromEl(el) {
   const field = el.querySelector('.off-aud-src-field')?.value || 'app';
@@ -27400,38 +27212,18 @@ function offerReadSourceRuleFromEl(el) {
     const adxId = el.querySelector('.off-aud-src-adx-sel')?.value || '';
     return offerNormalizeSourceRule({ field, operator, channels, adxIds: adxId ? [adxId] : [] });
   }
-  if (field === 'traffic') {
-    return offerNormalizeSourceRule({
-      field, operator,
-      trafficType: el.querySelector('.off-aud-src-traffic-type')?.value,
-    });
-  }
   if (field === 'datapackage') {
     return offerNormalizeSourceRule({
       field, operator,
       value: el.querySelector('.off-aud-src-pkg-sel')?.value || '',
     });
   }
-  if (field === 'device_active') {
-    return offerNormalizeSourceRule({
-      field,
-      deviceIdType: el.querySelector('.off-aud-dev-id-type')?.value,
-      metricType: el.querySelector('.off-aud-dev-metric')?.value,
-      timeRangeDays: el.querySelector('.off-aud-dev-range')?.value,
-      operator: el.querySelector('.off-aud-dev-op')?.value,
-      metricValue: el.querySelector('.off-aud-dev-val')?.value,
-    });
-  }
   return offerNormalizeSourceRule({
-    field, operator,
-    days: el.querySelector('.off-aud-src-days')?.value,
+    field, operator, days: el.querySelector('.off-aud-src-days')?.value,
+    daysMax: el.querySelector('.off-aud-src-days-max')?.value,
+    countOp: el.querySelector('.off-aud-dev-op')?.value,
+    count: el.querySelector('.off-aud-dev-val')?.value,
   });
-}
-function offerRenderSourceDayOpts(selected) {
-  const n = offerNormalizeSourceDays(selected);
-  return OFF_AUDIENCE_SOURCE_DAY_OPTS.map(d =>
-    `<option value="${d}"${d === n ? ' selected' : ''}>${d} 天</option>`
-  ).join('');
 }
 function offerRenderSourceAppValue(rule, gi, ri) {
   const targetOpts = [
@@ -27464,18 +27256,8 @@ function offerRenderSourceDatasourceValue(rule, gi, ri) {
   return `<span class="off-aud-src-ds-chks">
     <label><input type="checkbox" class="off-aud-src-ds-chk" value="ams" ${hasAms ? 'checked' : ''} onchange="offerOnSourceDatasourceChannelChange(${gi},${ri})"> AMS</label>
     <label><input type="checkbox" class="off-aud-src-ds-chk" value="adx" ${hasAdx ? 'checked' : ''} onchange="offerOnSourceDatasourceChannelChange(${gi},${ri})"> ADX</label>
+    <label><input type="checkbox" class="off-aud-src-ds-chk" value="other" ${rule.channels.includes('other')?'checked':''} onchange="offerOnSourceDatasourceChannelChange(${gi},${ri})"> ${L('其他','Other')}</label>
   </span>${adxBlock}`;
-}
-function offerRenderSourceMetricValue(rule) {
-  return `<span class="off-aud-src-metric-lbl">天数</span>
-    <select class="fs off-aud-src-days" onchange="offerSyncAudienceFromDom()">${offerRenderSourceDayOpts(rule.days)}</select>`;
-}
-function offerRenderSourceTrafficValue(rule) {
-  rule = offerNormalizeSourceRule(rule);
-  const typeOpts = OFF_AUDIENCE_SOURCE_TRAFFIC_TYPES.map(t =>
-    `<option value="${t.v}"${rule.trafficType === t.v ? ' selected' : ''}>${campEsc(t.l)}</option>`
-  ).join('');
-  return `<select class="fs off-aud-src-traffic-type" onchange="offerSyncAudienceFromDom()">${typeOpts}</select>`;
 }
 function offerRenderSourceDataPackageValue(rule) {
   rule = offerNormalizeSourceRule(rule);
@@ -27485,41 +27267,31 @@ function offerRenderSourceDataPackageValue(rule) {
   ).join('');
   return `<select class="fs off-aud-src-pkg-sel" onchange="offerSyncAudienceFromDom()"><option value="">请选择数据包</option>${opts || '<option disabled>无可用人工包</option>'}</select>`;
 }
-function offerRenderSourceDeviceActiveValue(rule, gi, ri) {
-  rule = offerNormalizeSourceRule(rule);
-  const isFreq = rule.metricType === 'active_freq';
-  const idOpts = OFF_AUDIENCE_DEVICE_ID_TYPES.map(t =>
-    `<option value="${t.v}"${rule.deviceIdType === t.v ? ' selected' : ''}>${campEsc(t.l)}</option>`
-  ).join('');
-  const metricOpts = OFF_AUDIENCE_DEVICE_METRIC_TYPES.map(t =>
-    `<option value="${t.v}"${rule.metricType === t.v ? ' selected' : ''}>${campEsc(t.l)}</option>`
-  ).join('');
-  const rangeBlock = isFreq
-    ? `<span class="off-aud-dev-lbl">时间范围</span>
-    <select class="fs off-aud-dev-range" title="统计时间范围" onchange="offerSyncAudienceFromDom()">${offerRenderSourceDayOpts(rule.timeRangeDays)}</select>`
-    : '';
-  const opOpts = OFF_AUDIENCE_SOURCE_METRIC_OPS.map(o =>
-    `<option value="${o.v}"${rule.operator === o.v ? ' selected' : ''}>${o.l}</option>`
-  ).join('');
-  const unit = offerDeviceMetricUnit(rule.metricType);
+function offerRenderSourceWindow(rule) {
+  const active = rule.field === 'device_active';
+  const range = rule.operator === 'range';
+  const dayInput = (cls,value,label) => `<input type="number" class="fi ${cls}" min="1" ${active?'max="14"':''} step="1" title="${active?L('请输入 1–14 天','Enter 1–14 days'):label}" placeholder="${active?'1–14':label}" value="${campEsc(value)}" oninput="offerSyncAudienceFromDom()">`;
+  const ops = OFF_AUDIENCE_SOURCE_METRIC_OPS.map(o=>`<option value="${o.v}" ${rule.countOp===o.v?'selected':''}>${campEsc(o.l)}</option>`).join('');
   return `<span class="off-aud-src-device">
-    <select class="fs off-aud-dev-id-type" title="设备标识类型" onchange="offerSyncAudienceFromDom()">${idOpts}</select>
-    <select class="fs off-aud-dev-metric" title="活跃指标" onchange="offerOnSourceDeviceMetricChange(${gi},${ri})">${metricOpts}</select>
-    ${rangeBlock}
-    <select class="fs off-aud-dev-op" title="比较符" onchange="offerSyncAudienceFromDom()">${opOpts}</select>
-    <input class="fi off-aud-dev-val" type="number" min="0" step="1" value="${rule.metricValue}" title="${isFreq ? '频次阈值' : '活跃天数'}" oninput="offerSyncAudienceFromDom()">
-    <span class="off-aud-dev-unit">${unit}</span>
+    ${dayInput('off-aud-src-days',rule.days,range?L('起始','From'):L('天数','Days'))}
+    ${range?'– '+dayInput('off-aud-src-days-max',rule.daysMax,L('结束','To')):''}
+    ${active ? `${L('天内','days')} <span class="off-aud-dev-lbl">${L('活跃次数','Activity count')}</span>
+      <select class="fs off-aud-dev-op" onchange="offerSyncAudienceFromDom()">${ops}</select>
+      <input type="number" class="fi off-aud-dev-val" min="1" step="1" placeholder="≥ 1" value="${campEsc(rule.count)}" oninput="offerSyncAudienceFromDom()">
+      ${L('次','times')}` : L('天','days')}
   </span>`;
+}
+function offerOnSourceOpChange(gi,ri) {
+  audTagMutateSync();
+  const rule = audTagStateRoot().userSource.groups[gi]?.rules[ri];
+  if (rule && ['device_active','inactivity_window'].includes(rule.field)) offerRefreshSourceRuleValueWrap(gi,ri);
 }
 function offerRenderSourceValueInput(rule, gi, ri) {
   rule = offerNormalizeSourceRule(rule);
   if (rule.field === 'app') return offerRenderSourceAppValue(rule, gi, ri);
   if (rule.field === 'datasource') return offerRenderSourceDatasourceValue(rule, gi, ri);
-  if (rule.field === 'traffic') return offerRenderSourceTrafficValue(rule);
   if (rule.field === 'datapackage') return offerRenderSourceDataPackageValue(rule);
-  if (rule.field === 'device_active') return offerRenderSourceDeviceActiveValue(rule, gi, ri);
-  if (rule.field === 'inactivity_window') return offerRenderSourceMetricValue(rule);
-  return '';
+  return offerRenderSourceWindow(rule);
 }
 function offerRefreshSourceRuleValueWrap(gi, ri) {
   const rule = audTagStateRoot().userSource.groups[gi]?.rules[ri];
@@ -27583,43 +27355,49 @@ function offerFormatSourceRuleDetail(r) {
   if (r.field === 'datasource') {
     const parts = r.channels.map(c => {
       if (c === 'ams') return 'AMS';
+      if (c === 'other') return L('其他','Other');
       const adxNames = r.adxIds.map(id => OFF_AUDIENCE_ADX_PLATFORMS.find(a => a.id === id)?.label || id).join('、');
       return adxNames ? `ADX(${adxNames})` : 'ADX';
     });
     return `${campEsc(meta.label)} ${campEsc(offerSourceDsOpLabel(r.operator))} ${campEsc(parts.join(' + ') || '—')}`;
-  }
-  if (r.field === 'traffic') {
-    return `${campEsc(meta.label)} ${campEsc(offerSourceAppOpLabel(r.operator))} ${campEsc(offerSourceTrafficTypeLabel(r.trafficType))}`;
   }
   if (r.field === 'datapackage') {
     const p = offerGetSegmentPkgMeta(r.value);
     const val = p ? p.label : (r.value || '—');
     return `${campEsc(meta.label)} ${campEsc(offerSourceAppOpLabel(r.operator))} ${campEsc(val)}`;
   }
-  if (r.field === 'device_active') {
-    const idLbl = OFF_AUDIENCE_DEVICE_ID_TYPES.find(t => t.v === r.deviceIdType)?.l || r.deviceIdType;
-    const metricLbl = OFF_AUDIENCE_DEVICE_METRIC_TYPES.find(t => t.v === r.metricType)?.l || r.metricType;
-    const unit = offerDeviceMetricUnit(r.metricType);
-    const rangePart = r.metricType === 'active_freq' ? `${r.timeRangeDays}天内 · ` : '';
-    return `${campEsc(meta.label)} · ${campEsc(idLbl)} · ${campEsc(metricLbl)} · ${rangePart}${campEsc(offerSourceMetricOpLabel(r.operator))} ${r.metricValue}${unit}`;
+  const days = r.operator==='range' ? `${r.days}–${r.daysMax}` : (r.operator==='min'?'≥':'≤') + r.days;
+  const count = r.field==='device_active' ? ` · ${L('活跃次数','Activity count')} ${offerSourceMetricOpLabel(r.countOp)} ${r.count}` : '';
+  return campEsc(`${meta.label} ${days} ${L('天','days')}${count}`);
+}
+function offerUpdateInactivityAccess() {
+  const ua = document.getElementById('off_kind')?.value !== 'RT';
+  const fields = document.querySelectorAll('#offAudSourceRules .off-aud-src-field');
+  if (ua && [...fields].some(el=>el.value==='inactivity_window')) {
+    showToast(L('Inactivity Window 仅适用于 RT Offer，请移除该条件或切换至 RT','Remove Inactivity Window or switch to an RT Offer'));
   }
-  return `${campEsc(meta.label)} ${campEsc(offerSourceMetricOpLabel(r.operator))} ${r.days} 天`;
+  if (fields.length) {
+    offerSyncAudienceFromDom();
+    offerRefreshSourceRules();
+  }
 }
 function offerRenderSourceRuleRow(rule, gi, ri, totalInGroup, totalGroups) {
   rule = offerNormalizeSourceRule(rule);
   const meta = offerSourceFieldMeta(rule.field);
   const isDeviceActive = rule.field === 'device_active';
-  const fieldOpts = OFF_AUDIENCE_SOURCE_FIELDS.map(f =>
-    `<option value="${f.id}" ${rule.field === f.id ? 'selected' : ''}>${campEsc(f.label)}</option>`
-  ).join('');
+  const restricted = _audTagScope !== 'pkg' && document.getElementById('off_kind')?.value !== 'RT';
+  const fieldOpts = OFF_AUDIENCE_SOURCE_FIELDS.map(f => {
+    const blocked = restricted && f.id==='inactivity_window';
+    return `<option value="${f.id}" ${blocked?'disabled':''} ${rule.field===f.id?'selected':''}>${campEsc(f.label)}${blocked?L('（仅 RT）',' (RT only)'):''}</option>`;
+  }).join('');
   const ops = offerSourceOpsForField(rule.field);
   const opOpts = ops.map(o => `<option value="${o.v}" ${rule.operator === o.v ? 'selected' : ''}>${o.l}</option>`).join('');
   const valHtml = offerRenderSourceValueInput(rule, gi, ri);
   return `<div class="off-aud-attr-rule off-aud-src-rule${isDeviceActive ? ' is-device-active' : ''}" data-group-idx="${gi}" data-rule-idx="${ri}" data-app-category="${campEsc(rule.appCategory || '')}">
     <select class="fs off-aud-src-field" onchange="offerOnSourceFieldChange(${gi},${ri})">${fieldOpts}</select>
-    <select class="fs off-aud-src-op" onchange="offerSyncAudienceFromDom()">${opOpts}</select>
+    <select class="fs off-aud-src-op" onchange="offerOnSourceOpChange(${gi},${ri})">${opOpts}</select>
     <span class="off-aud-attr-val-wrap">${valHtml}</span>
-    <span class="off-aud-attr-hint" title="${campEsc(meta.hint)}" onclick="showToast(${JSON.stringify(meta.hint)})"><i class="fa-regular fa-circle-question"></i></span>
+    <span class="off-aud-attr-hint" title="${campEsc(meta.hint)}" onclick="showToast(this.title)"><i class="fa-regular fa-circle-question"></i></span>
     <button type="button" class="off-aud-attr-add-sib" onclick="offerAddSourceRuleSibling(${gi},${ri})" title="同级新增"><i class="fa-solid fa-plus"></i> 新增</button>
     <button type="button" class="off-aud-attr-del" onclick="offerRemoveSourceRule(${gi},${ri})" title="删除">×</button>
   </div>`;
@@ -27690,9 +27468,7 @@ function offerOnSourceFieldChange(gi, ri) {
   const newField = fieldEl?.value || 'app';
   const ops = offerSourceOpsForField(newField);
   if (newField === 'device_active') {
-    g.rules[ri] = offerNormalizeSourceRule({ field: 'device_active', ...offerBuildDefaultDeviceActiveFields() });
-  } else if (newField === 'traffic') {
-    g.rules[ri] = offerNormalizeSourceRule({ field: 'traffic', operator: ops[0]?.v || 'is', trafficType: 'wifi' });
+    g.rules[ri] = offerNormalizeSourceRule({field:newField});
   } else if (newField === 'datapackage') {
     g.rules[ri] = offerNormalizeSourceRule({ field: 'datapackage', operator: ops[0]?.v || 'is', value: '' });
   } else {
@@ -27708,29 +27484,11 @@ function offerOnSourceFieldChange(gi, ri) {
   }
   offerRefreshSourceRules();
 }
-function offerOnSourceDeviceMetricChange(gi, ri) {
-  audTagMutateSync();
-  const groups = audTagStateRoot().userSource.groups;
-  const g = groups[gi];
-  if (!g?.rules[ri] || g.rules[ri].field !== 'device_active') return;
-  const row = document.querySelector(`${audTagSel('SourceRules')} .off-aud-src-rule[data-group-idx="${gi}"][data-rule-idx="${ri}"]`);
-  g.rules[ri].metricType = row?.querySelector('.off-aud-dev-metric')?.value || 'recent_active';
-  let rule = offerNormalizeSourceRule(g.rules[ri]);
-  if (rule.metricType === 'active_freq' && rule.metricValue <= 0) rule.metricValue = 1;
-  g.rules[ri] = rule;
-  offerRefreshSourceRuleValueWrap(gi, ri);
-}
 function offerReadBehaviorRuleFromEl(el) {
   return offerNormalizeBehaviorRule({
-    datePreset: el.querySelector('.off-aud-ev-date')?.value,
-    dateFrom: el.querySelector('.off-aud-ev-from')?.value,
-    dateTo: el.querySelector('.off-aud-ev-to')?.value,
     action: el.querySelector('.off-aud-ev-action')?.value,
     eventType: el.querySelector('.off-aud-ev-type')?.value,
     eventName: el.querySelector('.off-aud-ev-name')?.value,
-    metric: el.querySelector('.off-aud-ev-metric')?.value,
-    operator: el.querySelector('.off-aud-ev-op')?.value,
-    value: el.querySelector('.off-aud-ev-val')?.value,
   });
 }
 function offerRenderBehaviorEventSelects(rule, gi, ri) {
@@ -27743,7 +27501,7 @@ function offerRenderBehaviorEventSelects(rule, gi, ri) {
     `<option value="${campEsc(e.id)}"${rule.eventName === e.id ? ' selected' : ''}>${campEsc(e.label)}</option>`
   ).join('');
   return `<select class="fs off-aud-ev-type" title="标准类型" onchange="offerOnBehaviorEventTypeChange(${gi},${ri})">${typeOpts}</select>
-    <select class="fs off-aud-ev-name" title="具体事件" onchange="offerSyncAudienceFromDom()">${evOpts}</select>`;
+    ${rule.eventType === 'custom' ? `<input class="fi off-aud-ev-name" value="${campEsc(rule.eventName)}" placeholder="${L('输入事件名','Event code')}" oninput="offerSyncAudienceFromDom()">` : `<select class="fs off-aud-ev-name" title="具体事件" onchange="offerSyncAudienceFromDom()">${evOpts}</select>`}`;
 }
 function offerRefreshBehaviorRuleEventWrap(gi, ri) {
   const rule = audTagStateRoot().userBehavior.eventGroups[gi]?.rules[ri];
@@ -27756,52 +27514,19 @@ function offerOnBehaviorEventTypeChange(gi, ri) {
   const rule = audTagStateRoot().userBehavior.eventGroups[gi]?.rules[ri];
   if (!rule) return;
   const events = offerGetBehaviorEventsForType(rule.eventType);
-  if (!events.some(e => e.id === rule.eventName)) rule.eventName = events[0]?.id || 'install';
+  rule.eventName = events[0]?.id || '';
   offerRefreshBehaviorRuleEventWrap(gi, ri);
-}
-function offerRenderBehaviorDatePicker(rule, gi, ri) {
-  const dates = offerResolveBehaviorDates(rule);
-  const dateOpts = [
-    { v: 'yesterday', l: '昨日' },
-    { v: 'last7', l: '过去7天' },
-    { v: 'custom', l: '自定义' },
-  ].map(o => `<option value="${o.v}" ${rule.datePreset === o.v ? 'selected' : ''}>${o.l}</option>`).join('');
-  const customStyle = dates.isCustom ? '' : 'display:none';
-  const rangeText = dates.isCustom ? '' : `${campEsc(dates.label)} | ${campEsc(dates.from)} 至 ${campEsc(dates.to)}`;
-  const rangeTitle = dates.isCustom ? '' : ` title="${campEsc(dates.label + ' | ' + dates.from + ' 至 ' + dates.to)}"`;
-  const pickerTitle = dates.isCustom ? '' : ` title="${campEsc(dates.label + ' | ' + dates.from + ' 至 ' + dates.to)}"`;
-  return `<div class="off-aud-date-picker"${pickerTitle}>
-    <i class="fa-regular fa-calendar"></i>
-    <select class="fs off-aud-ev-date" onchange="offerOnBehaviorDatePresetChange(${gi},${ri})">${dateOpts}</select>
-    <span class="off-aud-ev-date-range" style="${dates.isCustom ? 'display:none' : ''}"${rangeTitle}>${rangeText}</span>
-    <span class="off-aud-ev-date-custom" style="${customStyle}">
-      <input class="fi off-aud-ev-from" type="date" value="${campEsc(rule.dateFrom || dates.from)}" oninput="offerSyncAudienceFromDom()">
-      <span style="font-size:12px;color:#86909c">至</span>
-      <input class="fi off-aud-ev-to" type="date" value="${campEsc(rule.dateTo || dates.to)}" oninput="offerSyncAudienceFromDom()">
-    </span>
-  </div>`;
 }
 function offerRenderBehaviorRuleRow(rule, gi, ri, totalInGroup, totalGroups) {
   rule = offerNormalizeBehaviorRule(rule);
   const lbl = offerBehaviorRuleLabel(ri);
   const actionOpts = `<option value="done" ${rule.action === 'done' ? 'selected' : ''}>做过</option><option value="not_done" ${rule.action === 'not_done' ? 'selected' : ''}>未做过</option>`;
-  const metricOpts = `<option value="count" ${rule.metric === 'count' ? 'selected' : ''}>总次数</option><option value="days" ${rule.metric === 'days' ? 'selected' : ''}>天数</option>`;
-  const opOpts = `<option value="gte" ${rule.operator === 'gte' ? 'selected' : ''}>≥</option><option value="lte" ${rule.operator === 'lte' ? 'selected' : ''}>≤</option><option value="eq" ${rule.operator === 'eq' ? 'selected' : ''}>=</option>`;
-  const unit = rule.metric === 'days' ? '天' : '次';
   return `<div class="off-aud-behavior-rule" data-group-idx="${gi}" data-rule-idx="${ri}">
     <span class="off-aud-rule-label off-aud-beh-label">${lbl}</span>
     <div class="off-aud-rule-main">
       <div class="off-aud-beh-row">
-        ${offerRenderBehaviorDatePicker(rule, gi, ri)}
         <select class="fs off-aud-ev-action" onchange="offerSyncAudienceFromDom()">${actionOpts}</select>
         <span class="off-aud-beh-evt-wrap">${offerRenderBehaviorEventSelects(rule, gi, ri)}</span>
-        <span class="off-aud-beh-metric">
-          <span class="off-aud-beh-evt-lbl">条件</span>
-          <select class="fs off-aud-ev-metric" onchange="offerOnBehaviorMetricChange(${gi},${ri})">${metricOpts}</select>
-          <select class="fs off-aud-ev-op" onchange="offerSyncAudienceFromDom()">${opOpts}</select>
-          <input class="fi off-aud-ev-val" type="number" min="0" step="1" value="${rule.value}" oninput="offerSyncAudienceFromDom()">
-          <span class="off-aud-ev-unit">${unit}</span>
-        </span>
       </div>
     </div>
     <div class="off-aud-behavior-actions">
@@ -27834,21 +27559,6 @@ function offerRefreshBehaviorRules() {
   if (!host) return;
   const groups = audTagStateRoot().userBehavior.eventGroups;
   host.innerHTML = offerRenderBehaviorGroups(groups);
-}
-function offerOnBehaviorDatePresetChange(gi, ri) {
-  audTagMutateSync();
-  const rule = audTagStateRoot().userBehavior.eventGroups[gi]?.rules[ri];
-  if (!rule) return;
-  const dates = offerResolveBehaviorDates(rule);
-  if (rule.datePreset !== 'custom') {
-    rule.dateFrom = dates.from !== '—' ? dates.from : '';
-    rule.dateTo = dates.to !== '—' ? dates.to : '';
-  }
-  offerRefreshBehaviorRules();
-}
-function offerOnBehaviorMetricChange(gi, ri) {
-  audTagMutateSync();
-  offerRefreshBehaviorRules();
 }
 function offerAddBehaviorGroup() {
   audTagMutateSync();
@@ -27921,7 +27631,7 @@ function offerRenderAudienceTagConditionsBlock(ac) {
   const srcInner = `<div id="${audTagElId('SourceRules')}">${offerRenderSourceGroups(srcGroups)}</div>`;
   const sourceBody = offerWrapSectionBodyIfMultiGroups('src-section', us.groupCombineOp, srcInner, srcGroups.length);
   return `<div class="off-aud-rule-builder" data-combine-scope="tag" data-combine-op="${tagOp}">
-    <div class="off-aud-rule-rail">${offerRenderLogicBadge(tagOp, "offerToggleCombineOp('tag')")}<span class="off-aud-rule-rail-line"></span></div>
+    <div class="off-aud-rule-rail">${offerRenderLogicBadge('and')}<span class="off-aud-rule-rail-line"></span></div>
     <div class="off-aud-rule-body">
       ${offerRenderAudienceSegCard('用户属性满足', 'userAttributes', ua.expanded, attrBody, attrAddBtn)}
       ${offerRenderAudienceSegCard('用户行为满足', 'userBehavior', ub.expanded, behaviorBody, behAddBtn)}
@@ -28052,7 +27762,7 @@ function offerRenderAudienceModule(hostId, opts) {
   const tagTip = dataMode === 'all_ip'
     ? 'All IP 模式按 IP 阈值圈选受众，无需配置实时/离线标签条件。'
     : (offerAudienceShowsTagConditions(ac) || (offerAudienceShowsOfflineTagFilter(ac) && !offerAudienceOfflineTagSharesRealtimeTagConditions(ac)))
-      ? '标签条件判断：点击左侧「且/或」可切换同级条件逻辑关系。'
+      ? '标签条件判断：大类之间、组之间均为「且」，同组内可切换「且/或」。'
       : offerAudienceOfflineTagSharesRealtimeTagConditions(ac)
         ? '离线标签过滤与实时「标签条件判断」共用规则，请在实时数据区配置。'
         : '请按数据源模式配置实时或离线受众。';
@@ -28595,7 +28305,7 @@ function buildOfferFormInner(d) {
       <div class="off-mod1-fields3">
         <div class="off-mod1-field">
           <span class="off-form-label">类型<span class="req">*</span></span>
-          <select class="fs off-form-ctrl" id="off_kind" onchange="offerSyncOfferNameField()">
+          <select class="fs off-form-ctrl" id="off_kind" onchange="offerSyncOfferNameField();offerUpdateInactivityAccess()">
             <option value="UA" ${d.offerKind === 'UA' ? 'selected' : ''}>UA</option>
             <option value="RT" ${d.offerKind === 'RT' ? 'selected' : ''}>RT</option>
           </select>
@@ -29071,7 +28781,7 @@ function saveOfferForm() {
   }
   const chErr = offerValidateChannelConfig(o.channelConfig);
   if (chErr) { showToast(chErr); return; }
-  const audErr = offerValidateAudienceConfig(o.audienceConfig, camp);
+  const audErr = offerValidateAudienceConfig(o.audienceConfig, camp, o.offerKind);
   if (audErr) { showToast(audErr); return; }
   const audWarn = offerWarnAudienceNotEstimated();
   if (audWarn) showToast(audWarn);
@@ -29323,6 +29033,7 @@ function setPage(page) {
   const isTools = page === 'tools';
   const isReports = page === 'reports';
   const isFinance = page === 'finance';
+  const isPkgPerf = page === 'pkg_perf';
   const isDatapackage = page === 'datapackage';
   const isDashboardMonitor = isDashboardMonitorPage(page);
   const isDashboardOverview = page === 'dashboard_overview';
@@ -29343,11 +29054,12 @@ function setPage(page) {
   document.getElementById('toolsPage') && (document.getElementById('toolsPage').style.display = isTools ? 'flex' : 'none');
   document.getElementById('reportsPage') && (document.getElementById('reportsPage').style.display = isReports ? 'flex' : 'none');
   document.getElementById('financePage') && (document.getElementById('financePage').style.display = isFinance ? 'flex' : 'none');
+  document.getElementById('pkgPerfPage').style.display = isPkgPerf ? 'block' : 'none';
   document.getElementById('datapackagePage') && (document.getElementById('datapackagePage').style.display = isDatapackage ? 'flex' : 'none');
   document.getElementById('dashboardPage') && (document.getElementById('dashboardPage').style.display = isDashboardMonitor ? 'flex' : 'none');
   document.getElementById('overviewPage') && (document.getElementById('overviewPage').style.display = isDashboardOverview ? 'flex' : 'none');
   document.getElementById('ctitPage') && (document.getElementById('ctitPage').style.display = isDashboardCtit ? 'flex' : 'none');
-  document.getElementById('phWrap').style.display = (isDashboardPlaceholder || (!isDept && !isRoles && !isCustomer && !isClues && !isHuntlist && !isPid && !isApp && !isApc && !isCampaign && !isOffer && !isAbtest && !isTools && !isReports && !isFinance && !isDatapackage && !isDashboardFamily)) ? 'block' : 'none';
+  document.getElementById('phWrap').style.display = (isDashboardPlaceholder || (!isDept && !isRoles && !isCustomer && !isClues && !isHuntlist && !isPid && !isApp && !isApc && !isCampaign && !isOffer && !isAbtest && !isTools && !isReports && !isFinance && !isPkgPerf && !isDatapackage && !isDashboardFamily)) ? 'block' : 'none';
 
   if (isDashboardMonitor) {
     initDashboardPage();
@@ -29372,6 +29084,8 @@ function setPage(page) {
     document.getElementById('phEta').textContent = isZh ? '预计 Q2 2026 上线' : 'Expected Q2 2026';
   } else if (isTools) {
     initToolboxPage();
+  } else if (isPkgPerf) {
+    initPkgPerf();
   } else if (isDatapackage) {
     initDatapackagePage();
   } else if (isAbtest) {
@@ -35170,16 +34884,39 @@ function ovInitChannelChart(){if(typeof Chart!=='function')return;window._ovChan
 function ovAppMetricDefs(){return [['estimatedRevenue','预估 Revenue'],['originalRevenue','原始 Revenue'],['install','Install'],['event','Event'],['totalClick','Total Click'],['click','Click'],['impression','Impression'],['rejectInstallCount','Install Reject Count'],['cost','Cost']];}
 function ovAppMetricKey(){return _ov.appMetric==='rejectInstallCount'?'rejectInstall':_ov.appMetric==='cost'?'payout':_ov.appMetric;}
 function ovAppPeriods(){const start=new Date(`${_ov.start}T12:00:00`),end=new Date(`${_ov.end}T12:00:00`),days=Math.max(1,Math.round((end-start)/86400000)+1),prev=new Date(start);prev.setDate(prev.getDate()-days);const range=d=>Array.from({length:days},(_,i)=>{const x=new Date(d);x.setDate(x.getDate()+i);return {date:ovDate(x),off:Math.max(0,Math.round((Date.now()-x.getTime())/86400000))};});return {current:range(start),previous:range(prev)};}
-function ovAppMeta(r){const app=(typeof appMgmtList!=='undefined'?appMgmtList:[]).find(x=>String(x.id)===String(r.appId));const cats={game:'Gaming',finance:'Finance',social:'Social',ecom:'E-commerce',health:'Health'};return {name:r.appName||r.appStoreId||r.appId,category:cats[app?.category]||app?.storeLabelEn||'Other',dept:getDeptNameById(Number(r.deptId))};}
+function ovAppMeta(r){
+  const app=appMgmtList.find(x=>String(x.id)===String(r.appId));
+  const cats={game:'Gaming',finance:'Finance',social:'Social',ecom:'E-commerce',health:'Health'};
+  const category=cats[app?.category]||app?.storeLabelEn||L('未分类','Uncategorized');
+  // A reporting path is independent of the App's free-form tags.
+  const businessPath=app?.businessPath?.[lang]||app?.businessPath?.zh||[];
+  return {name:r.appName||r.appStoreId||r.appId,category,businessPath,dept:getDeptNameById(Number(r.deptId))};
+}
+function ovAppCategorySwitch(){
+  const business=_ov.appCategoryMode==='business';
+  const options=[['store',L('商店分类','Store category')],['business',L('业务分类','Business category')]];
+  const level=business?`<select aria-label="${L('业务分类层级','Business category level')}" onchange="_ov.appBusinessLevel=this.value;ovRender()">
+    <option value="primary">${L('一级分类','Level 1')}</option>
+    <option value="secondary" ${_ov.appBusinessLevel==='secondary'?'selected':''}>${L('二级分类','Level 2')}</option>
+  </select>`:'';
+  return `<div class="ov-tools" role="group" aria-label="${L('分类方式','Category type')}">${options.map(([key,label])=>{
+    const active=(_ov.appCategoryMode||'store')===key;
+    return `<button type="button" class="ov-btn${active?' is-active':''}" aria-pressed="${active}" onclick="if(_ov.appCategoryMode!=='${key}'){_ov.appCategoryMode='${key}';ovRender()}">${label}</button>`;
+  }).join('')}${level}</div>`;
+}
 function ovAppRows(){const periods=ovAppPeriods(),key=ovAppMetricKey(),map=new Map();ovFilteredRows().forEach(r=>{const meta=ovAppMeta(r),id=String(r.appId);if(!map.has(id))map.set(id,{id,...meta,rows:[]});map.get(id).rows.push(r);});return [...map.values()].map(x=>{const current=ovTotal(x.rows,periods.current),previous=ovTotal(x.rows,periods.previous),cur=current[key]||0,old=previous[key]||0,change=cur-old;return {...x,current,previous,cur,old,change,pct:old?change/old*100:null};});}
 function ovAppFmt(key,v){return ['estimatedRevenue','originalRevenue','payout'].includes(key)?ovFmt(key,v):Math.round(v||0).toLocaleString();}
 function ovAppSort(rows){const dir=_ov.appSortDir==='asc'?1:-1,key=_ov.appSort||'current',map={current:'cur',previous:'old',change:'change',pct:'pct'};return rows.sort((a,b)=>key==='name'?String(a.name).localeCompare(String(b.name))*dir:((a[map[key]]||0)-(b[map[key]]||0))*dir);}
 function ovAppRank(rows,mode){const out=mode==='top'?[...rows].sort((a,b)=>b.cur-a.cur).slice(0,5):[...rows].filter(x=>x.pct!=null).sort((a,b)=>(mode==='up'?b.pct-a.pct:a.pct-b.pct)).slice(0,5),total=rows.reduce((s,r)=>s+r.cur,0)||1;return out.map((x,i)=>`<div class="ov-app-rank"><span class="ov-app-rank-no ${i===0&&mode==='top'?'top-1':''}">#${i+1}</span><span class="ov-app-rank-name">${campEsc(x.name)}</span><span class="ov-app-rank-value ${mode==='up'?'ov-pos':mode==='down'?'ov-neg':''}">${mode==='top'?ovAppFmt(ovAppMetricKey(),x.cur):(x.change>=0?'+':'')+ovAppFmt(ovAppMetricKey(),x.change)}</span><span class="ov-app-rank-pct">${mode==='top'?(x.cur/total*100).toFixed(1)+'%':(x.pct==null?'N/A':(x.pct>=0?'+':'')+x.pct.toFixed(1)+'%')}</span></div>`).join('')||'<div class="ov-region-empty">暂无可对比数据</div>';}
-function ovAppCategoryRows(rows){const map=new Map();rows.forEach(x=>{const y=map.get(x.category)||{name:x.category,cur:0,apps:0};y.cur+=x.cur;y.apps++;map.set(x.category,y);});const total=rows.reduce((s,x)=>s+x.cur,0)||1;return [...map.values()].map(x=>({...x,pct:x.cur/total*100})).sort((a,b)=>b.cur-a.cur);}
+function ovAppCategoryRows(rows){const map=new Map();rows.forEach(x=>{const missing=L('未分类','Uncategorized');
+  const [parent,child]=x.businessPath||[];
+  const business=parent?(_ov.appBusinessLevel==='secondary'?parent+' / '+(child||missing):parent):missing;
+  const name=_ov.appCategoryMode==='business'?business:x.category;
+  const y=map.get(name)||{name,cur:0,apps:0};y.cur+=x.cur;y.apps++;map.set(name,y);});const total=rows.reduce((s,x)=>s+x.cur,0)||1;return [...map.values()].map(x=>({...x,pct:x.cur/total*100})).sort((a,b)=>b.cur-a.cur);}
 function ovAppSortBy(key){if(_ov.appSort===key)_ov.appSortDir=_ov.appSortDir==='asc'?'desc':'asc';else{_ov.appSort=key;_ov.appSortDir='desc';}_ov.appPage=1;ovRender();}
 function ovAppPage(page,pages){_ov.appPage=Math.max(1,Math.min(page,pages));ovRender();}
 function ovAppExport(){showToast('App CSV 导出功能将在接入下载中心后开放');}
-function ovApp(){const defs=ovAppMetricDefs(),label=defs.find(x=>x[0]===_ov.appMetric)?.[1]||'预估 Revenue',rows=ovAppRows(),cats=ovAppCategoryRows(rows),pages=Math.max(1,Math.ceil(rows.length/10)),page=Math.min(_ov.appPage,pages),paged=ovAppSort(rows).slice((page-1)*10,page*10),th=(key,text)=>`<th onclick="ovAppSortBy('${key}')" class="${_ov.appSort===key?'ov-app-sort':''}">${text}${_ov.appSort===key?(_ov.appSortDir==='asc'?' ↑':' ↓'):''}</th>`,metricCols=[['estimatedRevenue','预估 Revenue'],['originalRevenue','原始 Revenue'],['install','Install'],['event','Event'],['totalClick','Total Click'],['click','Click'],['impression','Impression'],['rejectInstall','Install Reject Count'],['payout','Cost']];return `<div class="ov-card" style="margin-bottom:12px"><div class="ov-card-hd"><div><h3 class="ov-card-title">App 分析</h3><div class="ov-app-caption">当前周期：${_ov.start} 至 ${_ov.end} · 上一周期为前一等长周期</div></div><div class="ov-tools"><label>指标 <select onchange="_ov.appMetric=this.value;_ov.appPage=1;ovRender()">${defs.map(([v,l])=>`<option value="${v}" ${v===_ov.appMetric?'selected':''}>${l}</option>`).join('')}</select></label></div></div></div><div class="ov-app-top"><div class="ov-card ov-app-rank-card"><h4>Top App</h4>${ovAppRank(rows,'top')}</div><div class="ov-card ov-app-rank-card"><h4 class="ov-pos">Top 上升 App</h4>${ovAppRank(rows,'up')}</div><div class="ov-card ov-app-rank-card"><h4 class="ov-neg">Top 下降 App</h4>${ovAppRank(rows,'down')}</div></div><div class="ov-app-grid"><div class="ov-card"><div class="ov-card-hd"><h3 class="ov-card-title">App 分类占比</h3><span class="ov-card-note">按${label}分类占比</span></div><div class="ov-app-chart"><canvas id="ovAppCategoryDonut"></canvas></div><div class="ov-app-caption">按${label}分类占比</div></div><div class="ov-card"><div class="ov-card-hd"><h3 class="ov-card-title">分类排行</h3><span class="ov-card-note">按当前值降序</span></div><div class="ov-app-category-list">${cats.map((x,i)=>`<div class="ov-app-category-row"><span class="ov-app-category-rank">#${i+1}</span><span class="ov-app-category-name">${campEsc(x.name)}</span><span class="ov-app-category-value">${ovAppFmt(ovAppMetricKey(),x.cur)}</span><span class="ov-app-category-pct">${x.pct.toFixed(1)}%</span></div>`).join('')||'<div class="ov-region-empty">暂无数据</div>'}</div></div></div><div class="ov-card"><div class="ov-card-hd"><div><h3 class="ov-card-title">App 明细波动</h3><span class="ov-card-note">按 App 分组 · 部门权限范围内数据</span></div><button class="ov-btn" onclick="ovAppExport()"><i class="fa-solid fa-download"></i> 导出 CSV</button></div><div class="ov-table-wrap"><table class="ov-table ov-app-table"><thead><tr>${th('name','App 名称')}<th>部门</th>${th('current','当前值')}${th('previous','上一周期')}${th('change','变化值')}${th('pct','变化%')}${metricCols.map(x=>`<th>${x[1]}</th>`).join('')}</tr></thead><tbody>${paged.map(x=>`<tr><td>${campEsc(x.name)}</td><td>${campEsc(x.dept)}</td><td class="ov-right">${ovAppFmt(ovAppMetricKey(),x.cur)}</td><td class="ov-right">${ovAppFmt(ovAppMetricKey(),x.old)}</td><td class="ov-right ${x.change>=0?'ov-pos':'ov-neg'}">${x.change>=0?'+':''}${ovAppFmt(ovAppMetricKey(),x.change)}</td><td class="ov-right ${x.pct==null?'':x.pct>=0?'ov-pos':'ov-neg'}">${x.pct==null?'N/A':(x.pct>=0?'+':'')+x.pct.toFixed(1)+'%'}</td>${metricCols.map(([k])=>`<td class="ov-right">${ovAppFmt(k,x.current[k])}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="15" class="ov-region-empty">暂无数据</td></tr>'}</tbody></table></div><div class="cr-foot"><span>共 ${rows.length} 条记录</span><div class="dash-pag"><button class="cm-btn cm-btn-ghost cm-btn-sm" ${page<=1?'disabled':''} onclick="ovAppPage(${page-1},${pages})">‹</button><span>${page} / ${pages}</span><button class="cm-btn cm-btn-ghost cm-btn-sm" ${page>=pages?'disabled':''} onclick="ovAppPage(${page+1},${pages})">›</button></div></div></div>`;}
+function ovApp(){const defs=ovAppMetricDefs(),label=defs.find(x=>x[0]===_ov.appMetric)?.[1]||'预估 Revenue',rows=ovAppRows(),cats=ovAppCategoryRows(rows),pages=Math.max(1,Math.ceil(rows.length/10)),page=Math.min(_ov.appPage,pages),paged=ovAppSort(rows).slice((page-1)*10,page*10),th=(key,text)=>`<th onclick="ovAppSortBy('${key}')" class="${_ov.appSort===key?'ov-app-sort':''}">${text}${_ov.appSort===key?(_ov.appSortDir==='asc'?' ↑':' ↓'):''}</th>`,metricCols=[['estimatedRevenue','预估 Revenue'],['originalRevenue','原始 Revenue'],['install','Install'],['event','Event'],['totalClick','Total Click'],['click','Click'],['impression','Impression'],['rejectInstall','Install Reject Count'],['payout','Cost']];return `<div class="ov-card" style="margin-bottom:12px"><div class="ov-card-hd"><div><h3 class="ov-card-title">App 分析</h3><div class="ov-app-caption">当前周期：${_ov.start} 至 ${_ov.end} · 上一周期为前一等长周期</div></div><div class="ov-tools"><label>指标 <select onchange="_ov.appMetric=this.value;_ov.appPage=1;ovRender()">${defs.map(([v,l])=>`<option value="${v}" ${v===_ov.appMetric?'selected':''}>${l}</option>`).join('')}</select></label></div></div></div><div class="ov-app-top"><div class="ov-card ov-app-rank-card"><h4>Top App</h4>${ovAppRank(rows,'top')}</div><div class="ov-card ov-app-rank-card"><h4 class="ov-pos">Top 上升 App</h4>${ovAppRank(rows,'up')}</div><div class="ov-card ov-app-rank-card"><h4 class="ov-neg">Top 下降 App</h4>${ovAppRank(rows,'down')}</div></div><div class="ov-app-grid"><div class="ov-card"><div class="ov-card-hd"><h3 class="ov-card-title">App 分类占比</h3>${ovAppCategorySwitch()}</div><div class="ov-app-chart"><canvas id="ovAppCategoryDonut"></canvas></div><div class="ov-app-caption">按${label}分类占比</div></div><div class="ov-card"><div class="ov-card-hd"><h3 class="ov-card-title">分类排行</h3><div class="ov-tools">${ovAppCategorySwitch()}<span class="ov-card-note">按当前值降序</span></div></div><div class="ov-app-category-list">${cats.map((x,i)=>`<div class="ov-app-category-row"><span class="ov-app-category-rank">#${i+1}</span><span class="ov-app-category-name">${campEsc(x.name)}</span><span class="ov-app-category-value">${ovAppFmt(ovAppMetricKey(),x.cur)}</span><span class="ov-app-category-pct">${x.pct.toFixed(1)}%</span></div>`).join('')||'<div class="ov-region-empty">暂无数据</div>'}</div></div></div><div class="ov-card"><div class="ov-card-hd"><div><h3 class="ov-card-title">App 明细波动</h3><span class="ov-card-note">按 App 分组 · 部门权限范围内数据</span></div><button class="ov-btn" onclick="ovAppExport()"><i class="fa-solid fa-download"></i> 导出 CSV</button></div><div class="ov-table-wrap"><table class="ov-table ov-app-table"><thead><tr>${th('name','App 名称')}<th>部门</th>${th('current','当前值')}${th('previous','上一周期')}${th('change','变化值')}${th('pct','变化%')}${metricCols.map(x=>`<th>${x[1]}</th>`).join('')}</tr></thead><tbody>${paged.map(x=>`<tr><td>${campEsc(x.name)}</td><td>${campEsc(x.dept)}</td><td class="ov-right">${ovAppFmt(ovAppMetricKey(),x.cur)}</td><td class="ov-right">${ovAppFmt(ovAppMetricKey(),x.old)}</td><td class="ov-right ${x.change>=0?'ov-pos':'ov-neg'}">${x.change>=0?'+':''}${ovAppFmt(ovAppMetricKey(),x.change)}</td><td class="ov-right ${x.pct==null?'':x.pct>=0?'ov-pos':'ov-neg'}">${x.pct==null?'N/A':(x.pct>=0?'+':'')+x.pct.toFixed(1)+'%'}</td>${metricCols.map(([k])=>`<td class="ov-right">${ovAppFmt(k,x.current[k])}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="15" class="ov-region-empty">暂无数据</td></tr>'}</tbody></table></div><div class="cr-foot"><span>共 ${rows.length} 条记录</span><div class="dash-pag"><button class="cm-btn cm-btn-ghost cm-btn-sm" ${page<=1?'disabled':''} onclick="ovAppPage(${page-1},${pages})">‹</button><span>${page} / ${pages}</span><button class="cm-btn cm-btn-ghost cm-btn-sm" ${page>=pages?'disabled':''} onclick="ovAppPage(${page+1},${pages})">›</button></div></div></div>`;}
 function ovInitAppChart(){if(typeof Chart!=='function')return;window._ovAppChart?.destroy();const canvas=document.getElementById('ovAppCategoryDonut');if(!canvas)return;const rows=ovAppCategoryRows(ovAppRows()),sorted=[...rows].sort((a,b)=>b.cur-a.cur),data=sorted.length>8?[...sorted.slice(0,7),{name:'其他',cur:sorted.slice(7).reduce((s,x)=>s+x.cur,0)}]:sorted,colors=['#18bfc4','#4e8df5','#8b5cf6','#f59e0b','#ef6b73','#22a06b','#a855f7','#94a3b8'];window._ovAppChart=new Chart(canvas,{type:'doughnut',data:{labels:data.map(x=>x.name),datasets:[{data:data.map(x=>x.cur),backgroundColor:colors,borderColor:'#fff',borderWidth:3}]},options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{position:'bottom',labels:{usePointStyle:true,padding:12}},tooltip:{callbacks:{label:c=>{const total=data.reduce((s,x)=>s+x.cur,0);return `${c.label}: ${ovAppFmt(ovAppMetricKey(),c.raw)} (${(c.raw/(total||1)*100).toFixed(1)}%)`;}}}}}});}
 function ovAdvertiserMetricDefs(){return [['estimatedRevenue','预估 Revenue'],['originalRevenue','原始 Revenue'],['install','Install'],['event','Event'],['totalClick','Total Click'],['click','Click'],['impression','Impression'],['rejectInstallCount','Install Reject Count'],['cost','Cost']];}
 function ovAdvertiserMetricKey(){return _ov.advertiserMetric==='rejectInstallCount'?'rejectInstall':_ov.advertiserMetric==='cost'?'payout':_ov.advertiserMetric;}
@@ -35200,13 +34937,76 @@ const OV_REJECT_REASON_DEFS=[
   {name:'数据校验',subs:['参数缺失','签名校验失败','事件序列异常']}
 ];
 let _ovRejectCharts=[],_ovRejectData=null,_ovRejectEntityRows=[];
-function ovRejectReasonData(){const rows=ovFilteredRows(),offs=ovDateOffsets(),total=ovTotal(rows,offs),weights=[.27,.23,.19,.17,.14],primary=OV_REJECT_REASON_DEFS.map((def,i)=>{const install=Math.round(total.rejectInstall*weights[i]),event=Math.round(total.rejectEvent*weights[i]),affected=rows.filter((_,j)=>j%OV_REJECT_REASON_DEFS.length===i||j%(i+2)===0),scoped=[...affected,...rows.filter(r=>!affected.includes(r))];return {name:def.name,rejectInstall:install,rejectEvent:event,rejectTotal:install+event,rate:total.install?install/total.install*100:0,apps:Math.min(5,new Set(scoped.map(r=>r.appId)).size),campaigns:Math.min(10,new Set(scoped.map(r=>r.campaignId)).size),rows:scoped};}),secondary=primary.flatMap((p,i)=>OV_REJECT_REASON_DEFS[i].subs.map((name,j)=>{const shares=[.46,.32,.22],install=Math.round(p.rejectInstall*shares[j]),event=Math.round(p.rejectEvent*shares[j]);return {primary:p.name,name,rejectInstall:install,rejectEvent:event,rejectTotal:install+event,rate:total.install?install/total.install*100:0};})),days=offs.slice(-14),daily=days.map((o,d)=>{const x=ovTotal(rows,[o]),reasonValues=primary.map((_,i)=>Math.round(x.rejectTotal*weights[i]*(.88+((d+i)%4)*.08)));return {date:o.date,rejectTotal:x.rejectTotal,reasonValues};});return {rows,offs,total,primary,secondary,daily};}
+// Split mock counts at cumulative boundaries so rounded child counts reconcile with their parent.
+function ovRejectSplit(count,weights){
+  let share=0,prev=0;
+  return weights.map(w=>{
+    share+=w;
+    const end=Math.round(count*share),value=end-prev;
+    prev=end;
+    return value;
+  });
+}
+function ovRejectReasonData(){
+  const rows=ovFilteredRows(),offs=ovDateOffsets(),total=ovTotal(rows,offs);
+  const weights=[.27,.23,.19,.17,.14],shares=[.46,.32,.22];
+  let cumulative=0;
+  const days=offs.map(o=>{
+    const previous=Math.round(cumulative);
+    cumulative+=ovTotal(rows,[o]).rejectInstall||0;
+    const rejectInstall=Math.round(cumulative)-previous;
+    const reasonValues=ovRejectSplit(rejectInstall,weights).flatMap(n=>ovRejectSplit(n,shares));
+    return {date:o.date,rejectInstall,reasonValues};
+  });
+  const eventCounts=ovRejectSplit(total.rejectEvent||0,weights);
+  const secondary=[];
+  const primary=OV_REJECT_REASON_DEFS.map((def,i)=>{
+    const events=ovRejectSplit(eventCounts[i],shares);
+    let install=0;
+    def.subs.forEach((name,j)=>{
+      const index=secondary.length;
+      const n=days.reduce((sum,day)=>sum+day.reasonValues[index],0);
+      install+=n;
+      secondary.push({primary:def.name,name,rejectInstall:n,rejectEvent:events[j],rejectTotal:n+events[j],rate:total.install?n/total.install*100:0});
+    });
+    const affected=rows.filter((_,j)=>j%OV_REJECT_REASON_DEFS.length===i||j%(i+2)===0);
+    const scoped=[...affected,...rows.filter(r=>!affected.includes(r))];
+    return {name:def.name,rejectInstall:install,rejectEvent:eventCounts[i],rejectTotal:install+eventCounts[i],rate:total.install?install/total.install*100:0,apps:Math.min(5,new Set(scoped.map(r=>r.appId)).size),campaigns:Math.min(10,new Set(scoped.map(r=>r.campaignId)).size),rows:scoped};
+  });
+  return {rows,offs,total,primary,secondary,daily:days.slice(-14)};
+}
 function ovRejectSortRows(rows){const key=_ov.rejectSort||'rejectTotal',dir=_ov.rejectSortDir==='asc'?1:-1;return [...rows].sort((a,b)=>key==='name'||key==='primary'?String(a[key]||'').localeCompare(String(b[key]||''))*dir:((a[key]||0)-(b[key]||0))*dir);}
 function ovRejectSort(key){if(_ov.rejectSort===key)_ov.rejectSortDir=_ov.rejectSortDir==='asc'?'desc':'asc';else{_ov.rejectSort=key;_ov.rejectSortDir='desc';}ovRender();}
 function ovRejectSetLevel(level){_ov.rejectReasonLevel=level;_ov.rejectSort='rejectTotal';_ov.rejectSortDir='desc';ovRender();}
 function ovRejectTable(data){const level=_ov.rejectReasonLevel||'primary',rows=ovRejectSortRows(level==='primary'?data.primary:data.secondary),th=(key,label)=>`<th onclick="ovRejectSort('${key}')" class="${_ov.rejectSort===key?'ov-reject-sort':''}">${label}${_ov.rejectSort===key?(_ov.rejectSortDir==='asc'?' ↑':' ↓'):''}</th>`;return `<div class="ov-card"><div class="ov-card-hd"><div><h3 class="ov-card-title">被拒原因明细</h3><span class="ov-card-note">默认按 Reject Total 降序</span></div><div class="ov-reject-tabs"><button class="ov-reject-tab ${level==='primary'?'is-active':''}" onclick="ovRejectSetLevel('primary')">一级原因</button><button class="ov-reject-tab ${level==='secondary'?'is-active':''}" onclick="ovRejectSetLevel('secondary')">二级原因</button></div></div><div class="ov-table-wrap"><table class="ov-table ov-reject-table"><thead><tr>${level==='primary'?th('name','一级原因'):th('primary','一级原因')+th('name','二级原因')}${th('rejectInstall','Reject Install')}${th('rejectEvent','Reject Event')}${th('rejectTotal','Reject Total')}${th('rate','安装拒绝率（%）')}${level==='primary'?'<th>受影响 App</th><th>受影响 Campaign</th>':''}</tr></thead><tbody>${rows.map((x,i)=>`<tr>${level==='secondary'?`<td>${campEsc(x.primary)}</td>`:''}<td>${campEsc(x.name)}</td><td class="ov-right ov-neg">${Math.round(x.rejectInstall).toLocaleString()}</td><td class="ov-right ov-neg">${Math.round(x.rejectEvent).toLocaleString()}</td><td class="ov-right ov-neg">${Math.round(x.rejectTotal).toLocaleString()}</td><td class="ov-right ov-neg">${x.rate.toFixed(2)}%</td>${level==='primary'?`<td class="ov-right"><button class="ov-reject-entity-link" onclick="ovRejectOpenEntities('app',${i})">${x.apps}</button></td><td class="ov-right"><button class="ov-reject-entity-link" onclick="ovRejectOpenEntities('campaign',${i})">${x.campaigns}</button></td>`:''}</tr>`).join('')||`<tr><td colspan="${level==='primary'?7:6}" class="ov-empty">暂无数据</td></tr>`}</tbody></table></div></div>`;}
-function ovQuality(){const data=ovRejectReasonData();_ovRejectData=data;const t=data.total;return `<div class="ov-reject-kpis"><div class="ov-card ov-reject-kpi"><span>被拒安装</span><strong>${Math.round(t.rejectInstall||0).toLocaleString()}</strong></div><div class="ov-card ov-reject-kpi"><span>被拒事件</span><strong>${Math.round(t.rejectEvent||0).toLocaleString()}</strong></div><div class="ov-card ov-reject-kpi"><span>安装被拒率</span><strong>${Number(t.installRejectRate||0).toFixed(2)}%</strong></div></div><div class="ov-reject-charts"><div class="ov-card"><div class="ov-card-hd"><div><h3 class="ov-card-title">整体被拒趋势</h3><span class="ov-card-note">每个日期一根堆叠柱，按 Top 5 一级原因拆分 · 悬停查看总数及明细</span></div></div><div class="ov-reject-chart"><canvas id="ovRejectOverallChart"></canvas></div></div></div>${ovRejectTable(data)}<div class="ov-reject-modal" id="ovRejectEntityModal" onclick="if(event.target===this)ovRejectCloseEntities()"><div class="ov-reject-modal-box"><div class="ov-reject-modal-hd"><h3 id="ovRejectEntityTitle">受影响实体</h3><button class="ov-reject-modal-close" onclick="ovRejectCloseEntities()"><i class="fa-solid fa-xmark"></i></button></div><div class="ov-reject-modal-body" id="ovRejectEntityBody"></div></div></div>`;}
-function ovInitRejectCharts(){_ovRejectCharts.forEach(x=>{try{x?.destroy();}catch(_){}});_ovRejectCharts=[];if(typeof Chart!=='function'||!_ovRejectData)return;const d=_ovRejectData.daily,labels=d.map(x=>x.date),colors=['#ef5350','#f59e0b','#8b5cf6','#4e8df5','#18bfc4'],overall=document.getElementById('ovRejectOverallChart');if(overall)_ovRejectCharts.push(new Chart(overall,{type:'bar',data:{labels,datasets:_ovRejectData.primary.slice(0,5).map((x,i)=>({label:x.name,data:d.map(day=>day.reasonValues[i]),backgroundColor:colors[i],borderRadius:0,stack:'reject'}))},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom',labels:{usePointStyle:true,pointStyle:'circle'}},tooltip:{callbacks:{beforeBody:items=>{const day=d[items[0].dataIndex];return `被拒总数：${Number(day.rejectTotal||0).toLocaleString()}`},label:ctx=>`${ctx.dataset.label}：${Number(ctx.raw||0).toLocaleString()}`}}},scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,beginAtZero:true,grid:{color:'#edf2f3'},ticks:{callback:v=>Number(v).toLocaleString()}}}}}));}
+function ovQuality(){const data=ovRejectReasonData();_ovRejectData=data;const t=data.total;return `<div class="ov-reject-kpis"><div class="ov-card ov-reject-kpi"><span>被拒安装</span><strong>${Math.round(t.rejectInstall||0).toLocaleString()}</strong></div><div class="ov-card ov-reject-kpi"><span>被拒事件</span><strong>${Math.round(t.rejectEvent||0).toLocaleString()}</strong></div><div class="ov-card ov-reject-kpi"><span>安装被拒率</span><strong>${Number(t.installRejectRate||0).toFixed(2)}%</strong></div></div><div class="ov-reject-charts"><div class="ov-card"><div class="ov-card-hd"><div><h3 class="ov-card-title">${L('整体被拒趋势','Rejection trend')}</h3><span class="ov-card-note">${L('每日被拒安装数 · 按一级原因 / 二级原因分色 · 悬停查看当日合计及各原因数量','Rejected installs by primary / secondary reason · Hover for daily totals and breakdown')}</span></div></div><div class="ov-reject-chart"><canvas id="ovRejectOverallChart"></canvas></div></div></div>${ovRejectTable(data)}<div class="ov-reject-modal" id="ovRejectEntityModal" onclick="if(event.target===this)ovRejectCloseEntities()"><div class="ov-reject-modal-box"><div class="ov-reject-modal-hd"><h3 id="ovRejectEntityTitle">受影响实体</h3><button class="ov-reject-modal-close" onclick="ovRejectCloseEntities()"><i class="fa-solid fa-xmark"></i></button></div><div class="ov-reject-modal-body" id="ovRejectEntityBody"></div></div></div>`;}
+function ovInitRejectCharts(){
+  _ovRejectCharts.forEach(x=>x.destroy());
+  _ovRejectCharts=[];
+  const canvas=document.getElementById('ovRejectOverallChart');
+  if(typeof Chart!=='function'||!_ovRejectData||!canvas)return;
+  const {daily,secondary}=_ovRejectData;
+  const colors=['#bf3747','#ee6265','#ffa197','#cc7808','#f5a524','#ffd078','#6943bf','#9367e8','#bca2fa','#2659b9','#518df1','#94bcff','#087e85','#27b3b4','#81dad6'];
+  const datasets=secondary.map((reason,i)=>({
+    label:reason.primary+' / '+reason.name,
+    data:daily.map(day=>day.reasonValues[i]),
+    backgroundColor:colors[i],stack:'rejectInstall'
+  }));
+  _ovRejectCharts.push(new Chart(canvas,{
+    type:'bar',data:{labels:daily.map(day=>day.date),datasets},
+    options:{
+      responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+      plugins:{
+        legend:{position:'bottom',labels:{usePointStyle:true,pointStyle:'circle',boxHeight:9,padding:12}},
+        tooltip:{bodySpacing:2,callbacks:{
+          beforeBody:items=>L('当日被拒安装合计：','Total rejected installs: ')+daily[items[0].dataIndex].rejectInstall.toLocaleString(),
+          label:ctx=>ctx.dataset.label+' · '+L('被拒安装：','Rejected installs: ')+ctx.raw.toLocaleString()
+        }}
+      },
+      scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,beginAtZero:true,title:{display:true,text:L('被拒安装数','Rejected installs')},grid:{color:'#edf2f3'},ticks:{precision:0,callback:v=>Number(v).toLocaleString()}}}
+    }
+  }));
+}
 function ovRejectEntityData(type,reason){const rows=reason.rows||[],offs=ovDateOffsets(),map=new Map();rows.forEach(r=>{const id=type==='app'?String(r.appId):String(r.campaignId),name=type==='app'?(r.appName||r.appStoreId):r.campaignName,item=map.get(id)||{id,name,status:dashSeed(id)%3?'启用':'停用',dept:r.deptName||getDeptNameById(Number(r.deptId)),rows:[]};item.rows.push(r);map.set(id,item);});return [...map.values()].slice(0,type==='app'?5:10).map((x,i)=>{const total=ovTotal(x.rows,offs),factor=.18+(i%5)*.035,rejectCount=Math.round(total.rejectTotal*factor),rejectRate=total.install?rejectCount/total.install*100:0;return {...x,rejectCount,rejectRate};});}
 function ovRejectEntitySort(key){if(_ov.rejectEntitySort===key)_ov.rejectEntitySortDir=_ov.rejectEntitySortDir==='asc'?'desc':'asc';else{_ov.rejectEntitySort=key;_ov.rejectEntitySortDir='desc';}ovRejectRenderEntityModal();}
 function ovRejectRenderEntityModal(){const body=document.getElementById('ovRejectEntityBody');if(!body)return;const type=_ov.rejectEntityType||'app',dir=_ov.rejectEntitySortDir==='asc'?1:-1,key=_ov.rejectEntitySort||'rejectCount',rows=[..._ovRejectEntityRows].sort((a,b)=>key==='name'||key==='status'||key==='dept'?String(a[key]||'').localeCompare(String(b[key]||''))*dir:((a[key]||0)-(b[key]||0))*dir),th=(k,l)=>`<th onclick="ovRejectEntitySort('${k}')">${l}${key===k?(dir===1?' ↑':' ↓'):''}</th>`;body.innerHTML=`<div class="ov-table-wrap"><table class="ov-table"><thead><tr>${th('name',type==='app'?'App 名称':'Campaign 名称')}${type==='campaign'?th('status','状态'):''}${th('dept','部门')}${th('rejectCount','被拒数量')}${th('rejectRate','被拒率（%）')}</tr></thead><tbody>${rows.map(x=>`<tr><td>${campEsc(x.name)}</td>${type==='campaign'?`<td><span class="ov-chip">${x.status}</span></td>`:''}<td>${campEsc(x.dept)}</td><td class="ov-right ov-neg">${x.rejectCount.toLocaleString()}</td><td class="ov-right ov-neg">${x.rejectRate.toFixed(2)}%</td></tr>`).join('')||'<tr><td colspan="5" class="ov-empty">暂无数据</td></tr>'}</tbody></table></div>`;}
@@ -36262,6 +36062,125 @@ function renderPkgTable() {
   }
   renderPagBtns('pkgPagBtns', _pkgPage, pages, p => { _pkgPage = p; renderPkgTable(); });
 }
+const pkgPerfFields = {offer:'Offer',campaign:'Campaign',app:'App',pid:'PID',prt:'PRT',country:'Geo'};
+let pkgPerfFilters = {};
+const pkgPerfSort = {source:['cr',-1],manual:['cr',-1]};
+
+function initPkgPerf(reset=false) {
+  const rows = crBuildRows();
+  const dates = rows.map(r=>r.date).sort();
+  if (reset || !pkgPerfFilters.start) pkgPerfFilters = {start:dates[0]||'',end:dates.at(-1)||''};
+  const filters = Object.entries(pkgPerfFields).map(([key,label])=>{
+    const values = [...new Set(rows.map(r=>r[key]))].sort();
+    return `<label>${label}<select name="${key}"><option value="">${L('全部','All')}</option>${values.map(v=>`<option ${String(v)===pkgPerfFilters[key]?'selected':''}>${campEsc(v)}</option>`).join('')}</select></label>`;
+  }).join('');
+  document.getElementById('pkgPerfPage').innerHTML = `
+    <form class="cr-card" onsubmit="event.preventDefault();pkgPerfSearch(this)">
+      <div class="cr-filter-grid">
+        <label>${L('开始日期','Start date')}<input required type="date" name="start" value="${pkgPerfFilters.start}"></label>
+        <label>${L('结束日期','End date')}<input required type="date" name="end" value="${pkgPerfFilters.end}"></label>
+        ${filters}
+      </div>
+      <div class="cr-actions">
+        <button class="cm-btn cm-btn-primary cm-btn-sm">${L('查询','Search')}</button>
+        <button type="button" class="cm-btn cm-btn-ghost cm-btn-sm" onclick="initPkgPerf(true)">${L('重置','Reset')}</button>
+        <span>${L('模拟归因 · 混合投放按来源拆分，每次投放只计入一个来源，人工包只计入一个包。','Simulated attribution · Each delivery counts toward one source and at most one manual package.')}</span>
+      </div>
+    </form><div id="pkgPerfResults"></div>`;
+  pkgPerfRender();
+}
+
+function pkgPerfSearch(form) {
+  const filters = Object.fromEntries(new FormData(form));
+  if (filters.start>filters.end) return showToast(L('结束日期不能早于开始日期','End date must be on or after start date'));
+  pkgPerfFilters = filters;
+  pkgPerfRender();
+}
+
+// 仅供原型演示。按累计权重切分，确保各来源及人工包的计数和金额可逐级核对。
+function pkgPerfSplit(row, keys, weights, conversionWeights) {
+  const parts = keys.map(key=>({key}));
+  for (const metric of ['successClick','successImpression','install','event','estimatedRevenue','payout']) {
+    const shares = ['install','event','estimatedRevenue'].includes(metric) ? conversionWeights : weights;
+    const scale = ['estimatedRevenue','payout'].includes(metric) ? 100 : 1;
+    const total = Math.round(row[metric]*scale);
+    let cumulative=0, used=0;
+    parts.forEach((part,i)=>{
+      cumulative+=shares[i];
+      const next = Math.round(total*cumulative/100);
+      part[metric]=(next-used)/scale;
+      used=next;
+    });
+  }
+  return parts;
+}
+
+function pkgPerfRender() {
+  const f = pkgPerfFilters;
+  const rows = crBuildRows().filter(r=>r.date>=f.start && r.date<=f.end &&
+    Object.keys(pkgPerfFields).every(k=>!f[k] || String(r[k])===f[k]));
+  const sources = {live:L('实时','Real-time'),manual:L('离线 · 人工包','Offline · Manual'),algo:L('离线 · 算法包','Offline · Algorithm'),ip:'All IP'};
+  const packages = OFF_AUDIENCE_SEGMENT_CATALOG.filter(p=>p.pkgType==='manual' && p.id!=='audience_blacklist.csv');
+  const names = Object.fromEntries(packages.map(p=>[p.id,p.label]));
+  const source=[], manual=[];
+  for (const r of rows) {
+    const index = Number(r.offerId.split('-').pop()) || 1;
+    const variation = (index + Number(r.date.slice(-2)))%9;
+    const parts = index%5===0 ? pkgPerfSplit(r,['ip'],[100],[100])
+      : index%5===4 ? pkgPerfSplit(r,['live'],[100],[100])
+      : index%5===3 ? pkgPerfSplit(r,['manual'],[100],[100])
+      : index%5===2 ? pkgPerfSplit(r,['live','algo'],[60,40],[49+variation,51-variation])
+      : pkgPerfSplit(r,['live','manual'],[55,45],[43+variation,57-variation]);
+    source.push(...parts);
+    const row = parts.find(p=>p.key==='manual');
+    if (row) {
+      const local = {US:'audience_us.csv',GB:'audience_eu.csv',DE:'audience_eu.csv',FR:'audience_eu.csv',ID:'audience_sea.csv',TH:'audience_sea.csv'}[r.country];
+      const ids = [local || packages[Number(r.offerId.split('-')[1])%3].id,'audience_retarget.csv'];
+      manual.push(...pkgPerfSplit(row,ids,[65,35],[49+variation,51-variation]));
+    }
+  }
+  document.getElementById('pkgPerfResults').innerHTML =
+    pkgPerfTable('source',L('数据源表现','Source performance'),L('CR = 安装 ÷ 成功点击，ER = 事件 ÷ 安装','CR = installs ÷ successful clicks, ER = events ÷ installs'),source,sources) +
+    pkgPerfTable('manual',L('离线人工包表现','Offline manual packages'),L('仅统计上表「离线 · 人工包」的投放','Includes only Offline · Manual traffic above'),manual,names);
+}
+
+function pkgPerfOrder(type,key) {
+  const [prev,dir] = pkgPerfSort[type];
+  pkgPerfSort[type]=[key,prev===key?-dir:-1];
+  pkgPerfRender();
+}
+
+function pkgPerfTable(type,title,note,parts,names) {
+  const columns = {successClick:L('成功点击','Successful clicks'),install:L('安装','Installs'),cr:'CR',event:L('事件','Events'),er:'ER',estimatedRevenue:L('预估收入','Est. revenue'),payout:'Payout',earning:L('预估利润','Est. earnings'),roi:L('预估 ROI','Est. ROI'),successImpression:L('成功展示','Successful impressions')};
+  const [sort,dir]=pkgPerfSort[type];
+  function aggregate(key,rows) {
+    const result={key};
+    for (const k of Object.keys(columns)) result[k]=crMetricTotal(k,rows);
+    result.earning=result.estimatedRevenue-result.payout;
+    if (!result.successClick) result.cr=null;
+    if (!result.install) result.er=null;
+    if (!result.payout) result.roi=null;
+    return result;
+  }
+  const rows = [...new Set(parts.map(p=>p.key))].map(key=>aggregate(key,parts.filter(p=>p.key===key)));
+  rows.sort((a,b)=>a[sort]==null ? Number(b[sort]!=null) : b[sort]==null ? -1 : dir*(a[sort]-b[sort]));
+  const max = Math.max(...rows.map(r=>r.cr),0);
+  const head = Object.entries(columns).map(([k,label])=>`<th><button type="button" onclick="pkgPerfOrder('${type}','${k}')">${label} ${sort===k?(dir<0?'↓':'↑'):'↕'}</button></th>`).join('');
+  function renderRow(r) {
+    const cells = Object.keys(columns).map(k=>{
+      const val = r[k];
+      const formatted = val==null?'—':k==='cr'?val.toFixed(4)+'%':crFmt(val,CR_METRICS[k][1]);
+      const bar = k==='cr' && r.key && max ? `<div class="pkg-perf-track"><div style="width:${100*val/max}%"></div></div>` : '';
+      return `<td>${formatted}${bar}</td>`;
+    }).join('');
+    return `<tr><td>${r.key?campEsc(names[r.key]):L('合计','Total')}${type==='manual' && r.key?`<small>${campEsc(r.key)}</small>`:''}</td>${cells}</tr>`;
+  }
+  return `<section class="cr-card"><header><strong>${title}</strong><span>${note}</span></header>
+    ${rows.length?`<div style="overflow:auto"><table class="cm-table"><thead><tr><th>${type==='manual'?L('人工包 / ID','Manual package / ID'):L('数据源','Source')}</th>${head}</tr></thead>
+    <tbody>${rows.map(renderRow).join('')}</tbody><tfoot>${renderRow(aggregate('',parts))}</tfoot></table></div>`
+    :`<p>${type==='manual'?L('当前条件下无离线人工包投放','No manual package traffic for these filters'):L('当前条件下暂无数据','No matching data')}</p>`}</section>`;
+}
+
 function initDatapackagePage() {
   pkgUpdateActionButtons();
   renderPkgTable();
@@ -36639,7 +36558,7 @@ function pkgRenderRuleDrawer() {
         <div style="font-size:11px;color:#86909c;margin-top:4px">自动模式下按设定周期重新圈选并刷新包内用户</div></div>
     </div>
     <div class="pkg-rule-sec-hd">数据包规则</div>
-    <div class="off-audience-tip" style="margin-bottom:10px"><i class="fa-solid fa-circle-info" style="color:#1677ff;margin-right:6px"></i>与 Offer「标签条件判断」相同：用户属性 / 用户行为 / 用户来源均可选，不需要的区块可删除全部条件。</div>
+    <div class="off-audience-tip" style="margin-bottom:10px"><i class="fa-solid fa-circle-info" style="color:#1677ff;margin-right:6px"></i>大类之间、组之间均为「且」，同组内可切换「且/或」。不需要的区块可删除全部条件。</div>
     <div id="pkgRuleConditionsHost"></div>`;
   _audTagScope = 'pkg';
   pkgRenderRuleConditions();
@@ -36899,7 +36818,7 @@ if (diff) diff.style.left = '220px';
     const toolsPage = document.getElementById('toolsPage');
     const datapackagePage = document.getElementById('datapackagePage');
     const dashboardPage = document.getElementById('dashboardPage');
-    [cluesPg, huntPg, custPh, campaignPage, offerPage, abtestPage, toolsPage, datapackagePage, dashboardPage, campaignFormPage, offerFormPage, pidPage, custPage, apcPage, appPage].forEach(el => {
+    [cluesPg, huntPg, custPh, campaignPage, offerPage, abtestPage, toolsPage, datapackagePage, document.getElementById('pkgPerfPage'), dashboardPage, campaignFormPage, offerFormPage, pidPage, custPage, apcPage, appPage].forEach(el => {
       if (!el) return;
       content.insertBefore(el, phWrap);
       el.setAttribute('data-in-content', '1');
