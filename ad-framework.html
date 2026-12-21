@@ -2539,9 +2539,9 @@ body.dark .app-mgmt-dep-ft button{background:#21262d;border-color:#30363d;color:
 .pkg-task.ready{color:#159665}
 .pkg-filter :is(label,.pkg-period){display:grid;gap:5px;font-size:12px;font-weight:500}
 .pkg-filter .pkg-filter-row :is(.cm-inp,.cm-sel){min-width:0;width:100%}
-.pkg-filter-row label:first-child{flex:1 1 145px;max-width:300px}
-.pkg-filter-row label:not(:first-child){min-width:96px}
-.pkg-filter-row .pkg-period{min-width:270px}
+.pkg-filter-row label{min-width:0}
+.pkg-filter-row .pkg-period{grid-column:span 2}
+.pkg-table-wrap .pkg-dept{white-space:normal;min-width:72px;overflow-wrap:anywhere}
 .pkg-period span{display:flex;align-items:center;gap:6px}
 .pkg-table-wrap .cm-table :is(th,td){vertical-align:middle;padding:11px 7px}
 .pkg-table-wrap .cm-table :is(th,td):is(:nth-child(10),:nth-child(11)){text-align:right;font-variant-numeric:tabular-nums}
@@ -2553,9 +2553,12 @@ body.dark .pkg-filter,body.dark .pkg-table-wrap .cm-table tbody tr:hover{backgro
 .pkg-cleanup-note>strong{white-space:nowrap}
 .pkg-cleanup-note i{margin-right:6px}
 body.dark .pkg-cleanup-note{background:#342913;border-color:#775923;color:#ffda8a}
-.pkg-filter-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 10px}
+.pkg-filter-row{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1fr minmax(260px,1.5fr);align-items:end;gap:10px 12px}
+@media(max-width:1300px){.pkg-filter-row{grid-template-columns:repeat(4,minmax(0,1fr))}.pkg-filter-actions{grid-column:span 2}}
+@media(max-width:960px){.pkg-filter-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pkg-filter-row .cm-inp,.pkg-filter-row .cm-sel{height:34px;margin:0;min-width:120px}
-.pkg-filter-actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0}
+.pkg-filter-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.pkg-filter-actions #btnPkgCreate{margin-left:auto}
 #pkgHistory{width:min(1080px,94vw);margin:auto;border:0;border-radius:18px;padding:24px;background:white;color:#203047;font-size:13px}
 #pkgHistory::backdrop{background:#173c3e55}
 #pkgHistory header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
@@ -36443,7 +36446,7 @@ let pkgList = [
 ];
 let _pkgPage = 1;
 const PKG_PAGE_SIZE = 10;
-let _pkgFilters = { name: '', updateType: '', status: '', createType: '', createUser: '', start: '', end: '' };
+let _pkgFilters = { name: '', geo: '', os: '', type: '', dept: '', updateType: '', status: '', createType: '', createUser: '', start: '', end: '' };
 
 function pkgCanUse(pkg) {
   if (!pkg) return false;
@@ -36574,6 +36577,10 @@ function pkgReadFiltersFromDom() {
   _pkgFilters = {
     name: (document.getElementById('pkgFiltName')?.value || '').trim().toLowerCase(),
     updateType: document.getElementById('pkgFiltUpdateType')?.value || '',
+    geo: document.getElementById('pkgFiltGeo').value,
+    os: document.getElementById('pkgFiltOS').value,
+    type: document.getElementById('pkgFiltType').value,
+    dept: document.getElementById('pkgFiltDept').value,
     status: document.getElementById('pkgFiltStatus')?.value || '',
     createType: document.getElementById('pkgFiltCreateType')?.value || '',
     createUser: (document.getElementById('pkgFiltUser')?.value || '').trim().toLowerCase(),
@@ -36586,7 +36593,7 @@ function pkgResetFilters() {
   if (nameEl) nameEl.value = '';
   const userEl = document.getElementById('pkgFiltUser');
   if (userEl) userEl.value = '';
-  ['pkgFiltUpdateType', 'pkgFiltStatus', 'pkgFiltCreateType'].forEach(id => {
+  ['pkgFiltGeo','pkgFiltOS','pkgFiltType','pkgFiltDept','pkgFiltUpdateType','pkgFiltStatus','pkgFiltCreateType'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.value = '';
   });
@@ -36594,7 +36601,7 @@ function pkgResetFilters() {
   const endEl = document.getElementById('pkgFiltEnd');
   if (startEl) startEl.value = '';
   if (endEl) endEl.value = '';
-  _pkgFilters = { name: '', updateType: '', status: '', createType: '', createUser: '', start: '', end: '' };
+  _pkgFilters = { name: '', geo: '', os: '', type: '', dept: '', updateType: '', status: '', createType: '', createUser: '', start: '', end: '' };
   _pkgPage = 1;
   renderPkgTable();
 }
@@ -36611,6 +36618,10 @@ function pkgFilteredRows() {
     if (!pkgCanUse(r)) return false;
     if (f.name && !r.name.toLowerCase().includes(f.name) && !String(r.id).includes(f.name)) return false;
     if (f.updateType && r.updateMode !== f.updateType) return false;
+    if (f.geo && r.geo!==f.geo) return false;
+    if (f.os && r.os!==f.os) return false;
+    if (f.type && (r.packageKind==='app'?r.offerKind:'any')!==f.type) return false;
+    if (f.dept && String(getUserById(r.ownerId)?.deptId)!==f.dept) return false;
     if (f.status && r.statusTag!==f.status) return false;
     if (f.createType && r.createType !== f.createType) return false;
     if (f.createUser && !(r.createUser || '').toLowerCase().includes(f.createUser)) return false;
@@ -36627,7 +36638,7 @@ function pkgUpdateActionButtons() {
   btn.disabled = !can;
 }
 function renderPkgTable() {
-  const heads = [L('数据包 / ID','Package / ID'),L('运行状态','Run status'),L('包类型 / 目标 App','Package type / Target app'),'Geo','OS','Type',L('创建方式','Created via'),L('更新方式','Updates'),L('最近更新时间','Last updated'),L('用户数','Users'),L('Offer 数','Offers'),L('最近使用','Last used'),L('创建人 / 日期','Creator / Date'),L('操作','Actions')];
+  const heads = [L('数据包 / ID','Package / ID'),L('运行状态','Run status'),L('包类型 / 目标 App','Package type / Target app'),'Geo','OS','Type',L('创建方式','Created via'),L('更新方式','Updates'),L('最近更新时间','Last updated'),L('用户数','Users'),L('Offer 数','Offers'),L('最近使用','Last used'),L('部门','Department'),L('创建人 / 日期','Creator / Date'),L('操作','Actions')];
   document.getElementById('pkgHead').innerHTML='<tr>'+heads.map(h=>`<th>${h}</th>`).join('')+'</tr>';
   const tbody = document.getElementById('pkgTbody');
   if (!tbody) return;
@@ -36639,7 +36650,7 @@ function renderPkgTable() {
   const slice = rows.slice(start, start + PKG_PAGE_SIZE);
   const canAdmin = pkgCanAdmin();
   if (!slice.length) {
-    tbody.innerHTML = `<tr><td colspan="14" style="text-align:center;color:#86909c;padding:32px">${L("暂无匹配的数据包","No matching packages")}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="${heads.length}" style="text-align:center;color:#86909c;padding:32px">${L("暂无匹配的数据包","No matching packages")}</td></tr>`;
   } else {
     tbody.innerHTML = slice.map(r => {
       const adminActs = canAdmin ? `
@@ -36658,6 +36669,7 @@ function renderPkgTable() {
         <td class="mono">${pkgHasVersion(r)?r.userCount.toLocaleString():'—'}</td>
         <td class="mono"><button type="button" class="pkg-offer-link" onclick="pkgOpenReport(${r.id})">${pkgLinkedOffers(r).length}</button></td>
         <td style="font-size:12px;color:#4e5969">${campEsc(pkgLastUsedLabel(r.lastUsedAt))}</td>
+        <td class="pkg-dept">${campEsc(getDeptName(getUserById(r.ownerId)?.deptId))}</td>
         <td>${campEsc(r.createUser || '—')}<div class="pkg-td-sub">${campEsc(r.createdAt || '—')}</div></td>
         <td><div class="pkg-act-group">
           <button type="button" class="row-act" onclick="pkgViewData(${r.id})" title="数据"><i class="fa-solid fa-database"></i> 数据</button>
@@ -36802,20 +36814,28 @@ function initDatapackagePage() {
     if (!p.job && p.statusTag==='更新中') pkgStartJob(p,true,53);
   }
   const f=_pkgFilters;
+  const allowed=_getConfiguratorAllowedDeptIds();
+  if (pkgList.some(p=>p.ownerId===CUR_USER_ID)) allowed.add(getCurrentUser().deptId);
+  const departments=depts.filter(d=>allowed.has(d.id)).map(d=>[String(d.id),d.name]);
+  if (!departments.some(([id])=>id===f.dept)) f.dept='';
   const select=(id,label,value,options)=>`<label>${label}<select id="pkgFilt${id}" class="cm-sel">
-    <option value="">${L('全部','All')}</option>${options.map(([key,name])=>`<option value="${key}" ${key===value?'selected':''}>${name}</option>`).join('')}</select></label>`;
+    <option value="">${L('全部','All')}</option>${options.map(([key,name])=>`<option value="${campEsc(key)}" ${key===value?'selected':''}>${campEsc(name)}</option>`).join('')}</select></label>`;
   document.getElementById('pkgToolbar').innerHTML=`
     <label>${L('数据包','Package')}<input class="cm-inp" id="pkgFiltName" value="${campEsc(f.name)}" placeholder="${L('名称或 ID','Name or ID')}"></label>
+    ${select('Geo','Geo',f.geo,OFF_AUDIENCE_ATTR_COUNTRY_CODES.map(v=>[v,OFF_AUDIENCE_ATTR_GEO_LABELS[v]||v]))}
+    ${select('OS','OS',f.os,[['ios','iOS'],['android','Android']])}
+    ${select('Type','Type',f.type,[['UA','UA'],['RT','RT'],['any',L('不限（通用包）','Any (general)')]])}
+    ${select('Status',L('运行状态','Run status'),f.status,PKG_STATES.map(k=>[k,pkgStateText(k)]))}
+    ${select('Dept',L('部门','Department'),f.dept,departments)}
     ${select('CreateType',L('创建方式','Created via'),f.createType,[['rule',L('规则创建','Rule')],['import',L('导入创建','Import')]])}
     ${select('UpdateType',L('更新方式','Updates'),f.updateType,[['auto',L('自动','Auto')],['manual',L('人工','Manual')]])}
-    ${select('Status',L('运行状态','Run status'),f.status,PKG_STATES.map(k=>[k,pkgStateText(k)]))}
-    <label>${L('创建人','Creator')}<input class="cm-inp" id="pkgFiltUser" style="width:100px" value="${campEsc(f.createUser)}" placeholder="${L('姓名','Name')}"></label>
+    <label>${L('创建人','Creator')}<input class="cm-inp" id="pkgFiltUser" value="${campEsc(f.createUser)}" placeholder="${L('姓名','Name')}"></label>
     <div class="pkg-period">${L('创建日期','Creation date')}<span>
       <input class="cm-inp" id="pkgFiltStart" type="date" value="${f.start}" aria-label="${L('开始日期','Start date')}">–
       <input class="cm-inp" id="pkgFiltEnd" type="date" value="${f.end}" aria-label="${L('结束日期','End date')}"></span></div>
-    <div style="display:flex;gap:8px"><button class="cm-btn cm-btn-primary">${L('搜索','Search')}</button>
-      <button type="button" class="cm-btn cm-btn-ghost" onclick="pkgResetFilters()">${L('重置','Reset')}</button></div>
-    <div class="pkg-filter-actions"><button type="button" class="cm-btn cm-btn-primary" id="btnPkgCreate" onclick="pkgOpenCreatePicker()"><i class="fa-solid fa-plus"></i> ${L('创建数据包','Create package')}</button></div>`;
+    <div class="pkg-filter-actions"><button class="cm-btn cm-btn-primary">${L('搜索','Search')}</button>
+      <button type="button" class="cm-btn cm-btn-ghost" onclick="pkgResetFilters()">${L('重置','Reset')}</button>
+      <button type="button" class="cm-btn cm-btn-primary" id="btnPkgCreate" onclick="pkgOpenCreatePicker()"><i class="fa-solid fa-plus"></i> ${L('创建数据包','Create package')}</button></div>`;
   pkgUpdateActionButtons();
   renderPkgTable();
 }
