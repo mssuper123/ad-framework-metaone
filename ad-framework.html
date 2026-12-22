@@ -2528,7 +2528,11 @@ body.dark .app-mgmt-dep-ft button{background:#21262d;border-color:#30363d;color:
 .pkg-rule-pick-box label{display:flex;align-items:center;gap:8px;font-size:12px;color:#4e5969;margin:0;cursor:pointer}
 .pkg-rule-sec-hd{font-size:13px;font-weight:600;color:#1d2129;margin:14px 0 10px;padding-top:4px;border-top:1px solid #eef0f3}
 .pkg-target{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.pkg-target--app{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pkg-target--app>label:first-child{grid-column:1/-1}
 .pkg-target .fs{width:100%;min-width:0}
+.pkg-target .fs:disabled{opacity:.65;cursor:not-allowed}
+@media(max-width:520px){.pkg-target{grid-template-columns:1fr}}
 .pkg-target .fl{display:block;margin-bottom:5px}
 .pkg-target-note{font-size:12px;line-height:1.5;color:#718096}
 .pkg-task{width:96px;font-size:12px;font-variant-numeric:tabular-nums}
@@ -27136,10 +27140,12 @@ function offerRenderAttributeValueInput(rule, gi, ri) {
         <span class="off-aud-attr-upload" onclick="offerTriggerAttrRuleFile(${gi},${ri},'${rule.attribute}')"><i class="fa-solid fa-upload"></i> 上传</span>
         <button type="button" class="cm-btn cm-btn-ghost cm-btn-sm" onclick="offerClearAttributeFileRef(${gi},${ri})" title="改回下拉选择">列表</button>`;
     }
-    const opts = rule.attribute === 'os'
+    const linked = _audTagScope==='pkg' && pkgAttrOptions(pkgGetRuleFormState(),rule);
+    const opts = linked || (rule.attribute === 'os'
       ? offerGetAttrOsValueOptions()
-      : (OFF_AUDIENCE_ATTR_VALUE_OPTIONS[rule.attribute] || []);
-    const selectedVal = (rule.value.split(',')[0] || '').trim();
+      : (OFF_AUDIENCE_ATTR_VALUE_OPTIONS[rule.attribute] || []));
+    if (linked && !linked.length) return `<select class="fs off-aud-attr-val-sel" disabled><option value="">${L('请先选择上方的','Select the package ')}${rule.attribute==='os'?'OS':'Geo'}</option></select>`;
+    const selectedVal = linked?.length===1 ? linked[0].v : (rule.value.split(',')[0] || '').trim();
     const optsHtml = [`<option value=""${!selectedVal ? ' selected' : ''}>请选择</option>`]
       .concat(opts.map(o =>
         `<option value="${campEsc(o.v)}"${selectedVal === o.v ? ' selected' : ''}>${campEsc(o.l)}</option>`
@@ -27151,6 +27157,9 @@ function offerRenderAttributeValueInput(rule, gi, ri) {
 function offerRenderAttributeRuleRow(rule, gi, ri, totalInGroup, totalGroups) {
   rule = offerNormalizeAttributeRule(rule);
   const meta = offerAttrFieldMeta(rule.attribute);
+  const linked = _audTagScope==='pkg' && pkgGetRuleFormState().scenario==null;
+  const hint = linked && rule.attribute==='os' ? L('“是”匹配上方 OS，“不是”选择另一系统。','Is matches the package OS. Is not selects the other OS.')
+    : linked && rule.attribute==='country' ? L('“是”匹配上方 Geo，“不是”可选择任一国家。','Is matches the package Geo. Is not allows any country.') : meta.hint;
   const fieldOpts = OFF_AUDIENCE_ATTR_FIELDS.map(f =>
     `<option value="${f.id}" ${rule.attribute === f.id ? 'selected' : ''}>${campEsc(f.label)}</option>`
   ).join('');
@@ -27161,7 +27170,7 @@ function offerRenderAttributeRuleRow(rule, gi, ri, totalInGroup, totalGroups) {
     <select class="fs off-aud-attr-field" onchange="offerOnAttributeFieldChange(${gi},${ri})">${fieldOpts}</select>
     <select class="fs off-aud-attr-op" onchange="offerOnAttributeOpChange(${gi},${ri})">${opOpts}</select>
     <span class="off-aud-attr-val-wrap">${valHtml}</span>
-    <span class="off-aud-attr-hint" title="${campEsc(meta.hint)}" onclick="showToast(this.title)"><i class="fa-regular fa-circle-question"></i></span>
+    <span class="off-aud-attr-hint" title="${campEsc(hint)}" onclick="showToast(this.title)"><i class="fa-regular fa-circle-question"></i></span>
     <button type="button" class="off-aud-attr-add-sib" onclick="offerAddAttributeRuleSibling(${gi},${ri})" title="同级新增"><i class="fa-solid fa-plus"></i> 新增</button>
     <button type="button" class="off-aud-attr-del" onclick="offerRemoveAttributeRule(${gi},${ri})" title="删除">×</button>
   </div>`;
@@ -30799,7 +30808,7 @@ function dxPlans(){
   const rows=plans.map((st,i)=>{
     const saved=st.sourcePkgId!=null,index=i-1;
     const type=!i?L('系统默认','Default'):saved?L('已有包 · 只读','Saved · Read only'):L('临时方案','Temporary');
-    const scope=(st.geo && !pkgRT(st)) || st.packageKind==='general'?L('全部 PB','All PB'):(st.packageKind==='category'?L('品类','Category'):'App')+' · '+campEsc(pkgScopeLabel(st));
+    const scope=pkgRT(st)?campEsc(pkgBundleLabel(st)):(st.geo && !pkgRT(st)) || st.packageKind==='general'?L('全部 PB','All PB'):(st.packageKind==='category'?L('品类','Category'):'App')+' · '+campEsc(pkgScopeLabel(st));
     const rules=st.userAttributes.groups.length+st.userBehavior.eventGroups.length+st.userSource.groups.length;
     const preview=saved?`<button type="button" class="dx-package-view" onclick="dxViewPackage(${index})">${L('查看规则','View rules')} ›</button>`:
       rules?`<details><summary>${L(rules+' 组条件',rules+' groups')}</summary>${dxSummary(st)}</details>`:L('不限','All');
@@ -30828,7 +30837,9 @@ function dxCopy(i){
   if(dxFull())return;
   const st=dxClone(_tfdTagGroups[i]);
   if(st.sourcePkgId!=null){
-    if (!pkgRT(st)) Object.assign(st,{packageKind:'general',appIds:[]});
+    if (pkgRT(st) && st.bundleOp==='is_not') st.userSource.groups.unshift({combineOp:'and',rules:[pkgBundleRule(st)]});
+    if (!pkgRT(st) || st.bundleOp==='is_not') Object.assign(st,{packageKind:'general',appIds:[]});
+    delete st.bundleOp;delete st.bundleId;
     delete st.sourcePkgId;
     st.geo=st.os=st.offerKind='';
   }
@@ -30994,7 +31005,8 @@ function dxEvaluate(rows,st,steps=true){
     if(steps)funnel.push(dxStats(subset,label));
   }
   if (st.geo) step(st.geo+' · '+pkgOSLabel(st.os),d=>d.country===st.geo && d.os===(st.os==='ios'?'ios':'aos'));
-  if (!st.geo || pkgRT(st)) step(st.packageKind==='general'?L('全部 PB','All PB'):campEsc(pkgScopeLabel(st)),d=>pkgMatchesApp(st,d.app));
+  if (pkgRT(st)) step(campEsc(pkgBundleLabel(st)),d=>dxMatch(d,pkgBundleRule(st)));
+  else if (!st.geo) step(st.packageKind==='general'?L('全部 PB','All PB'):campEsc(pkgScopeLabel(st)),d=>pkgMatchesApp(st,d.app));
   for(const [groups,fmt] of [[st.userAttributes.groups,offerFormatAttributeRuleDetail],[st.userBehavior.eventGroups,offerFormatBehaviorRuleDetail],[st.userSource.groups,offerFormatSourceRuleDetail]]){
     for(const g of groups)if(g.rules.length)step(g.rules.map(r=>fmt(r)).join(offerCombineOpJoin(g.combineOp)),d=>g.rules[g.combineOp==='or'?'some':'every'](r=>dxMatch(d,r)));
   }
@@ -36440,7 +36452,7 @@ let pkgList = [
   { id: 10001, name: '高价值用户包', userCount: 125800, packageKind: 'general', updateMode: 'auto', updateInterval: '1d', geo:'US', os:'ios', offerKind:'', createType: 'rule', demoOffers:['OF-0001'], lastUsedAt: '2026-05-18', statusTag: '正常', createUser: '张三', createdAt: '2026-04-28' },
   { id: 10002, name: 'US iOS 再营销', userCount: 56200, packageKind: 'app', updateMode: 'manual', updateInterval: '', geo:'US', os:'ios', offerKind:'RT', createType: 'import', appIds:['APP_001'], demoOffers:[], lastUsedAt: '—', statusTag: '正常', createUser: '李四', createdAt: '2026-05-02' },
   { id: 10003, name: '东南亚 RT 人群', userCount: 98400, packageKind: 'app', updateMode: 'auto', updateInterval: '6h', geo:'SG', os:'android', offerKind:'RT', createType: 'rule', appIds:['APP_002'], demoOffers:[], lastUsedAt: '—', statusTag: '生产中', createUser: '王五', createdAt: '2026-05-05' },
-  { id: 10004, name: '黑名单过滤包', userCount: 12800, packageKind: 'general', updateMode: 'manual', updateInterval: '', geo:'US', os:'android', offerKind:'', createType: 'import', demoOffers:[], lastUsedAt: '—', statusTag: '生产失败', createUser: '赵六', createdAt: '2026-05-08' },
+  { id: 10004, name: '黑名单过滤包', userCount: 12800, packageKind: 'app', appIds:['APP_001'], updateMode: 'manual', updateInterval: '', geo:'US', os:'android', offerKind:'UA', createType: 'import', demoOffers:[], lastUsedAt: '—', statusTag: '生产失败', createUser: '赵六', createdAt: '2026-05-08' },
   { id: 10005, name: '周末活跃人群', userCount: 45600, packageKind: 'general', updateMode: 'auto', updateInterval: '7d', geo:'UK', os:'ios', offerKind:'', createType: 'rule', demoOffers:['OF-0002'], lastUsedAt: '2026-05-17', statusTag: '更新中', createUser: '张三', createdAt: '2026-05-10' },
   { id: 10006, name: 'EU Android 测试包', userCount: 23100, packageKind: 'app', updateMode: 'manual', updateInterval: '', geo:'DE', os:'android', offerKind:'UA', createType: 'import', appIds:['APP_004'], demoOffers:['OF-0004'], lastUsedAt: '2026-05-12', statusTag: '更新失败', createUser: '李四', createdAt: '2026-05-12' },
 ];
@@ -36539,16 +36551,49 @@ function pkgTickJobs() {
 }
 function pkgOSLabel(os) { return os==='ios'?'iOS':'Android'; }
 function pkgRT(st) { return st.packageKind==='app' && st.offerKind==='RT'; }
+function pkgAttrOptions(st,rule) {
+  if (st.scenario!=null) return null;
+  const exclude=rule.operator==='is_not';
+  if (rule.attribute==='os') {
+    const os=st.os==='android'?'aos':st.os;
+    return OFF_AUDIENCE_ATTR_OS_OPTS.filter(o=>os && ['ios','aos'].includes(o.v) && (exclude ? o.v!==os : o.v===os));
+  }
+  if (rule.attribute==='country') return OFF_AUDIENCE_ATTR_VALUE_OPTIONS.country.filter(o=>exclude || o.v===st.geo);
+  return null;
+}
+function pkgBundleRule(st) {
+  return {field:'app',appTarget:'app',operator:st.bundleOp || 'is',
+    value:st.bundleOp==='is_not' ? st.bundleId || '' : st.appIds[0] || ''};
+}
+function pkgBundleLabel(st) {
+  if (!pkgRT(st)) return '';
+  const r=pkgBundleRule(st);
+  return 'Bundle '+offerSourceAppOpLabel(r.operator)+' '+(pkgFindAppById(r.value)?.name || r.value)+' · '+r.value;
+}
+function pkgBundleControls(st,type) {
+  const r=pkgBundleRule(st),exclude=r.operator==='is_not';
+  const apps=pkgMgmtApps().filter(a=>exclude || a.id===st.appIds[0]);
+  const state='pkgGet'+type+'FormState()';
+  return `<div style="display:flex;gap:8px;align-items:center">
+    <select aria-label="${L('Bundle 条件','Bundle operator')}" class="fs off-aud-src-op" style="width:96px" onchange="${state}.bundleOp=this.value;this.parentElement.outerHTML=pkgBundleControls(${state},'${type}')">
+      <option value="is">${L('是','Is')}</option><option value="is_not" ${exclude?'selected':''}>${L('不是','Is not')}</option>
+    </select>
+    <select aria-label="${L('来源 App','Source app')}" class="fs off-aud-src-app-sel" style="min-width:0;flex:1" onchange="${state}.bundleId=this.value" ${apps.length?'':'disabled'}>
+      ${exclude || !apps.length?`<option value="">${exclude?L('请选择要排除的 App','Select an app to exclude'):L('请先选择目标 App','Select the target app first')}</option>`:''}
+      ${apps.map(a=>`<option value="${campEsc(a.id)}" ${a.id===r.value?'selected':''}>${campEsc(a.name)} · ${campEsc(a.id)}</option>`).join('')}
+    </select></div>`;
+}
 function pkgTargetFields(st,type) {
-  const app=st.packageKind==='app',lock=st.editId?'disabled':'';
+  const app=st.packageKind==='app',awaitingApp=app && !st.appIds[0];
   const field=(key,label,items,value)=>`<label><span class="fl">${label}<span class="req">*</span></span>
-    <select class="fs" id="pkg${type}${key}" ${lock} onchange="pkgChangeTarget('${type}')">
+    <select class="fs" id="pkg${type}${key}" ${st.editId || (awaitingApp && key!=='Target')?'disabled':''} onchange="pkgChangeTarget('${type}')">
     <option value="">${L('请选择','Select')}</option>${items.map(([id,name])=>`<option value="${campEsc(id)}" ${id===value?'selected':''}>${campEsc(name)}</option>`).join('')}</select></label>`;
-  return `<div class="fg--full pkg-target">
+  return `<div class="fg--full pkg-target${app?' pkg-target--app':''}">
+    ${app?field('Target',L('目标 App','Target app'),pkgMgmtApps().map(a=>[a.id,a.name+' · '+a.id]),st.appIds[0]):''}
     ${field('Geo','Geo',OFF_AUDIENCE_ATTR_COUNTRY_CODES.map(v=>[v,OFF_AUDIENCE_ATTR_GEO_LABELS[v]||v]),st.geo)}
     ${field('OS','OS',[['ios','iOS'],['android','Android']],st.os)}
-    ${app?field('Target',L('目标 App','Target app'),pkgMgmtApps().map(a=>[a.id,a.name+' · '+a.id]),st.appIds[0])+field('Type','Type',[['UA','UA'],['RT','RT']],st.offerKind):''}
-    <div class="fg--full pkg-target-note">${app?L('仅限 Geo、OS、目标 App 和 Type 均匹配的 Offer 使用。','Offers must match Geo, OS, target app and type.'):L('所有目标 App 均可使用，Offer 的 Geo 和 OS 须与数据包一致。','All target apps are eligible when Geo and OS match.')}${pkgRT(st)?L(' RT 来源 Bundle 仅限目标 App。',' RT source bundles must belong to the target app.'):''}</div>
+    ${app?field('Type','Type',[['UA','UA'],['RT','RT']],st.offerKind):''}
+    <div class="fg--full pkg-target-note">${awaitingApp?L('请先选择目标 App，再设置 Geo、OS 和 Type。','Select the target app before setting Geo, OS and Type.'):app?L('仅限 Geo、OS、目标 App 和 Type 均匹配的 Offer 使用。','Offers must match Geo, OS, target app and type.'):L('所有目标 App 均可使用，Offer 的 Geo 和 OS 须与数据包一致。','All target apps are eligible when Geo and OS match.')}${type==='Rule' && pkgRT(st)?L(' RT 来源 Bundle 选“是”时仅限目标 App，选“不是”时可排除任一 App。',' RT Bundle can match only the target app or exclude any app.'):''}</div>
   </div>`;
 }
 function pkgChangeTarget(type) {
@@ -36560,6 +36605,7 @@ function pkgChangeTarget(type) {
   st.appIds=st.packageKind==='app' && target?[target]:[];
   st.offerKind=st.packageKind==='app'?val('Type'):'';
   if (rule) {
+    if (!pkgRT(st)) {st.bundleOp='is';st.bundleId='';}
     if (pkgRT(st)) {
       if (st.userSource.groups.some(g=>g.rules.some(r=>r.field==='app'))) showToast(L('RT 已将 App 来源条件替换为目标 App','RT now uses the target app as its source'));
       for (const g of st.userSource.groups) g.rules=g.rules.filter(r=>r.field!=='app');
@@ -36569,9 +36615,9 @@ function pkgChangeTarget(type) {
   } else pkgRenderImportDrawer();
 }
 function pkgValidateTarget(st) {
+  if (st.packageKind==='app' && !pkgFindAppById(st.appIds[0])) return L('请先选择目标 App','Select the target app first');
   if (!OFF_AUDIENCE_ATTR_COUNTRY_CODES.includes(st.geo) || !['ios','android'].includes(st.os)) return L('请选择 Geo 和 OS','Select Geo and OS');
-  if (st.packageKind==='app' && (!pkgFindAppById(st.appIds[0]) || !['UA','RT'].includes(st.offerKind)))
-    return L('请选择目标 App 和 Type','Select a target app and type');
+  if (st.packageKind==='app' && !['UA','RT'].includes(st.offerKind)) return L('请选择 Type','Select a type');
 }
 function pkgReadFiltersFromDom() {
   _pkgFilters = {
@@ -36850,7 +36896,7 @@ function pkgPickCreateType(type) {
 }
 let _pkgImportFormState = null;
 function pkgBuildDefaultImportFormState() {
-  return { name: '', geo:'',os:'',offerKind:'', packageKind: 'general', appIds:[], fileName: '', fileSize: 0, userCount: 0, rawText: '' };
+  return { name: '', geo:'',os:'',offerKind:'', packageKind: 'app', appIds:[], fileName: '', fileSize: 0, userCount: 0, rawText: '' };
 }
 function pkgGetImportFormState() {
   if (!_pkgImportFormState) _pkgImportFormState = pkgBuildDefaultImportFormState();
@@ -36870,16 +36916,11 @@ function pkgSyncImportFormFromDom() {
   if (st.editId) return st;
   const nameEl = document.getElementById('pkgImportName');
   if (nameEl) st.name = nameEl.value.trim();
-  const kindEl = document.querySelector('input[name="pkgImportKind"]:checked');
-  if (kindEl) st.packageKind = kindEl.value;
   return st;
 }
 function pkgRenderImportDrawer() {
   const st = pkgGetImportFormState();
   const editing=!!st.editId;
-  const kindRadios = PKG_KIND_OPTS.map(k =>
-    `<label class="off-audience-radio"><input type="radio" name="pkgImportKind" ${editing?'disabled':''} value="${k.id}" ${st.packageKind === k.id ? 'checked' : ''} onchange="pkgChangeTarget('Import')" > ${campEsc(k.label)}</label>`
-  ).join('');
   const fileMeta = st.fileName
     ? `<div class="pkg-import-file-meta">
         <i class="fa-solid fa-file-lines"></i>
@@ -36892,11 +36933,9 @@ function pkgRenderImportDrawer() {
   body.innerHTML = `<div class="pkg-rule-basic" style="grid-template-columns:1fr">
     <div class="fg fg--full"><label class="fl">数据包名称<span class="req">*</span></label>
       <input class="fi" id="pkgImportName" ${editing?'readonly':''} value="${campEsc(st.name)}" placeholder="请输入数据包名称" oninput="pkgSyncImportFormFromDom()"></div>
-    <div class="fg fg--full"><label class="fl">包类型<span class="req">*</span></label>
-      <div class="pkg-rule-kind-row">${kindRadios}</div></div>
+    <div class="fg fg--full"><span class="fl">${L('包类型','Package type')}</span>
+      <div class="pkg-rule-kind-row">${L('App 包','App package')}</div></div>
     ${pkgTargetFields(st,'Import')}
-    ${pkgRT(st)?`<div class="fg fg--full"><label class="fl">${L('来源 Bundle','Source bundle')}</label>
-      <select class="fs" disabled><option>${campEsc(pkgFindAppById(st.appIds[0])?.name||L('请先选择目标 App','Select the target app first'))}</option></select></div>`:''}
     <div class="fg fg--full"><label class="fl">${editing?L('替换文件','Replace file'):L('上传文件','Upload file')}<span class="req">*</span></label>
       <div class="pkg-import-upload" id="pkgImportUploadZone" onclick="document.getElementById('pkgImportFileInp')?.click()">
         <div class="pkg-import-upload-ic"><i class="fa-solid fa-cloud-arrow-up"></i></div>
@@ -36976,7 +37015,7 @@ function pkgOpenImportDrawer(pkg=null) {
   if (!pkgCanAdmin()) { showToast('无权限创建数据包'); return; }
   _pkgImportFormState = pkgBuildDefaultImportFormState();
   if (pkg) Object.assign(_pkgImportFormState,{
-    editId:pkg.id,name:pkg.name,geo:pkg.geo,os:pkg.os,offerKind:pkg.offerKind,packageKind:pkg.packageKind,appIds:[...(pkg.appIds||[])],
+    editId:pkg.id,name:pkg.name,geo:pkg.geo,os:pkg.os,offerKind:pkg.offerKind,appIds:[...(pkg.appIds||[])],
     fileName:pkg.importFileName || L('原导入名单','Original list'),fileSize:pkg.importFileSize,userCount:pkg.userCount
   });
   const title = document.getElementById('pkgImportDrawerTitle');
@@ -37077,7 +37116,7 @@ function pkgMatchesApp(pkg, app) {
   return true;
 }
 function pkgSourceOptions(st) {
-  const restricted=st.scenario!=null || pkgRT(st);
+  const restricted=st.scenario!=null || (pkgRT(st) && st.bundleOp!=='is_not');
   const apps = pkgMgmtApps().filter(a=>!restricted || pkgMatchesApp(st,a));
   const cats = pkgListCategories().filter(c=>apps.some(a=>a.category===c.id));
   return {apps,cats:restricted && st.packageKind==='app' ? [] : cats};
@@ -37089,6 +37128,7 @@ function pkgSourceAllowed(rule, options) {
 }
 // 上方多选取并集，独立成组，与可编辑的来源条件固定取交集。
 function pkgBoundSourceGroup(st) {
+  if (pkgRT(st)) return {locked:true,combineOp:'and',rules:[offerNormalizeSourceRule(pkgBundleRule(st))]};
   if (st.scenario==null && !pkgRT(st)) return {locked:true,combineOp:'and',rules:[]};
   const app = st.packageKind === 'app';
   const ids = app ? st.appIds : st.packageKind === 'category' ? st.categoryIds : [];
@@ -37098,18 +37138,19 @@ function pkgBoundSourceGroup(st) {
   return {locked:true,combineOp:rules.length>1?'or':'and',rules};
 }
 function pkgRenderBoundSource(st) {
+  if (pkgRT(st)) return `<div class="off-aud-attr-rule off-aud-src-rule"><strong>Bundle</strong><div style="flex:1;min-width:0">${pkgBundleControls(st,'Rule')}</div></div>`;
   const group = pkgBoundSourceGroup(st);
   const app = st.packageKind==='app';
   const general = st.packageKind==='general';
-  if (st.scenario==null && !pkgRT(st)) return '';
-  const hint = pkgRT(st)?L('RT 来源 Bundle 锁定为目标 App。','RT source bundle is locked to the target app.'):L('按方案选择 PB 来源。','PB sources follow the scenario.');
+  if (st.scenario==null) return '';
+  const hint = L('按方案选择 PB 来源。','PB sources follow the scenario.');
   const note = `<div class="off-clickredirect-hint" style="margin:0 0 8px">${hint}</div>`;
   if (general) return note;
-  if (!group.rules.length) return note+offerRenderAudienceSectionEmpty(pkgRT(st)?L('请先选择目标 App','Select the target app first'):L('请先选择来源范围','Select a scope first'));
+  if (!group.rules.length) return note+offerRenderAudienceSectionEmpty(L('请先选择来源范围','Select a scope first'));
   const rows = group.rules.map(r=>{
     const label = app ? pkgFindAppById(r.value)?.name : pkgFindCategoryById(r.value)?.label;
     return `<div class="off-aud-attr-rule off-aud-src-rule">
-      <select disabled class="fs off-aud-src-field"><option>${pkgRT(st)?'Bundle':'App'}</option></select>
+      <select disabled class="fs off-aud-src-field"><option>App</option></select>
       <select disabled class="fs off-aud-src-op"><option>${L('是','Is')}</option></select>
       <select disabled class="fs off-aud-src-target"><option>${app?L('具体 App','App'):L('App 分类','Category')}</option></select>
       <select disabled style="flex:1;min-width:100px" class="fs"><option value="${campEsc(r.value)}">${campEsc(label||r.value)}</option></select>
@@ -37371,6 +37412,13 @@ function pkgValidateRuleForm(st) {
   if (st.scenario==null) {
     const err=pkgValidateTarget(st);
     if (err) return err;
+    if (pkgRT(st) && !pkgFindAppById(pkgBundleRule(st).value)) return L('请选择来源 Bundle 对应的 App','Select a source app for Bundle');
+    for (const group of st.userAttributes.groups) {
+      for (const rule of group.rules) {
+        const options=pkgAttrOptions(st,rule);
+        if (options && rule.value && !options.some(o=>o.v===rule.value)) return L('请检查用户属性与上方 Geo、OS 的匹配关系','Check the attribute values against the package Geo and OS');
+      }
+    }
   } else if ((st.packageKind==='app' && !st.appIds.length) || (st.packageKind==='category' && !st.categoryIds.length)) return L('请选择 PB 来源','Select a PB source');
   if (st.updateMode === 'auto' && !st.updateInterval) return '自动更新须选择更新频率';
   const attrErr = offerValidateUserAttributeRules(st.userAttributes);
@@ -37419,7 +37467,7 @@ function pkgSaveRulePackage() {
     updateMode: st.updateMode || 'auto',
     updateInterval: st.updateMode === 'auto' ? (st.updateInterval || '1d') : '',
     ownerId: CUR_USER_ID,
-    geo:st.geo,os:st.os,offerKind:st.offerKind,
+    geo:st.geo,os:st.os,offerKind:st.offerKind,bundleOp:st.bundleOp,bundleId:st.bundleId,
     createType: 'rule',
     offerCount: 0,
     lastUsedAt: '—',
@@ -37576,7 +37624,7 @@ function pkgExportDaily() {
 
 function pkgEditableState(pkg) {
   const st=pkgBuildDefaultRuleFormState();
-  Object.assign(st,{editId:pkg.id,name:pkg.name,geo:pkg.geo,os:pkg.os,offerKind:pkg.offerKind,packageKind:pkg.packageKind,appIds:[...(pkg.appIds||[])],
+  Object.assign(st,{editId:pkg.id,name:pkg.name,geo:pkg.geo,os:pkg.os,offerKind:pkg.offerKind,bundleOp:pkg.bundleOp,bundleId:pkg.bundleId,packageKind:pkg.packageKind,appIds:[...(pkg.appIds||[])],
     categoryIds:[...(pkg.categoryIds||[])],updateMode:pkg.updateMode,updateInterval:pkg.updateInterval||'1d'});
   if (pkg.ruleConfig) {
     Object.assign(st,JSON.parse(JSON.stringify(pkg.ruleConfig)));
@@ -37610,7 +37658,7 @@ function pkgRuleSummary(st) {
     update:st.updateMode==='auto'?L('自动','Auto')+' · '+pkgUpdateIntervalLabel(st.updateInterval):L('人工','Manual'),
     attrs:format(st.userAttributes.groups,offerFormatAttributeRuleDetail),
     behavior:format(st.userBehavior.eventGroups,offerFormatBehaviorRuleDetail),
-    source:format(st.userSource.groups,source)
+    source:format([...st.userSource.groups,...(pkgRT(st)?[{rules:[pkgBundleRule(st)]}]:[])],source)
   };
 }
 function pkgLogLabel(key) {
@@ -37625,7 +37673,7 @@ function pkgRecord(pkg,key,before,after,seed) {
 }
 function pkgRecordCreation(pkg,seed) {
   const scope=pkgScopeLabel(pkg);
-  const parts=[pkgCreateTypeLabel(pkg.createType),pkg.name,pkg.geo,pkgOSLabel(pkg.os),pkg.offerKind,pkgPackageKindLabel(pkg.packageKind),scope,pkg.importFileName].filter(v=>v && v!=='—');
+  const parts=[pkgCreateTypeLabel(pkg.createType),pkg.name,pkg.geo,pkgOSLabel(pkg.os),pkg.offerKind,pkgPackageKindLabel(pkg.packageKind),scope,pkg.createType==='rule' && pkgBundleLabel(pkg),pkg.importFileName].filter(v=>v && v!=='—');
   pkgRecord(pkg,'create','—',parts.map(campEsc).join(' · '),seed);
 }
 function pkgApplyEdit(pkg,st,ruleConfig) {
@@ -37633,7 +37681,7 @@ function pkgApplyEdit(pkg,st,ruleConfig) {
   const changed=Object.keys(after).filter(k=>before[k]!==after[k]);
   if (changed.length) {
     for (const k of changed) pkgRecord(pkg,k,before[k],after[k]);
-    Object.assign(pkg,{ruleConfig,updateMode:st.updateMode,updateInterval:st.updateMode==='auto'?st.updateInterval:''});
+    Object.assign(pkg,{ruleConfig,bundleOp:st.bundleOp,bundleId:st.bundleId,updateMode:st.updateMode,updateInterval:st.updateMode==='auto'?st.updateInterval:''});
     pkgStartJob(pkg,pkgHasVersion(pkg));
   }
   pkgCloseRuleDrawer();
