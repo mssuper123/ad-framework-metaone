@@ -775,6 +775,16 @@ body>#cluesPage,body>#huntlistPage,body>#customerPlaceholderPage,body>#campaignP
 #pkgPerfPage th button{background:none;border:none;color:inherit;cursor:pointer;font:inherit;padding:0}
 #pkgPerfPage th button:hover{color:#00afa5}
 #pkgPerfPage tfoot{font-weight:600;background:#f5fbfa}
+#pkgQuickHost .ov-table-wrap:last-child th:not(:first-child){text-align:right;cursor:pointer}
+#pkgQuickHost .ov-table-wrap:last-child :is(th,td):first-child{position:sticky;left:0;background:var(--ag-bg-card,#fff);z-index:1}
+.pkg-click-risk,.ov-table td.pkg-click-risk{color:#d94841}
+.pkg-click-risk button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.pkg-click-change{display:block;font-size:11px;font-weight:400;margin-top:3px;color:#86909c}
+#pkgClickReasons{margin:auto;border:0;border-radius:12px;width:min(420px,90vw);padding:20px}
+#pkgClickReasons::backdrop{background:#10182866}
+#pkgClickReasons button{float:right;background:none;border:0;font-size:18px;cursor:pointer}
+#pkgClickReasons table{margin-top:14px;width:100%}
+#pkgClickReasons :is(td,th):not(:first-child){text-align:right}
 #pkgPerfPage .pkg-perf-track{height:4px;width:88px;margin:5px 0 0 auto;border-radius:3px;background:#e4f6f4}
 .pkg-perf-track div{height:100%;border-radius:3px;background:#18b9ac}
 body.dark #pkgPerfPage :is(.cr-card,td:first-child,tfoot){background:#161b22;color:#e6edf3;border-color:#30363d}
@@ -5531,6 +5541,7 @@ body.dark #themeToggleBtn:hover{background:rgba(240,192,64,.12)}
 </div>
 
 <dialog id="pkgHistory" onclick="if(event.target===this)this.close()"></dialog>
+<dialog id="pkgClickReasons" onclick="if(event.target===this)this.close()"></dialog>
 <dialog id="pkgReportDialog"  aria-labelledby="pkgReportTitle" onclose="pkgCloseReport()" onclick="if(event.target===this)this.close()">
   <header><strong id="pkgReportTitle"></strong><button type="button" aria-label="Close" onclick="this.closest('dialog').close()">×</button></header>
   <div id="pkgReportBody"></div>
@@ -20006,9 +20017,37 @@ function offerQuickSetDays(n){_offerQuick.days=n;_offerQuick.page=1;renderOfferQ
 function offerQuickToggleType(t){const a=_offerQuick.types,n=a.includes(t)?a.filter(x=>x!==t):[...a,t];_offerQuick.types=n.length?n:[t];renderOfferQuickDrawer();}
 function offerQuickToggleAffiliate(a){const list=_offerQuick.affiliates,n=list.includes(a)?list.filter(x=>x!==a):[...list,a];_offerQuick.affiliates=n;renderOfferQuickDrawer();}
 function offerQuickSort(key){if(_offerQuick.sort===key)_offerQuick.dir=_offerQuick.dir==='asc'?'desc':'asc';else{_offerQuick.sort=key;_offerQuick.dir='desc';}renderOfferQuickDrawer();}
-function offerQuickDailySort(key){if(_offerQuick.dailySort===key)_offerQuick.dailyDir=_offerQuick.dailyDir==='asc'?'desc':'asc';else{_offerQuick.dailySort=key;_offerQuick.dailyDir='desc';}renderOfferQuickDrawer();}
+function offerQuickDailyRows(rows,byApp){
+  const {days,dailySort,dailyDir}=_offerQuick;
+  const daily=new Map();
+  // 先按日期关联前一天，再按所选指标排序。
+  const source=byApp?[...pkgQuickRows(days,1),...rows]:rows;
+  const fields=['totalClick','successClick','failedClick','limit','install','event','originalRevenue','estimatedRevenue','payout'];
+  if(byApp) fields.push(...pkgClickCounts.filter(k=>k!=='successClick'));
+  for(const row of source){
+    const r=daily.get(row.date)||{date:row.date};
+    for(const k of fields) r[k]=(r[k]||0)+(row[k]||0);
+    daily.set(row.date,r);
+  }
+  const values=[...daily.values()].map(r=>({...r,...(byApp?pkgClickRates(r):{}),
+    limitRate:r.totalClick?r.limit/r.totalClick*100:0,cr:r.successClick?r.install/r.successClick*100:0,
+    er:r.install?r.event/r.install*100:0,roi:r.payout?(r.estimatedRevenue-r.payout)/r.payout*100:0}));
+  const result=byApp?values.slice(1).map((r,i)=>({...r,prev:values[i]})):values;
+  return result.sort((a,b)=>{
+    const x=a[dailySort],y=b[dailySort];
+    const diff=typeof x==='string'?x.localeCompare(y):x-y;
+    return dailyDir==='asc'?diff:-diff;
+  });
+}
+function offerQuickDailySort(key){
+  const wrap='#pkgQuickHost .ov-table-wrap:last-child';
+  const left=document.querySelector(wrap)?.scrollLeft;
+  if(_offerQuick.dailySort===key)_offerQuick.dailyDir=_offerQuick.dailyDir==='asc'?'desc':'asc';else{_offerQuick.dailySort=key;_offerQuick.dailyDir='desc';}
+  renderOfferQuickDrawer();
+  if(left) document.querySelector(wrap).scrollLeft=left;
+}
 function offerQuickFmt(key,v){return ['estimatedRevenue','originalRevenue','payout'].includes(key)?'$'+Number(v||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}):Math.round(v||0).toLocaleString();}
-function renderOfferQuickDrawer(){const host=document.getElementById(_offerQuick.pkg?'pkgQuickHost':'offerQuickHost');if(!host)return;const byApp=!!_offerQuick.pkg,rows=offerQuickRows(),sum=k=>rows.reduce((n,r)=>n+(r[k]||0),0),total=sum('totalClick'),success=sum('successClick'),install=sum('install'),event=sum('event'),limit=sum('limit'),rev=sum('estimatedRevenue'),cost=sum('payout'),cards=[['Total Click',total],['Success Click',success],['Failed Click',sum('failedClick')],['Install',install],['CR',success?install/success*100:0,true],['Event',event],['ER',install?event/install*100:0,true],['限流率',total?limit/total*100:0,true],['原始 Revenue',sum('originalRevenue'),'money'],['预估 Revenue',rev,'money'],['Cost',cost,'money'],['ROI',cost?(rev-cost)/cost*100:0,true]],metric=_offerQuick.metric,affiliates=offerQuickAggregate(),ordered=[...affiliates].sort((a,b)=>{const av=_offerQuick.sort==='current'?a.value:_offerQuick.sort==='previous'?a.old:_offerQuick.sort==='change'?a.change:_offerQuick.sort==='pct'?(a.pct??-Infinity):a[_offerQuick.sort]??a.current[_offerQuick.sort]??0,bv=_offerQuick.sort==='current'?b.value:_offerQuick.sort==='previous'?b.old:_offerQuick.sort==='change'?b.change:_offerQuick.sort==='pct'?(b.pct??-Infinity):b[_offerQuick.sort]??b.current[_offerQuick.sort]??0;return (typeof av==='string'?av.localeCompare(bv):av-bv)*(_offerQuick.dir==='asc'?1:-1)}),metrics=offerQuickMetricDefs(),allAff=['MB DDJ','Unlimited-Test','Alpha Media','Growth Network','Nova Traffic'],daily=new Map();rows.forEach(r=>{const x=daily.get(r.date)||{date:r.date,totalClick:0,successClick:0,failedClick:0,limit:0,install:0,event:0,originalRevenue:0,estimatedRevenue:0,payout:0};Object.keys(x).forEach(k=>{if(k!=='date')x[k]+=r[k]||0});daily.set(r.date,x)});const dRows=[...daily.values()].map(r=>({...r,limitRate:r.totalClick?r.limit/r.totalClick*100:0,cr:r.successClick?r.install/r.successClick*100:0,er:r.install?r.event/r.install*100:0,roi:r.payout?(r.estimatedRevenue-r.payout)/r.payout*100:0})).sort((a,b)=>String(a[_offerQuick.dailySort]).localeCompare(String(b[_offerQuick.dailySort]),undefined,{numeric:true})*(_offerQuick.dailyDir==='asc'?1:-1)),th=(k,l)=>`<th onclick="offerQuickSort('${k}')">${l}${_offerQuick.sort===k?(_offerQuick.dir==='asc'?' ↑':' ↓'):''}</th>`,dth=(k,l)=>`<th onclick="offerQuickDailySort('${k}')">${l}${_offerQuick.dailySort===k?(_offerQuick.dailyDir==='asc'?' ↑':' ↓'):''}</th>`;host.innerHTML=`<div class="pid-quick-controls"><span class="lbl">时间范围</span>${[7,14,30].map(n=>`<button class="pid-time-btn ${n===_offerQuick.days?'active':''}" onclick="offerQuickSetDays(${n})">近${n}天</button>`).join('')}<span class="sep"></span><span class="lbl">投放类型</span>${['ctv','cta','vta'].map(t=>`<button class="pid-time-btn ${_offerQuick.types.includes(t)?'active':''}" onclick="offerQuickToggleType('${t}')">${t}</button>`).join('')}<span class="sep"></span>${byApp?pkgQuickAppFilter():`<span class="lbl">Affiliate</span>${allAff.map(a=>`<button class="pid-time-btn ${!_offerQuick.affiliates.length||_offerQuick.affiliates.includes(a)?'active':''}" onclick="offerQuickToggleAffiliate('${a}')">${a}</button>`).join('')}`}</div><div class="pid-metric-cards">${cards.map(([l,v,p])=>`<div class="pid-metric-card"><div class="pid-metric-label">${l}</div><div class="pid-metric-val">${p===true?Number(v).toFixed(2)+'%':p==='money'?'$'+Number(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}):Math.round(v).toLocaleString()}</div></div>`).join('')}</div><div class="pid-chart-row"><div class="pid-chart-sm"><div class="pid-sect">点击量趋势</div><canvas id="offerQuickClick"></canvas></div><div class="pid-chart-sm"><div class="pid-sect">转化趋势</div><canvas id="offerQuickConversion"></canvas></div></div><div class="pid-chart-box"><div class="pid-sect">收益趋势</div><canvas id="offerQuickRevenue"></canvas></div><div class="ov-card-hd"><h3 class="ov-card-title">${byApp?'App':'渠道'} Top 5</h3><select onchange="_offerQuick.metric=this.value;_offerQuick.sort='current';_offerQuick.dir='desc';renderOfferQuickDrawer()">${metrics.map(([v,l])=>`<option value="${v}" ${v===metric?'selected':''}>${l}</option>`).join('')}</select></div><ol class="ov-people-rank">${(byApp?[...affiliates].sort((a,b)=>b.value-a.value):ordered).slice(0,5).map((r,i)=>`<li><span class="ov-rank-medal ${i<3?'top-'+(i+1):''}">#${i+1}</span><span class="ov-rank-person">${campEsc(r.name)} · ${campEsc(byApp?r.key:r.type)}</span><strong>${offerQuickFmt(metric,r.value)}</strong><span>${(r.value/Math.max(1,affiliates.reduce((n,x)=>n+x.value,0))*100).toFixed(1)}%</span></li>`).join('')}</ol><div class="ov-card-hd" style="margin-top:16px"><h3 class="ov-card-title">${byApp?L('App 波动明细','App performance changes'):'渠道波动明细'}</h3><select onchange="_offerQuick.metric=this.value;_offerQuick.sort='current';_offerQuick.dir='desc';renderOfferQuickDrawer()">${metrics.map(([v,l])=>`<option value="${v}" ${v===metric?'selected':''}>${l}</option>`).join('')}</select></div><div class="ov-table-wrap"><table class="ov-table"><thead><tr>${th('name',byApp?'App':'Affiliate')}${byApp?th('key','App ID'):'<th>渠道类型</th>'}${th('current','当前值')}${th('previous','上一周期值')}${th('change','差值')}${th('pct','变化')}${th('install','Install')}${th('cr','CR')}${th('event','Event')}${th('er','ER')}${th('originalRevenue','原始 Revenue')}${th('estimatedRevenue','预估 Revenue')}${th('payout','Cost')}${th('roi','ROI')}</tr></thead><tbody>${ordered.map(r=>`<tr><td>${campEsc(r.name)}</td><td>${campEsc(byApp?r.key:r.type)}</td><td class="ov-right">${offerQuickFmt(metric,r.value)}</td><td class="ov-right">${offerQuickFmt(metric,r.old)}</td><td class="ov-right ${r.change>=0?'ov-pos':'ov-neg'}">${r.change>=0?'+':''}${offerQuickFmt(metric,r.change)}</td><td class="ov-right">${r.pct==null?'N/A':(r.pct>=0?'+':'')+r.pct.toFixed(1)+'%'}</td><td class="ov-right">${r.current.install.toLocaleString()}</td><td class="ov-right">${r.cr.toFixed(2)}%</td><td class="ov-right">${r.current.event.toLocaleString()}</td><td class="ov-right">${r.er.toFixed(2)}%</td><td class="ov-right">$${r.current.originalRevenue.toFixed(2)}</td><td class="ov-right">$${r.current.estimatedRevenue.toFixed(2)}</td><td class="ov-right">$${r.current.payout.toFixed(2)}</td><td class="ov-right">${r.roi.toFixed(2)}%</td></tr>`).join('')}</tbody></table></div><div class="ov-card-hd" style="margin-top:16px"><h3 class="ov-card-title">明细数据</h3><button class="ov-btn" onclick="${_offerQuick.pkg?'pkgExportDaily()':"showToast('导出 CSV 功能开发中')"}" ><i class="fa-solid fa-download"></i> 导出 CSV</button></div><div class="ov-table-wrap"><table class="ov-table"><thead><tr>${dth('date','日期')}${dth('totalClick','Total Click')}${dth('successClick','Success Click')}${dth('failedClick','Failed Click')}${dth('limit','限流量')}${dth('limitRate','限流率')}${dth('install','Install')}${dth('cr','CR')}${dth('event','Event')}${dth('er','ER')}${dth('originalRevenue','原始 Revenue')}${dth('estimatedRevenue','预估 Revenue')}${dth('payout','Cost')}${dth('roi','ROI')}</tr></thead><tbody>${dRows.map(r=>`<tr><td>${r.date}</td><td class="ov-right">${r.totalClick.toLocaleString()}</td><td class="ov-right">${r.successClick.toLocaleString()}</td><td class="ov-right">${r.failedClick.toLocaleString()}</td><td class="ov-right">${r.limit.toLocaleString()}</td><td class="ov-right">${r.limitRate.toFixed(2)}%</td><td class="ov-right">${r.install.toLocaleString()}</td><td class="ov-right">${r.cr.toFixed(2)}%</td><td class="ov-right">${r.event.toLocaleString()}</td><td class="ov-right">${r.er.toFixed(2)}%</td><td class="ov-right">$${r.originalRevenue.toFixed(2)}</td><td class="ov-right">$${r.estimatedRevenue.toFixed(2)}</td><td class="ov-right">$${r.payout.toFixed(2)}</td><td class="ov-right">${r.roi.toFixed(2)}%</td></tr>`).join('')}</tbody></table></div>`;requestAnimationFrame(renderOfferQuickCharts);}
+function renderOfferQuickDrawer(){const host=document.getElementById(_offerQuick.pkg?'pkgQuickHost':'offerQuickHost');if(!host)return;const byApp=!!_offerQuick.pkg,rows=offerQuickRows(),sum=k=>rows.reduce((n,r)=>n+(r[k]||0),0),total=sum('totalClick'),success=sum('successClick'),install=sum('install'),event=sum('event'),limit=sum('limit'),rev=sum('estimatedRevenue'),cost=sum('payout'),cards=[['Total Click',total],['Success Click',success],['Failed Click',sum('failedClick')],['Install',install],['CR',success?install/success*100:0,true],['Event',event],['ER',install?event/install*100:0,true],['限流率',total?limit/total*100:0,true],['原始 Revenue',sum('originalRevenue'),'money'],['预估 Revenue',rev,'money'],['Cost',cost,'money'],['ROI',cost?(rev-cost)/cost*100:0,true]],metric=_offerQuick.metric,affiliates=offerQuickAggregate(),ordered=[...affiliates].sort((a,b)=>{const av=_offerQuick.sort==='current'?a.value:_offerQuick.sort==='previous'?a.old:_offerQuick.sort==='change'?a.change:_offerQuick.sort==='pct'?(a.pct??-Infinity):a[_offerQuick.sort]??a.current[_offerQuick.sort]??0,bv=_offerQuick.sort==='current'?b.value:_offerQuick.sort==='previous'?b.old:_offerQuick.sort==='change'?b.change:_offerQuick.sort==='pct'?(b.pct??-Infinity):b[_offerQuick.sort]??b.current[_offerQuick.sort]??0;return (typeof av==='string'?av.localeCompare(bv):av-bv)*(_offerQuick.dir==='asc'?1:-1)}),metrics=offerQuickMetricDefs(),allAff=['MB DDJ','Unlimited-Test','Alpha Media','Growth Network','Nova Traffic'],dRows=offerQuickDailyRows(rows,byApp),th=(k,l)=>`<th onclick="offerQuickSort('${k}')">${l}${_offerQuick.sort===k?(_offerQuick.dir==='asc'?' ↑':' ↓'):''}</th>`,dth=(k,l)=>`<th${byApp?pkgClickHint(k):''} onclick="offerQuickDailySort('${k}')">${l}${_offerQuick.dailySort===k?(_offerQuick.dailyDir==='asc'?' ↑':' ↓'):''}</th>`;host.innerHTML=`<div class="pid-quick-controls"><span class="lbl">时间范围</span>${[7,14,30].map(n=>`<button class="pid-time-btn ${n===_offerQuick.days?'active':''}" onclick="offerQuickSetDays(${n})">近${n}天</button>`).join('')}<span class="sep"></span><span class="lbl">投放类型</span>${['ctv','cta','vta'].map(t=>`<button class="pid-time-btn ${_offerQuick.types.includes(t)?'active':''}" onclick="offerQuickToggleType('${t}')">${t}</button>`).join('')}<span class="sep"></span>${byApp?pkgQuickAppFilter():`<span class="lbl">Affiliate</span>${allAff.map(a=>`<button class="pid-time-btn ${!_offerQuick.affiliates.length||_offerQuick.affiliates.includes(a)?'active':''}" onclick="offerQuickToggleAffiliate('${a}')">${a}</button>`).join('')}`}</div><div class="pid-metric-cards">${cards.map(([l,v,p])=>`<div class="pid-metric-card"><div class="pid-metric-label">${l}</div><div class="pid-metric-val">${p===true?Number(v).toFixed(2)+'%':p==='money'?'$'+Number(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}):Math.round(v).toLocaleString()}</div></div>`).join('')}</div><div class="pid-chart-row"><div class="pid-chart-sm"><div class="pid-sect">点击量趋势</div><canvas id="offerQuickClick"></canvas></div><div class="pid-chart-sm"><div class="pid-sect">转化趋势</div><canvas id="offerQuickConversion"></canvas></div></div><div class="pid-chart-box"><div class="pid-sect">收益趋势</div><canvas id="offerQuickRevenue"></canvas></div><div class="ov-card-hd"><h3 class="ov-card-title">${byApp?'App':'渠道'} Top 5</h3><select onchange="_offerQuick.metric=this.value;_offerQuick.sort='current';_offerQuick.dir='desc';renderOfferQuickDrawer()">${metrics.map(([v,l])=>`<option value="${v}" ${v===metric?'selected':''}>${l}</option>`).join('')}</select></div><ol class="ov-people-rank">${(byApp?[...affiliates].sort((a,b)=>b.value-a.value):ordered).slice(0,5).map((r,i)=>`<li><span class="ov-rank-medal ${i<3?'top-'+(i+1):''}">#${i+1}</span><span class="ov-rank-person">${campEsc(r.name)} · ${campEsc(byApp?r.key:r.type)}</span><strong>${offerQuickFmt(metric,r.value)}</strong><span>${(r.value/Math.max(1,affiliates.reduce((n,x)=>n+x.value,0))*100).toFixed(1)}%</span></li>`).join('')}</ol><div class="ov-card-hd" style="margin-top:16px"><h3 class="ov-card-title">${byApp?L('App 波动明细','App performance changes'):'渠道波动明细'}</h3><select onchange="_offerQuick.metric=this.value;_offerQuick.sort='current';_offerQuick.dir='desc';renderOfferQuickDrawer()">${metrics.map(([v,l])=>`<option value="${v}" ${v===metric?'selected':''}>${l}</option>`).join('')}</select></div><div class="ov-table-wrap"><table class="ov-table"><thead><tr>${th('name',byApp?'App':'Affiliate')}${byApp?th('key','App ID'):'<th>渠道类型</th>'}${th('current','当前值')}${th('previous','上一周期值')}${th('change','差值')}${th('pct','变化')}${th('install','Install')}${th('cr','CR')}${th('event','Event')}${th('er','ER')}${th('originalRevenue','原始 Revenue')}${th('estimatedRevenue','预估 Revenue')}${th('payout','Cost')}${th('roi','ROI')}</tr></thead><tbody>${ordered.map(r=>`<tr><td>${campEsc(r.name)}</td><td>${campEsc(byApp?r.key:r.type)}</td><td class="ov-right">${offerQuickFmt(metric,r.value)}</td><td class="ov-right">${offerQuickFmt(metric,r.old)}</td><td class="ov-right ${r.change>=0?'ov-pos':'ov-neg'}">${r.change>=0?'+':''}${offerQuickFmt(metric,r.change)}</td><td class="ov-right">${r.pct==null?'N/A':(r.pct>=0?'+':'')+r.pct.toFixed(1)+'%'}</td><td class="ov-right">${r.current.install.toLocaleString()}</td><td class="ov-right">${r.cr.toFixed(2)}%</td><td class="ov-right">${r.current.event.toLocaleString()}</td><td class="ov-right">${r.er.toFixed(2)}%</td><td class="ov-right">$${r.current.originalRevenue.toFixed(2)}</td><td class="ov-right">$${r.current.estimatedRevenue.toFixed(2)}</td><td class="ov-right">$${r.current.payout.toFixed(2)}</td><td class="ov-right">${r.roi.toFixed(2)}%</td></tr>`).join('')}</tbody></table></div><div class="ov-card-hd" style="margin-top:16px"><h3 class="ov-card-title">明细数据</h3><button class="ov-btn" onclick="${_offerQuick.pkg?'pkgExportDaily()':"showToast('导出 CSV 功能开发中')"}" ><i class="fa-solid fa-download"></i> 导出 CSV</button></div><div class="ov-table-wrap"><table class="ov-table"><thead><tr>${dth('date','日期')}${byApp?Object.entries(pkgClickLabels()).map(([k,l])=>dth(k,l)).join(''):`${dth('totalClick','Total Click')}${dth('successClick','Success Click')}${dth('failedClick','Failed Click')}${dth('limit','限流量')}${dth('limitRate','限流率')}`}${dth('install','Install')}${dth('cr','CR')}${dth('event','Event')}${dth('er','ER')}${dth('originalRevenue','原始 Revenue')}${dth('estimatedRevenue','预估 Revenue')}${dth('payout','Cost')}${dth('roi','ROI')}</tr></thead><tbody>${dRows.map(r=>`<tr><td>${r.date}</td>${byApp?pkgClickCells(r,r.date,r.prev):`<td class="ov-right">${r.totalClick.toLocaleString()}</td><td class="ov-right">${r.successClick.toLocaleString()}</td><td class="ov-right">${r.failedClick.toLocaleString()}</td><td class="ov-right">${r.limit.toLocaleString()}</td><td class="ov-right">${r.limitRate.toFixed(2)}%</td>`}<td class="ov-right">${r.install.toLocaleString()}</td><td class="ov-right">${r.cr.toFixed(2)}%</td><td class="ov-right">${r.event.toLocaleString()}</td><td class="ov-right">${r.er.toFixed(2)}%</td><td class="ov-right">$${r.originalRevenue.toFixed(2)}</td><td class="ov-right">$${r.estimatedRevenue.toFixed(2)}</td><td class="ov-right">$${r.payout.toFixed(2)}</td><td class="ov-right">${r.roi.toFixed(2)}%</td></tr>`).join('')}</tbody></table></div>`;requestAnimationFrame(renderOfferQuickCharts);}
 function renderOfferQuickCharts(){_offerQuick.charts.forEach(c=>{try{c.destroy()}catch(_){}});_offerQuick.charts=[];if(typeof Chart!=='function'&&!_offerQuick.pkg)return;const rows=offerQuickRows(),byDate=new Map();rows.forEach(r=>{const x=byDate.get(r.date)||{date:r.date,totalClick:0,successClick:0,failedClick:0,limit:0,install:0,event:0,originalRevenue:0,estimatedRevenue:0,payout:0};Object.keys(x).forEach(k=>{if(k!=='date')x[k]+=r[k]||0});byDate.set(r.date,x)});const d=[...byDate.values()].map(r=>({...r,limitRate:r.totalClick?r.limit/r.totalClick*100:0,cr:r.successClick?r.install/r.successClick*100:0,er:r.install?r.event/r.install*100:0,roi:r.payout?(r.estimatedRevenue-r.payout)/r.payout*100:0})),labels=d.map(r=>r.date.slice(5)),base={responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10}}}},scales:{x:{grid:{display:false}},y:{beginAtZero:true,grid:{color:'#f1f5f9'}},y2:{beginAtZero:true,position:'right',grid:{drawOnChartArea:false},ticks:{callback:v=>v+'%'}}}},make=(id,sets)=>{const el=document.querySelector((_offerQuick.pkg?'#pkgQuickHost':'#offerQuickHost')+' #'+id);if(el&&typeof Chart!=='function')return pkgDrawTrend(el,d,sets);if(el)_offerQuick.charts.push(new Chart(el,{type:'bar',data:{labels,datasets:sets.map(([l,k,c,type,y])=>({label:l,data:d.map(r=>r[k]),backgroundColor:c,borderColor:c,type,yAxisID:y,tension:.3,pointRadius:type==='line'?2:0}))},options:base}));};make('offerQuickClick',[['Total Click','totalClick','#1677ff','bar','y'],['Success Click','successClick','#00b578','bar','y'],['Failed Click','failedClick','#722ed1','bar','y'],['限流率','limitRate','#f97316','line','y2']]);make('offerQuickConversion',[['Install','install','#00b578','bar','y'],['Event','event','#f59e0b','bar','y'],['CR','cr','#1677ff','line','y2'],['ER','er','#ff4d4f','line','y2']]);make('offerQuickRevenue',[['原始 Revenue','originalRevenue','#4e8df5','bar','y'],['预估 Revenue','estimatedRevenue','#18bfc4','bar','y'],['Cost','payout','#ef6b73','bar','y'],['ROI','roi','#8b5cf6','line','y2']]);}
 
 function offerRenderOfferGridRow(o) {
@@ -35832,13 +35871,16 @@ function crOverviewAggregate(source,dims){
   source.forEach((baseRow,index)=>{const cap=Number(baseRow.cap)||0,production=Math.max(0,Math.round(cap*(.88+(index%4)*.02))),filtered=Math.min(production,Math.round((baseRow.limitError||0)+(baseRow.limitMiss||0))),send=Math.min(production,baseRow.totalClick||0),discard=Math.max(0,production-send),row=Object.assign({},baseRow,{filter:filtered,production,send,success:baseRow.success||baseRow.successTotal||0,discard,decline:baseRow.declineTotal||0,totalInstall:(baseRow.install||0)+(baseRow.declineInstall||0),totalEvent:(baseRow.event||0)+(baseRow.declineEvent||0)});const key=dims.map(dim=>row[dim]||'—').join('\u0001');if(!groups.has(key)){const target=Object.fromEntries(dims.map(dim=>[dim,row[dim]||'—']));target._source=[];numeric.forEach(metric=>target[metric]=0);target._seed=index;groups.set(key,target);}const target=groups.get(key);target._source.push(row);numeric.forEach(metric=>target[metric]+=Number(row[metric]||0));});
   return [...groups.values()].map(row=>{row.earning=row.estimatedRevenue-row.payout;row.cr=row.successClick?row.install/row.successClick*100:0;row.er=row.install?row.event/row.install*100:0;row.roi=row.payout?(row.estimatedRevenue-row.payout)/row.payout*100:0;row.ecpc=row.successTotal?row.estimatedRevenue/row.successTotal:0;row.ecpm=row.successImpression?row.estimatedRevenue/row.successImpression*1000:0;row.rejectRate=row.install?row.rejectInstall/row.install*100:0;row.productionRate=row.cap?row.production/row.cap*100:0;row.filterRate=row.production?row.filter/row.production*100:0;row.sendRate=(row.production-row.filter)?row.send/(row.production-row.filter)*100:0;row.successRate=row.send?row.success/row.send*100:0;row.failedRate=row.send?row.failedTotal/row.send*100:0;row.discardRate=row.send?row.discard/row.send*100:0;row.declineRate=row.send?row.decline/row.send*100:0;const reasons=['Invalid signature','bots / bayesian_network','validation_hijacking','timestamp_anomalies'];row.rejectReason=`${reasons[row._seed%reasons.length]} · ${Math.round(row.rejectInstall)}`;row._crChange={};[...CR_VIEWS.overview.fields,...CR_VIEWS.traffic.fields,...CR_VIEWS.conversion.fields].forEach((metric,index)=>{if(metric!=='rejectReason')row._crChange[metric]=((row._seed*7+index*3)%15-7)*1.3;});return row;});
 }
-function crOpenTrafficBreakdown(kind,row){
-  const configs={
+function crTrafficReasons(kind){
+  return {
     filter:{label:'过滤',rate:'filterRate',reasons:[['地域不匹配',42],['频控限制',33],['黑名单命中',25]]},
     failedTotal:{label:'失败',rate:'failedRate',reasons:[['下游接口超时',38],['回调参数异常',34],['渠道服务异常',28]]},
     discard:{label:'丢弃',rate:'discardRate',reasons:[['队列过期',41],['重复请求',35],['投放策略丢弃',24]]},
     decline:{label:'Decline',rate:'declineRate',reasons:[['转化 Cap 已满',44],['Offer 配置不匹配',32],['归因校验失败',24]]}
-  },config=configs[kind];if(!config||!row)return;
+  }[kind];
+}
+function crOpenTrafficBreakdown(kind,row){
+  const config=crTrafficReasons(kind);if(!config||!row)return;
   const total=Number(row[kind])||0,scope=[row.date,row.month,row.hour,row.affiliate].filter(Boolean).join(' · ')||'当前汇总';
   document.getElementById('dashDrillTitle').textContent=`${config.label}原因 · ${scope}`;
   document.getElementById('dashDrillBody').innerHTML=`<div class="br-drawer-context"><span>${scope}</span><span>${config.label} ${Math.round(total).toLocaleString()}</span><span>${CR_METRICS[config.rate][0]} ${crFmt(row[config.rate], 'pct')}</span></div><div class="br-drawer-tip"><i class="fa-solid fa-circle-info"></i> 当前为 ${config.label} 数量的原因拆分；原因占比按当前分组的 ${config.label} 总量计算。</div><div class="br-reason-table-wrap"><table class="br-reason-detail"><thead><tr><th>${config.label}原因</th><th>数量</th><th>占比</th></tr></thead><tbody>${config.reasons.map(([reason,percent])=>{const count=Math.round(total*percent/100);return `<tr><td>${reason}</td><td class="br-risk">${count.toLocaleString()}</td><td class="br-risk">${percent}%</td></tr>`;}).join('')}</tbody><tfoot><tr><td>总计</td><td class="br-risk">${Math.round(total).toLocaleString()}</td><td class="br-risk">100%</td></tr></tfoot></table></div>`;
@@ -36767,10 +36809,57 @@ function pkgPerfSearch(form) {
   pkgPerfRender();
 }
 
+const pkgClickKeys=['cap','production','productionRate','filter','discard','discardRate','send','sendRate','successClick','successRate','failedTotal','failedRate','decline','declineRate'];
+const pkgClickCounts=pkgClickKeys.filter(k=>!k.endsWith('Rate'));
+function pkgClickLabels(){
+  const en=['Cap','Produced','Production rate','Filtered','Discarded','Discard rate','Sent','Send rate','Success','Success rate','Failed','Failure rate','Decline','Decline rate'];
+  return Object.fromEntries(pkgClickKeys.map((k,i)=>[k,L(k==='successClick'?'成功':CR_METRICS[k][0],en[i])]));
+}
+function pkgClickHint(k){
+  const l=pkgClickLabels();
+  const formula={productionRate:l.production+' ÷ Cap',discardRate:l.discard+' ÷ '+l.production,
+    sendRate:l.send+' ÷ ('+l.production+' − '+l.discard+')',successRate:l.successClick+' ÷ '+l.send,
+    failedRate:l.failedTotal+' ÷ '+l.send,declineRate:l.decline+' ÷ '+l.send};
+  return formula[k]?' title="'+formula[k]+' × 100%"':'';
+}
+function pkgClickRates(r){
+  const pct=(a,b)=>b>0?a/b*100:null;
+  return {productionRate:pct(r.production,r.cap),discardRate:pct(r.discard,r.production),
+    sendRate:pct(r.send,r.production-r.discard),successRate:pct(r.successClick,r.send),
+    failedRate:pct(r.failedTotal,r.send),declineRate:pct(r.decline,r.send)};
+}
+function pkgClickCells(r,scope,prev){
+  return pkgClickKeys.map(k=>{
+    const risk=CR_METRICS[k][2]==='bad',rate=k.endsWith('Rate');
+    const value=r[k]==null?'—':crFmt(r[k],rate?'pct':'int');
+    const link=['filter','failedTotal','decline'].includes(k)&&r[k]>0;
+    let change='';
+    if(prev && prev[k]!=null && r[k]!=null && (rate||prev[k])){
+      const delta=r[k]-prev[k];
+      const label=delta===0?L('持平','Flat'):rate?(delta>0?L('↑ 上升','↑ Up'):L('↓ 下降','↓ Down')):(delta>0?'↑ ':'↓ ')+Math.abs(delta/prev[k]*100).toFixed(1)+'%';
+      change=`<span class="pkg-click-change" title="${L('上一周期','Previous period')} ${crFmt(prev[k],rate?'pct':'int')}">${label}</span>`;
+    }
+    return `<td class="ov-right ${risk?'pkg-click-risk':''}">${link?`<button type="button" data-scope="${campEsc(scope)}" onclick="pkgClickReasonsOpen('${k}',${r[k]},this.dataset.scope)">${value}</button>`:value}${change}</td>`;
+  }).join('');
+}
+function pkgClickReasonsOpen(k,total,scope){
+  const dlg=document.getElementById('pkgClickReasons');
+  const en={filter:['Geo mismatch','Frequency cap','Blocklist'],failedTotal:['Downstream timeout','Invalid callback parameters','Service error'],decline:['Conversion cap reached','Offer mismatch','Attribution check failed']};
+  let used=0;
+  const rows=crTrafficReasons(k).reasons.map(([name,pct],i)=>{
+    const count=i===2?total-used:Math.round(total*pct/100);
+    used+=count;
+    return `<tr><td>${L(name,en[k][i])}</td><td>${crFmt(count,'int')}</td><td>${crFmt(count/total*100,'pct')}</td></tr>`;
+  }).join('');
+  dlg.innerHTML=`<form method="dialog"><button aria-label="${L('关闭','Close')}">×</button></form><strong>${pkgClickLabels()[k]} · ${campEsc(scope)}</strong>
+    <table class="cm-table"><thead><tr><th>${L('原因','Reason')}</th><th>${L('数量','Count')}</th><th>${L('占比','Share')}</th></tr></thead><tbody>${rows}</tbody></table>`;
+  dlg.showModal();
+}
+
 // 仅供原型演示。按累计权重切分，确保各来源及人工包的计数和金额可逐级核对。
 function pkgPerfSplit(row, keys, weights, conversionWeights) {
   const parts = keys.map(key=>({key}));
-  for (const metric of ['successClick','successImpression','install','event','estimatedRevenue','payout']) {
+  for (const metric of [...pkgClickCounts,'successImpression','install','event','estimatedRevenue','payout']) {
     const shares = ['install','event','estimatedRevenue'].includes(metric) ? conversionWeights : weights;
     const scale = ['estimatedRevenue','payout'].includes(metric) ? 100 : 1;
     const total = Math.round(row[metric]*scale);
@@ -36787,13 +36876,21 @@ function pkgPerfSplit(row, keys, weights, conversionWeights) {
 
 function pkgPerfRender() {
   const f = pkgPerfFilters;
-  const rows = crBuildRows().filter(r=>r.date>=f.start && r.date<=f.end &&
+  const start=new Date(f.start), end=new Date(f.end);
+  const previous=new Date(+start-(end-start)-86400000).toISOString().slice(0,10);
+  const data=crBuildRows();
+  const compare=data.some(r=>r.date===previous);
+  const rows = data.filter(r=>r.date>=(compare?previous:f.start) && r.date<=f.end &&
     Object.keys(pkgPerfFields).every(k=>!f[k] || String(r[k])===f[k]));
   const sources = {live:L('实时','Real-time'),manual:L('离线 · 人工包','Offline · Manual'),algo:L('离线 · 算法包','Offline · Algorithm'),ip:'All IP'};
   const packages = OFF_AUDIENCE_SEGMENT_CATALOG.filter(p=>!p.packageKind && p.pkgType==='manual' && p.id!=='audience_blacklist.csv');
   const names = Object.fromEntries(packages.map(p=>[p.id,p.label]));
-  const source=[], manual=[];
-  for (const r of rows) {
+  const source=[], manual=[], previousSource=[], previousManual=[];
+  for (const raw of rows) {
+    const cap=Math.round(raw.cap),production=Math.round(cap*.9),send=raw.totalClickSend;
+    const filter=raw.limitError+raw.limitMiss;
+    const r={...raw,cap,production,send,filter,discard:production-send-filter,failedTotal:raw.failedClick,decline:raw.declineClick};
+    const prior=r.date<f.start;
     const index = Number(r.offerId.split('-').pop()) || 1;
     const variation = (index + Number(r.date.slice(-2)))%9;
     const parts = index%5===0 ? pkgPerfSplit(r,['ip'],[100],[100])
@@ -36801,31 +36898,37 @@ function pkgPerfRender() {
       : index%5===3 ? pkgPerfSplit(r,['manual'],[100],[100])
       : index%5===2 ? pkgPerfSplit(r,['live','algo'],[60,40],[49+variation,51-variation])
       : pkgPerfSplit(r,['live','manual'],[55,45],[43+variation,57-variation]);
-    source.push(...parts);
+    (prior?previousSource:source).push(...parts);
     const row = parts.find(p=>p.key==='manual');
     if (row) {
       const local = {US:'audience_us.csv',GB:'audience_eu.csv',DE:'audience_eu.csv',FR:'audience_eu.csv',ID:'audience_sea.csv',TH:'audience_sea.csv'}[r.country];
       const ids = [local || packages[Number(r.offerId.split('-')[1])%3].id,'audience_retarget.csv'];
-      manual.push(...pkgPerfSplit(row,ids,[65,35],[49+variation,51-variation]));
+      (prior?previousManual:manual).push(...pkgPerfSplit(row,ids,[65,35],[49+variation,51-variation]));
     }
   }
   document.getElementById('pkgPerfResults').innerHTML =
-    pkgPerfTable('source',L('数据源表现','Source performance'),L('CR = 安装 ÷ 成功点击，ER = 事件 ÷ 安装','CR = installs ÷ successful clicks, ER = events ÷ installs'),source,sources) +
-    pkgPerfTable('manual',L('离线人工包表现','Offline manual packages'),L('仅统计上表「离线 · 人工包」的投放','Includes only Offline · Manual traffic above'),manual,names);
+    pkgPerfTable('source',L('数据源表现','Source performance'),L('CR = 安装 ÷ 成功点击，ER = 事件 ÷ 安装','CR = installs ÷ successful clicks, ER = events ÷ installs'),source,sources,previousSource) +
+    pkgPerfTable('manual',L('离线人工包表现','Offline manual packages'),L('仅统计上表「离线 · 人工包」的投放','Includes only Offline · Manual traffic above'),manual,names,previousManual);
 }
 
 function pkgPerfOrder(type,key) {
   const [prev,dir] = pkgPerfSort[type];
   pkgPerfSort[type]=[key,prev===key?-dir:-1];
+  const tables=()=>[...document.querySelectorAll('#pkgPerfResults table')];
+  const offsets=tables().map(t=>t.parentElement.scrollLeft);
   pkgPerfRender();
+  tables().forEach((t,i)=>t.parentElement.scrollLeft=offsets[i]);
 }
 
-function pkgPerfTable(type,title,note,parts,names) {
-  const columns = {successClick:L('成功点击','Successful clicks'),install:L('安装','Installs'),cr:'CR',event:L('事件','Events'),er:'ER',estimatedRevenue:L('预估收入','Est. revenue'),payout:'Payout',earning:L('预估利润','Est. earnings'),roi:L('预估 ROI','Est. ROI'),successImpression:L('成功展示','Successful impressions')};
+function pkgPerfTable(type,title,note,parts,names,previous) {
+  const conversions = {install:L('安装','Installs'),cr:'CR',event:L('事件','Events'),er:'ER',estimatedRevenue:L('预估收入','Est. revenue'),payout:'Payout',earning:L('预估利润','Est. earnings'),roi:L('预估 ROI','Est. ROI'),successImpression:L('成功展示','Successful impressions')};
+  const columns={...pkgClickLabels(),...conversions};
   const [sort,dir]=pkgPerfSort[type];
   function aggregate(key,rows) {
     const result={key};
-    for (const k of Object.keys(columns)) result[k]=crMetricTotal(k,rows);
+    for (const k of pkgClickCounts) result[k]=rows.reduce((n,r)=>n+r[k],0);
+    Object.assign(result,pkgClickRates(result));
+    for (const k of Object.keys(conversions)) result[k]=crMetricTotal(k,rows);
     result.earning=result.estimatedRevenue-result.payout;
     if (!result.successClick) result.cr=null;
     if (!result.install) result.er=null;
@@ -36835,9 +36938,10 @@ function pkgPerfTable(type,title,note,parts,names) {
   const rows = [...new Set(parts.map(p=>p.key))].map(key=>aggregate(key,parts.filter(p=>p.key===key)));
   rows.sort((a,b)=>a[sort]==null ? Number(b[sort]!=null) : b[sort]==null ? -1 : dir*(a[sort]-b[sort]));
   const max = Math.max(...rows.map(r=>r.cr),0);
-  const head = Object.entries(columns).map(([k,label])=>`<th><button type="button" onclick="pkgPerfOrder('${type}','${k}')">${label} ${sort===k?(dir<0?'↓':'↑'):'↕'}</button></th>`).join('');
+  const head = Object.entries(columns).map(([k,label])=>`<th${pkgClickHint(k)}><button type="button" onclick="pkgPerfOrder('${type}','${k}')">${label} ${sort===k?(dir<0?'↓':'↑'):'↕'}</button></th>`).join('');
   function renderRow(r) {
-    const cells = Object.keys(columns).map(k=>{
+    const prior=r.key?previous.filter(p=>p.key===r.key):previous;
+    const cells = pkgClickCells(r,names[r.key]||L('合计','Total'),prior.length?aggregate(r.key,prior):null)+Object.keys(conversions).map(k=>{
       const val = r[k];
       const formatted = val==null?'—':k==='cr'?val.toFixed(4)+'%':crFmt(val,CR_METRICS[k][1]);
       const bar = k==='cr' && r.key && max ? `<div class="pkg-perf-track"><div style="width:${100*val/max}%"></div></div>` : '';
@@ -37558,8 +37662,8 @@ function pkgQuickAppFilter() {
   </select></label>`;
 }
 // 同一 App 在不同筛选条件下使用同一批模拟样本。
-function pkgQuickRows(offset=0) {
-  const {pkg,days,types,apps,appId}=_offerQuick;
+function pkgQuickRows(offset=0,days=_offerQuick.days) {
+  const {pkg,types,apps,appId}=_offerQuick;
   const rows=[];
   for (let i=days+offset;i>offset;i--) {
     const d=new Date();
@@ -37574,7 +37678,10 @@ function pkgQuickRows(offset=0) {
         const successClick=Math.round(totalClick*(.68+seed%24/100));
         const install=Math.round(successClick*(.04+seed%13/100));
         const estimatedRevenue=install*(135+seed%175)/100;
+        const filter=Math.round(totalClick*.03),discard=Math.round(totalClick*(.02+seed%6/100));
+        const production=totalClick+filter+discard,decline=Math.round(totalClick*.025);
         rows.push({date,appId:app.id,appName:app.name,totalClick,successClick,
+          cap:Math.round(production/(.87+seed%8/100)),production,filter,discard,send:totalClick,failedTotal:totalClick-successClick-decline,decline,
           failedClick:totalClick-successClick,limit:Math.round(totalClick*(.02+seed%5/100)),install,
           event:Math.round(install*(1+seed%19/10)),rejectInstall:Math.round(install*.04),
           impression:Math.round(totalClick*(1+seed%7/10)),estimatedRevenue,
@@ -37614,7 +37721,7 @@ function pkgDrawTrend(canvas,rows,sets) {
 function pkgExportDaily() {
   const table=document.querySelector('#pkgQuickHost .ov-table-wrap:last-child table');
   if (!table) return;
-  const csv=[...table.rows].map(row=>[...row.cells].map(c=>'"'+c.textContent.replace(/[ ↑↓]+$/,'').replaceAll('"','""')+'"').join(',')).join('\r\n');
+  const csv=[...table.rows].map(row=>[...row.cells].map(c=>'"'+(c.firstChild?.textContent||'').replace(/[ ↑↓]+$/,'').replaceAll('"','""')+'"').join(',')).join('\r\n');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
   a.download='package-'+_offerQuick.pkg.id+'-'+_offerQuick.days+'d.csv';
