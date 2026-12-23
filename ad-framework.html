@@ -2309,7 +2309,50 @@ body.dark .app-mgmt-dep-ft button{background:#21262d;border-color:#30363d;color:
 .abtest-exp-detail-dl dd{margin:0;color:#1d2129;word-break:break-all}
 .abtest-filter-actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0}
 .abtest-list-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.abtest-list-wrap .cm-table{min-width:1820px}
+.abtest-list-wrap .cm-table{min-width:1020px}
+.ax-summary,.ax-grid,.ax-fields,.ax-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:12px;margin:14px 0}
+.ax-summary{padding:0 16px;grid-template-columns:repeat(5,1fr)}
+.ax-card,.ax-cell,.ax-steps button{border:1px solid #e3e9f2;background:#fff;color:#53617a;border-radius:9px;text-align:left;padding:13px 16px;font-size:13px;line-height:1.5;min-width:0;overflow-wrap:anywhere}
+.ax-card,.ax-steps button,.ax-link{cursor:pointer;font-family:inherit}
+.ax-card:hover,.ax-card.selected,.ax-steps button.selected{background:#edf4ff;border-color:#8cb7ff;color:#165dff}
+.ax-cell b,.ax-card b{display:block;font-size:21px;color:#1d2d46;margin-top:6px;font-variant-numeric:tabular-nums}
+.ax-card.selected b{color:#165dff}
+.ax-link{border:0;background:none;color:#1664da;padding:3px 4px;font-size:12px;text-align:left}
+.ax-link:hover{text-decoration:underline}
+.ax-name{max-width:170px;white-space:normal;overflow-wrap:anywhere;font-weight:600}
+.abtest-list-wrap small{display:block;color:#748098;margin-top:4px;font-size:11px}
+.abtest-list-wrap progress{width:65px;height:6px;accent-color:#3370ff}
+#moConfirm{z-index:810}
+#moConfirmMsg{white-space:pre-line;overflow-wrap:anywhere}
+#moAbtestTypePick .mo-body{max-height:72vh;overflow:auto}
+#moAbtestTypePick .abtest-type-card{padding:12px;gap:4px;min-height:0}
+.ax-title{font-size:15px;font-weight:600;margin:20px 0 12px;color:#172d4e}
+#moAbtestTypePick .ax-title:first-child{margin-top:0}
+#abtestFormDrawer .drawer-panel.abtest-form-panel{inset:0;width:100%;max-width:none;max-height:none;border-radius:0}
+#abtestFormBody{background:#f5f7fb;overflow:auto;padding:12px 4vw;flex:1}
+.ax-body{max-width:1120px;margin:auto;font-size:13px}
+.ax-steps button{text-align:center;font-weight:600}
+.ax-body>.abtest-form-sec{background:white;padding:24px;border-radius:12px;border:1px solid #e7ecf4}
+.ax-body [hidden]{display:none!important}
+.ax-fields{grid-template-columns:repeat(auto-fit,minmax(270px,1fr));margin:0 0 22px;gap:18px}
+.ax-fields label{display:grid;gap:7px;font-weight:500}
+.ax-fields input,.ax-fields select{width:100%;height:36px}
+.ax-bar{display:flex;height:14px;border-radius:7px;overflow:hidden}
+.ax-note,.ax-cell{font-size:12px;line-height:1.8;color:#566881}
+.ax-note{margin:12px 0;overflow-wrap:anywhere}
+.ax-result{background:#f0f6ff;padding:20px;border-radius:12px;color:#19417b;font-size:13px}
+.ax-result>b{font-size:18px}
+.ax-table{overflow:auto;border-radius:8px;border:1px solid #e6ebf2}
+.ax-table .cm-table{white-space:nowrap;min-width:880px;font-size:12px}
+#abtestReportBody .abtest-rpt-detail-scroll table.cm-table{min-width:760px}
+.abtest-filter-row .cm-sel{max-width:155px}
+.abtest-filter-row .cm-inp{max-width:200px}
+.ax-steps button{border-radius:7px}
+#moAbtestTypePickBody .abtest-type-card:focus-within{outline:2px solid #1677ff}
+
+#axError{color:#c6363c;margin:10px 0;font-weight:500}
+
+
 .abtest-list-wrap .cm-table th,.abtest-list-wrap .cm-table td{font-size:12px;vertical-align:middle}
 .abtest-list-wrap .cm-table td.abtest-td-wrap{white-space:normal;min-width:88px;max-width:160px}
 .abtest-list-wrap .cm-table .act-col{position:sticky;right:0;background:#fff;box-shadow:-4px 0 8px rgba(0,0,0,.04);z-index:1}
@@ -2337,7 +2380,34 @@ body.dark .app-mgmt-dep-ft button{background:#21262d;border-color:#30363d;color:
 .abtest-type-card.is-selected{border-color:#1677ff;background:#f0f7ff;box-shadow:0 0 0 2px rgba(22,119,255,.12)}
 .abtest-st--ended .abtest-st-dot{background:#86909c}
 .abtest-st--ended{color:#86909c}
-#abtestFormDrawer .drawer-panel.abtest-form-panel{width:1000px;max-width:96vw;display:flex;flex-direction:column;max-height:96vh}
+#abtestReportBody,#abtestFormBody{display:block}
+#abtestFormDrawer .drawer-ft{padding-right:max(4vw,calc((100vw - 1120px)/2))}
+.ax-body .abtest-group-col{flex-grow:1}
+.ax-body .abtest-groups-cols{flex:1}
+.ax-body .abtest-group-cell code{overflow-wrap:anywhere}
+.ax-body .abtest-group-cell code+div{margin-left:6px}
+.ax-body .abtest-form-sec .fi-row{display:grid;grid-template-columns:115px 1fr;gap:10px}
+.ax-body .abtest-form-sec select.fi{width:100%;min-width:0}
+#moAbtestTypePickBody{padding:4px 24px 20px;display:block}
+#moAbtestTypePickBody .abtest-type-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#moAbtestTypePickBody .abtest-type-card{display:block;position:relative;padding:12px 14px;background:#f9fbff}
+#moAbtestTypePickBody .abtest-type-card-ic{display:none}
+#moAbtestTypePickBody .abtest-type-card-hd{margin-bottom:4px}
+#moAbtestTypePickBody .abtest-type-card-feat{display:none}
+#moAbtestTypePickBody .abtest-scene-pick-btn{position:absolute;inset:0;color:transparent;background:none;box-shadow:none;border:none;width:100%;height:100%;font-size:0}
+#moAbtestTypePickBody .abtest-scene-pick-btn:after{content:'›';position:absolute;right:14px;top:15px;font-size:20px;color:#386dcc}
+#moAbtestTypePickBody .abtest-type-card:has(button:disabled){opacity:.5}
+#moAbtestTypePickBody .abtest-type-card-desc{margin:0 18px 0 0}
+#abtestReportBody .ax-grid{margin:10px 0}
+#abtestReportBody .ax-cell{padding:10px 14px}
+#abtestReportBody .ax-result p{margin:8px 0 0}
+#abtestReportBody .ax-table td,#abtestReportBody .ax-table th{padding:11px 9px}
+#abtestReportBody .abtest-report-sec{margin-top:20px}
+.ax-body .abtest-groups-wrap{overflow:auto}
+body.dark :is(.ax-body>.abtest-form-sec,.ax-cell,.ax-card,.ax-steps button,#abtestFormBody,.ax-result){background:#20283a;color:#c7d4ea;border-color:#394358}
+body.dark :is(.ax-title,.ax-note,.ax-card b,.ax-cell b){color:#d0ddf0}
+body.dark .ax-summary .selected,body.dark .ax-steps .selected{background:#274472}
+
 .abtest-form-sec{margin-bottom:14px;padding:14px 16px;border:1px solid #ebedf0;border-radius:10px;background:#fff}
 .abtest-form-sec-hd{font-size:13px;font-weight:600;color:#1d2129;margin:0 0 10px;display:flex;align-items:center;gap:8px}
 .abtest-form-sec-hd small{font-weight:400;color:#86909c;font-size:11px}
@@ -5550,25 +5620,22 @@ body.dark #themeToggleBtn:hover{background:rgba(240,192,64,.12)}
 </dialog>
 <div id="abtestPage" style="display:none">
   <div class="lh-card" style="min-height:0">
-    <div class="abtest-filter">
+    <div class="ax-summary" id="axSummary"></div><div class="abtest-filter">
       <div class="abtest-filter-row">
-        <input class="cm-inp" id="abtestFiltKw" placeholder="实验名称" onkeydown="if(event.key==='Enter')abtestSearch()">
+        <input class="cm-inp" id="abtestFiltKw" placeholder="实验名称 / ID / 创建人" onkeydown="if(event.key==='Enter')abtestSearch()">
         <select class="cm-sel" id="abtestFiltScene" onchange="abtestSearch()">
           <option value="">全部场景</option>
         </select>
         <select class="cm-sel" id="abtestFiltStatus" onchange="abtestSearch()">
           <option value="">全部状态</option>
-          <option value="草稿">草稿</option>
-          <option value="运行中">运行中</option>
-          <option value="已结束">已结束</option>
-        </select>
+          </select>
         <select class="cm-sel" id="abtestFiltOffer" onchange="abtestSearch()">
           <option value="">全部 Offer</option>
         </select>
         <select class="cm-sel" id="abtestFiltCampaign" onchange="abtestSearch()">
           <option value="">全部 Campaign</option>
         </select>
-        <div class="abtest-filter-actions">
+        <select class="cm-sel" id="abtestFiltResult" onchange="abtestSearch()"></select><div class="abtest-filter-actions">
           <button type="button" class="cm-btn cm-btn-ghost" onclick="abtestResetFilters()">重置</button>
           <button type="button" class="cm-btn cm-btn-primary" onclick="abtestSearch()">搜索</button>
           <button type="button" class="cm-btn cm-btn-primary" id="btnAbtestCreate"><i class="fa-solid fa-plus"></i> 创建实验</button>
@@ -5579,23 +5646,7 @@ body.dark #themeToggleBtn:hover{background:rgba(240,192,64,.12)}
       <table class="cm-table">
         <thead>
           <tr>
-            <th style="width:100px">实验 ID</th>
-            <th style="width:120px">Campaign</th>
-            <th class="abtest-td-wrap" style="min-width:120px">Offer</th>
-            <th style="width:72px">Offer 数</th>
-            <th style="width:88px">Offer 状态</th>
-            <th style="min-width:120px">实验名称</th>
-            <th style="width:100px">实验场景</th>
-            <th style="width:80px">运行时长</th>
-            <th style="width:88px">运行状态</th>
-            <th style="width:80px">剩余时长</th>
-            <th style="width:132px">启动时间</th>
-            <th style="width:132px">创建时间</th>
-            <th style="width:72px">创建人</th>
-            <th style="width:72px">更新人</th>
-            <th style="width:132px">更新时间</th>
-            <th class="act-col" style="min-width:200px">操作</th>
-          </tr>
+            </tr>
         </thead>
         <tbody id="abtestTbody"></tbody>
       </table>
@@ -18517,7 +18568,11 @@ function offerResolveLinksFromCampaign(camp, placementType, selections) {
     linkImpUrl = (camp.linkCtvUrl || '').trim();
     linkClickUrl = baseClick;
   }
-  const pick = (role, url) => campApplyLinkParamOverrides(url, (selections || {})[role] || {});
+  const pick = (role, url) => {
+    const tpl = selections?.abTemplate;
+    if (tpl && role!=='click') url=url.replace(/^(https?:\/\/[^/?]+)\/[^?]*/i,(_,origin)=>origin+'/'+tpl.replace(/^\/+/, ''));
+    return campApplyLinkParamOverrides(url, (selections || {})[role] || {});
+  };
   if (pt === 'CTA') linkClickUrl = pick('click', linkClickUrl);
   else if (pt === 'VTA') {
     linkImpUrl = pick('imp', linkImpUrl);
@@ -18952,10 +19007,9 @@ function offerSaveLinkParamSelectionsForPlacement(pt) {
 
 function offerResolveLinkParamSelectionsForOffer(o) {
   const pt = String(o?.placementType || '').toUpperCase();
-  if (pt && o?.linkParamSelectionsByPlacement?.[pt]) {
-    return offerNormalizeLinkParamSelections(o.linkParamSelectionsByPlacement[pt]);
-  }
-  return offerNormalizeLinkParamSelections(o?.linkParamSelections);
+  const sel=offerNormalizeLinkParamSelections(o?.linkParamSelectionsByPlacement?.[pt]||o?.linkParamSelections);
+  if(o?.abTemplate)sel.abTemplate=o.abTemplate;
+  return sel;
 }
 
 function offerGetLinkRolesForPicker(pt, mixEnabled) {
@@ -19749,7 +19803,7 @@ function offerListResolveCreatedType(o) {
 }
 
 function offerListResolveStatusLabel(o) {
-  if (abtestPrimaryExpForOffer(o.id)) return '实验中';
+
   const s = offerNormalizeStatusValue(o.status);
   if (s === '启用') return '正常';
   if (s === '暂停') return '暂停';
@@ -19916,7 +19970,7 @@ function getFilteredOfferRows() {
       const affiliate = offerListResolveAffiliate(o).toLowerCase();
       if (!affiliate.includes(ch) && !(o.channel || '').toLowerCase().includes(ch)) return false;
     }
-    if (!offFiltMatchMulti(statuses, offerListResolveStatusLabel(o))) return false;
+    if (!offFiltMatchMulti(statuses, offerListResolveStatusLabel(o)) && !(statuses.includes("实验中") && abtestPrimaryExpForOffer(o.id))) return false;
     if (geos.length) {
       const offerGeos = String(o.regionText || o.region || '').split(/[,，]/).map(g => g.trim().toUpperCase()).filter(Boolean);
       if (!offFiltMatchMultiAny(geos, offerGeos)) return false;
@@ -20085,7 +20139,7 @@ function offerRenderOfferGridRow(o) {
     <div class="off-grid-cell" role="cell">${campEsc(o.placementType || '—')}</div>
     <div class="off-grid-cell" role="cell">${campEsc(offerListResolveAdType(o, camp))}</div>
     <div class="off-grid-cell" role="cell">${campEsc(offerListResolveBillingType(o, camp))}</div>
-    <div class="off-grid-cell" role="cell">${offerFmtListStatusPill(statusLabel)}</div>
+    <div class="off-grid-cell" role="cell"><div>${offerFmtListStatusPill(statusLabel)}${abtestOfferEntry(o)}</div></div>
     <div class="off-grid-cell" role="cell" title="${campEsc(am)}">${campEsc(am)}</div>
     <div class="off-grid-cell" role="cell" title="${campEsc(om)}">${campEsc(om)}</div>
     <div class="off-grid-cell" role="cell">${campEsc(offerListResolveCreatedType(o))}</div>
@@ -29036,6 +29090,7 @@ function saveOfferForm() {
   if (_offerEditingId) {
     const row = offerList.find(x => x.id === _offerEditingId);
     if (!row || !_offerCanEditRow(row)) { showToast('无权限'); return; }
+    if (abtestPrimaryExpForOffer(row.id) && abtestFieldChanged(row,o)) return showToast(L('实验期间不可修改测试字段，请先结束实验','End the experiment before changing its tested field'));
     Object.assign(row, o, { hasMockStats: row.hasMockStats });
     showToast('Offer 已更新');
   } else {
@@ -29205,6 +29260,7 @@ function offerToggleRowStatus(id) {
   const cur = offerNormalizeStatusValue(o.status);
   if (cur === '停用') { showToast('已停止的 Offer 请通过编辑恢复'); return; }
   o.status = cur === '启用' ? '暂停' : '启用';
+  abtestTick();
   o.updatedBy = CUR_USER_ID;
   o.updatedAt = campNowStr();
   renderOfferTable();
@@ -29219,6 +29275,7 @@ function confirmDeleteOffer(id) {
   document.getElementById('moConfirmOk').onclick = () => {
     const i = offerList.findIndex(x => x.id === id);
     if (i >= 0) offerList.splice(i, 1);
+    abtestTick();
     closeMo('moConfirm');
     renderOfferTable();
     showToast('已删除');
@@ -31403,30 +31460,12 @@ const ABTEST_SCENE_CTRL_KEYS = {
 };
 let _abtestPage = 1;
 const ABTEST_PAGE_SIZE = 10;
-const ABTEST_REPORT_MIN_HOURS = 2;
-const ABTEST_REPORT_METRICS = [
-  { key: 'clicks', higher: true, label: '点击' },
-  { key: 'successClick', higher: true, label: '成功点击' },
-  { key: 'install', higher: true, label: 'Install' },
-  { key: 'cr', higher: true, label: 'CR%', pct: true },
-  { key: 'event', higher: true, label: 'Event' },
-  { key: 'er', higher: true, label: 'ER%', pct: true },
-  { key: 'rejected', higher: false, label: '被拒' },
-];
+
 let _abtestFilters = { kw: '', status: '', scene: '', offer: '', campaign: '' };
 let _abtestForm = null;
-let _abtestNextSeq = 24004;
+let _abtestNextSeq = 24006, abtestGroupSeq = 1;
 
 function abtestNewId() { return 'EXP-' + (_abtestNextSeq++); }
-function abtestGroupIdSuffix(groupName, idx) {
-  const trimmed = (groupName || '').trim().replace(/\s+/g, '');
-  return trimmed || String((idx || 0) + 1);
-}
-function abtestBuildGroupOfferId(originalOfferId, idx, groupName) {
-  if (!originalOfferId) return '—';
-  return `${originalOfferId}-${abtestGroupIdSuffix(groupName, idx)}`;
-}
-
 function abtestNormalizeGroup(g, originalOfferId, idx) {
   if (g.config && !g.testConfig) { g.testConfig = g.config; delete g.config; }
   if (!g.testConfig) g.testConfig = {};
@@ -31439,136 +31478,63 @@ function abtestNormalizeGroup(g, originalOfferId, idx) {
   if (tc.curveType === '转化') tc.curveType = 'conversion';
   if (tc.sendStrategyId && !tc.strategyId) tc.strategyId = tc.sendStrategyId;
   if (tc.techId && !tc.techProfileId) tc.techProfileId = tc.techId;
-  const i = typeof idx === 'number' ? idx : 0;
-  const suffix = abtestGroupIdSuffix(g.groupName, i);
-  g.groupId = suffix;
-  if (originalOfferId) g.subOfferId = abtestBuildGroupOfferId(originalOfferId, i, g.groupName);
+  g.groupId ||= 'G' + abtestGroupSeq++;
+  g.subOfferId = originalOfferId ? originalOfferId + '-' + g.groupId : '';
   return g;
 }
 function abtestAssignSubOfferIds(exp) {
-  const oid = exp?.originalOfferId || '';
-  if (!oid) return;
-  (exp.testGroups || []).forEach((g, idx) => {
-    const suffix = abtestGroupIdSuffix(g.groupName, idx);
-    g.groupId = suffix;
-    g.subOfferId = abtestBuildGroupOfferId(oid, idx, g.groupName);
-  });
+  exp.testGroups.forEach((g,i)=>abtestNormalizeGroup(g,exp.originalOfferId,i));
 }
 function abtestFmtDateYmd(d) {
   const pad = n => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
-function abtestReportEligible(exp) {
-  if (!exp) return { ok: false, msg: '实验不存在' };
-  const hasTarget = exp.originalOfferId || (exp.targetOfferIds || []).length;
-  if (!hasTarget) return { ok: false, msg: '实验未关联 Offer' };
-  if (exp.status === '草稿') return { ok: false, msg: '请先启动实验后再查看报告' };
-  if (exp.status === '已结束') return { ok: true };
-  if (exp.status === '运行中') {
-    const start = abtestParseDateTime(exp.startTime);
-    if (!start) return { ok: true, partial: true };
-    const hours = (Date.now() - start.getTime()) / 3600000;
-    if (hours < ABTEST_REPORT_MIN_HOURS) {
-      return { ok: false, msg: `实验启动满 ${ABTEST_REPORT_MIN_HOURS} 小时后可查看报告` };
+function abtestVolume(e){
+  return abtestGetExpOfferIds(e).reduce((n,id)=>n+abtestDailyVolume(id),0);
+}
+function abtestDailyVolume(id){
+  const cap=Number(abtestGetOffer(id)?.clickCap);
+  return cap>0?Math.min(cap,20000):12000;
+}
+function abtestAggregateReportStats(rows){
+  const s={clicks:0,successClick:0,install:0,event:0,rejected:0};
+  for(const row of rows)for(const k in s)s[k]+=row[k];
+  const ratio=(n,d)=>d?+(100*n/d).toFixed(4):null;
+  return {...s,cr:ratio(s.install,s.clicks),er:ratio(s.event,s.install),'CR':ratio(s.install,s.clicks),'ER':ratio(s.event,s.install),'点击成功率':ratio(s.successClick,s.clicks),'拒绝率':ratio(s.rejected,s.install)};
+}
+// Use cumulative counts at interval boundaries so hourly, daily and overall totals reconcile.
+function abtestStats(e,id,i,details){
+  const group=e.testGroups[i-1],pct=group?group.trafficRatio:100-abtestTrafficSum(e.testGroups);
+  const stop=e.endMs||Math.min(Date.now(),abtestDeadline(e)),start=e.startMs;
+  const gaps=[...(e.breaks||[]),...(e.pausedMs?[[e.pausedMs,stop]]:[])];
+  const volume=(e.volumes?.[id]??abtestDailyVolume(id))*e.share*pct/10000;
+  function cumulative(t){
+    const elapsed=t-start-gaps.reduce((n,[a,b])=>n+Math.max(0,Math.min(t,b)-a),0);
+    const clicks=Math.round(volume*elapsed/86400000);
+    const install=Math.round(clicks*[.003,.0039,.0027,.0033,.0029,.0032][i]);
+    return {clicks,successClick:Math.round(clicks*(i===1 ? .95 : .85)),install,event:Math.round(install*(i===1 ? .35 : .28)),rejected:Math.round(install*(i===2 ? .045 : .03))};
+  }
+  const daily=[];
+  if(details){
+    let t=start,prev=cumulative(t);
+    while(t<stop){
+      const d=new Date(t),date=abtestFmtDateYmd(d),hour=d.getHours();
+      const next=Math.min(stop,d.setMinutes(60,0,0));
+      const cur=cumulative(next),diff={};
+      for(const k in cur)diff[k]=cur[k]-prev[k];
+      if(daily.at(-1)?.date!==date)daily.push({date,hourly:[]});
+      daily.at(-1).hourly.push({...abtestAggregateReportStats([diff]),date,hour,hourLabel:String(hour).padStart(2,'0')+':00'});
+      t=next;prev=cur;
     }
-    return { ok: true, reportHours: Math.floor(hours) };
+    daily.forEach(row=>Object.assign(row,abtestAggregateReportStats(row.hourly)));
   }
-  return { ok: false, msg: '无法生成报告' };
+  return abtestEnrichReportRow({groupName:group?.groupName||L('对照组','Control'),subOfferId:group?id+'-'+group.groupId:id,techStrategyLabel:abtestIsTechScene(e.scene)?abtestGetTechMeta(group?.testConfig.techProfileId||e.originalOfferSnapshot.techProfile?.techId||'tech_a').label:'',trafficRatio:pct,role:i?'test':'control',daily,stats:abtestAggregateReportStats([cumulative(stop)])});
 }
-function abtestReportDataDays(exp) {
-  const planDays = Number(exp?.durationDays) || 14;
-  if (exp?.status === '已结束') return planDays;
-  const start = abtestParseDateTime(exp?.startTime);
-  if (!start) return Math.min(7, planDays);
-  const elapsedDays = Math.floor((Date.now() - start.getTime()) / 86400000) + 1;
-  return Math.max(1, Math.min(elapsedDays, planDays));
-}
-function abtestReportDataRangeLabel(exp, dataDays) {
-  const start = abtestParseDateTime(exp?.startTime);
-  if (!start) return `近 ${dataDays} 天`;
-  const end = new Date();
-  const fmt = d => `${d.getMonth() + 1}/${d.getDate()}`;
-  return `${fmt(start)} — ${fmt(end)}（${dataDays} 天）`;
-}
-function abtestGenDailyStats(subOfferId, days, trafficScale, opts) {
-  opts = opts || {};
-  const seed = String(subOfferId || 'x').split('').reduce((a, c) => a + c.charCodeAt(0), 0);
-  const scale = Math.max(0.12, (Number(trafficScale) || 50) / 100);
-  const nDays = Math.max(1, Math.min(30, days || 14));
-  const startRef = opts.startDate ? abtestParseDateTime(opts.startDate) : null;
-  const rows = [];
-  for (let i = 0; i < nDays; i++) {
-    const d = startRef ? new Date(startRef.getTime()) : new Date();
-    if (startRef) d.setDate(d.getDate() + i);
-    else d.setDate(d.getDate() - (nDays - 1 - i));
-    const day = i;
-    const base = (seed % 8 + 3) * 520 * scale;
-    const clicks = Math.max(0, Math.round(base + Math.sin(day * 1.3 + seed) * base * 0.26));
-    const rejected = Math.max(0, Math.round(clicks * (0.032 + (seed % 6) * 0.005 + Math.sin(day * 0.9 + seed) * 0.012)));
-    const successClick = Math.max(0, Math.round((clicks - rejected) * (0.76 + (seed % 5) * 0.022)));
-    const install = Math.max(0, Math.round(successClick * (0.13 + (seed % 4) * 0.016 + Math.sin(day * 0.5 + seed) * 0.015)));
-    const event = Math.max(0, Math.round(install * (2.1 + (seed % 3) * 0.55)));
-    const cr = successClick > 0 ? parseFloat((install / successClick * 100).toFixed(2)) : 0;
-    const er = install > 0 ? parseFloat((event / install * 100).toFixed(2)) : 0;
-    const dateYmd = abtestFmtDateYmd(d);
-    const hourly = abtestGenHourlyStats(subOfferId, dateYmd, day, scale);
-    rows.push({ date: dateYmd, clicks, successClick, install, cr, event, er, rejected, hourly });
-  }
-  return rows;
-}
-function abtestGenHourlyStats(subOfferId, dateYmd, dayIndex, trafficScale) {
-  const seed = String(subOfferId + dateYmd).split('').reduce((a, c) => a + c.charCodeAt(0), 0);
-  const scale = Math.max(0.08, Number(trafficScale) || 0.5);
-  const rows = [];
-  for (let h = 0; h < 24; h++) {
-    const base = (seed % 5 + 2) * 28 * scale;
-    const clicks = Math.max(0, Math.round(base * (0.55 + Math.sin((h + dayIndex) * 0.5 + seed) * 0.38)));
-    const rejected = Math.max(0, Math.round(clicks * (0.028 + (seed % 4) * 0.004)));
-    const successClick = Math.max(0, Math.round((clicks - rejected) * (0.74 + (seed % 3) * 0.02)));
-    const install = Math.max(0, Math.round(successClick * (0.11 + (seed % 3) * 0.014 + Math.sin(h * 0.4 + seed) * 0.012)));
-    const event = Math.max(0, Math.round(install * (2.0 + (seed % 2) * 0.5)));
-    const cr = successClick > 0 ? parseFloat((install / successClick * 100).toFixed(2)) : 0;
-    const er = install > 0 ? parseFloat((event / install * 100).toFixed(2)) : 0;
-    rows.push({
-      date: dateYmd,
-      hour: h,
-      hourLabel: `${String(h).padStart(2, '0')}:00`,
-      clicks, successClick, install, cr, event, er, rejected,
-    });
-  }
-  return rows;
-}
+
 function abtestEnrichReportRow(row) {
   if (!row.daily) return row;
   row.hourly = row.daily.flatMap(d => d.hourly || []);
   return row;
-}
-function abtestFindBestMetrics(rows) {
-  const best = {};
-  ABTEST_REPORT_METRICS.forEach(m => {
-    const vals = rows.map(r => r.stats?.[m.key]).filter(v => v != null && !isNaN(v));
-    if (!vals.length) return;
-    best[m.key] = m.higher ? Math.max(...vals) : Math.min(...vals);
-  });
-  return best;
-}
-function abtestFmtReportMetricCell(val, key, bestMap) {
-  const m = ABTEST_REPORT_METRICS.find(x => x.key === key);
-  const isBest = bestMap && bestMap[key] != null && val === bestMap[key];
-  const tag = isBest ? '<span class="abtest-report-best-tag">最优</span>' : '';
-  const pct = m?.pct ? '%' : '';
-  const color = key === 'rejected' ? ' style="color:#cf1322"' : '';
-  return `<td${color}>${abtestFmtReportNum(val)}${pct}${tag}</td>`;
-}
-function abtestAggregateReportStats(dailyRows) {
-  const clicks = dailyRows.reduce((s, r) => s + r.clicks, 0);
-  const successClick = dailyRows.reduce((s, r) => s + r.successClick, 0);
-  const install = dailyRows.reduce((s, r) => s + r.install, 0);
-  const event = dailyRows.reduce((s, r) => s + r.event, 0);
-  const rejected = dailyRows.reduce((s, r) => s + r.rejected, 0);
-  const cr = successClick > 0 ? parseFloat((install / successClick * 100).toFixed(2)) : 0;
-  const er = install > 0 ? parseFloat((event / install * 100).toFixed(2)) : 0;
-  return { clicks, successClick, install, cr, event, er, rejected };
 }
 function abtestTechUnusedStrategies(groups, excludeIdx) {
   const used = new Set();
@@ -31603,13 +31569,13 @@ function abtestNormalizeTechExpFields(exp) {
 }
 function abtestExpUsesOffer(exp, offerId) {
   if (!exp || !offerId) return false;
-  const ids = exp.targetOfferIds || (exp.originalOfferId ? [exp.originalOfferId] : []);
+  const ids = abtestGetExpOfferIds(exp);
   return ids.includes(offerId);
 }
 function abtestFindOfferConflict(offerId, excludeId) {
   return abtestList.find(e =>
     e.id !== excludeId
-    && (e.status === '草稿' || e.status === '运行中')
+    && abtestLocked(e)
     && abtestExpUsesOffer(e, offerId)
   );
 }
@@ -31622,247 +31588,38 @@ function abtestFindTechOfferConflict(offerId, excludeId) {
 function abtestTechAvailableOffers(appId, excludeId) {
   return abtestOffersForApp(appId).filter(o => !abtestFindTechOfferConflict(o.id, excludeId));
 }
-function abtestBuildTechExperimentReport(exp) {
-  exp = abtestNormalizeTechExpFields({ ...exp });
-  const offerIds = exp.targetOfferIds || [];
-  if (!offerIds.length) return null;
-  const dataDays = abtestReportDataDays(exp);
-  const testPct = abtestTrafficSum(exp.testGroups);
-  const ctrlPct = Math.max(0, 100 - testPct);
-  const ctrlTech = abtestGetDefaultTechMeta();
-  const testGroups = exp.testGroups || [];
-  const genOpts = { startDate: exp.startTime || '' };
-  const sections = offerIds.map(oid => {
-    const offer = abtestGetOffer(oid);
-    const ctrlDaily = abtestGenDailyStats(`${oid}#${ABTEST_DEFAULT_TECH_PROFILE}`, dataDays, ctrlPct, genOpts);
-    const rows = [
-      abtestEnrichReportRow({
-        role: 'control',
-        groupName: '对照组',
-        offerId: oid,
-        subOfferId: oid,
-        techStrategyId: ABTEST_DEFAULT_TECH_PROFILE,
-        techStrategyLabel: ctrlTech.label,
-        trafficRatio: ctrlPct,
-        stats: abtestAggregateReportStats(ctrlDaily),
-        daily: ctrlDaily,
-      }),
-    ];
-    testGroups.forEach((g, i) => {
-      const techId = g.testConfig?.techProfileId || g.testConfig?.techId || '';
-      const techMeta = abtestGetTechMeta(techId);
-      const pct = Number(g.trafficRatio) || 0;
-      const testDaily = abtestGenDailyStats(`${oid}#${techId}`, dataDays, pct, genOpts);
-      rows.push(abtestEnrichReportRow({
-        role: 'test',
-        groupName: g.groupName || `试验组${i + 1}`,
-        offerId: oid,
-        subOfferId: `${oid}@tech${i + 1}`,
-        techStrategyId: techId,
-        techStrategyLabel: techMeta.label,
-        trafficRatio: pct,
-        stats: abtestAggregateReportStats(testDaily),
-        daily: testDaily,
-      }));
-    });
-    return {
-      offerId: oid,
-      region: offer?.region || '—',
-      placementType: offer?.placementType || '—',
-      rows,
-    };
-  });
-  const app = abtestCollectAppOptions().find(a => a.id === exp.targetAppId);
-  const techLabels = testGroups.map(g => abtestGetTechMeta(g.testConfig?.techProfileId || g.testConfig?.techId).label).filter(l => l && l !== '—');
-  return abtestFinalizeReport(exp, {
-    expId: exp.id,
-    expName: exp.name,
-    scene: exp.scene,
-    isTechReport: true,
-    targetAppId: exp.targetAppId,
-    targetAppName: app?.name || exp.targetAppId || '—',
-    targetOfferIds: offerIds,
-    techStrategyId: exp.techStrategyId,
-    techStrategyIds: exp.techStrategyIds || [],
-    techStrategyLabel: techLabels.join('、') || '—',
-    ctrlTechLabel: ctrlTech.label,
-    techTrafficPercent: testPct,
-    testGroupCount: testGroups.length,
-    originalOfferId: offerIds[0],
-    status: exp.status,
-    generatedAt: campNowStr(),
-    durationDays: exp.durationDays || 14,
-    dataDays,
-    dataRangeLabel: abtestReportDataRangeLabel(exp, dataDays),
-    offerSections: sections,
-    rows: sections.flatMap(s => s.rows),
-  });
+function abtestResult(e,details=false){
+  if(!e.startMs)return {state:''};
+  const offerSections=abtestGetExpOfferIds(e).map(offerId=>({offerId,rows:[null,...e.testGroups].map((_,i)=>abtestStats(e,offerId,i,details))}));
+  const totals=[null,...e.testGroups].map((_,i)=>abtestAggregateReportStats(offerSections.map(s=>s.rows[i].stats)));
+  const base=totals[0][e.metric];
+  const changes=totals.map(s=>base&&s[e.metric]!=null?(s[e.metric]/base-1)*100:null);
+  const index=changes.reduce((best,d,i)=>i>0&&d!=null&&(changes[best]==null||d>changes[best])?i:best,1);
+  const delta=changes[index], absolute=delta==null?null:totals[index][e.metric]-base;
+  const risk=offerSections.some(s=>s.rows.slice(1).some(r=>r.stats[e.guard]!=null&&s.rows[0].stats[e.guard]!=null&&(r.stats[e.guard]-s.rows[0].stats[e.guard])*(e.guard==='拒绝率'?1:-1)>e.limit));
+  const low=changes.some(d=>d==null)||offerSections.some(sec=>sec.rows.some(row=>row.stats[e.guard]==null))||totals.some(s=>s.clicks<1000||!s.install);
+  const state=e.disrupted?'实验受干扰':e.status!=='已结束'?'观察中':low?'数据不足':risk?'存在风险':e.mode==='compare'?'仅效果对比':delta>=e.lift?'实验组胜出':delta<=-e.lift?'对照组胜出':'未达目标';
+  return {offerSections,metric:e.metric,isTechReport:abtestIsTechScene(e.scene),totals,changes,index,delta,absolute,risk,low,state};
 }
-function abtestBuildExperimentReport(exp) {
-  if (abtestIsTechScene(exp?.scene)) return abtestBuildTechExperimentReport(exp);
-  if (!exp?.originalOfferId) return null;
-  abtestAssignSubOfferIds(exp);
-  const oid = exp.originalOfferId;
-  const dataDays = abtestReportDataDays(exp);
-  const sumTest = abtestTrafficSum(exp.testGroups);
-  const ctrlPct = Math.max(0, 100 - sumTest);
-  const genOpts = { startDate: exp.startTime || '' };
-  const rows = [];
-  const ctrlDaily = abtestGenDailyStats(oid, dataDays, ctrlPct, genOpts);
-  rows.push(abtestEnrichReportRow({
-    role: 'control',
-    groupName: '对照组',
-    offerId: oid,
-    subOfferId: oid,
-    trafficRatio: ctrlPct,
-    stats: abtestAggregateReportStats(ctrlDaily),
-    daily: ctrlDaily,
-  }));
-  (exp.testGroups || []).forEach((g, i) => {
-    const subId = g.subOfferId || abtestBuildGroupOfferId(oid, i, g.groupName);
-    const daily = abtestGenDailyStats(subId, dataDays, g.trafficRatio, genOpts);
-    rows.push(abtestEnrichReportRow({
-      role: 'test',
-      groupName: g.groupName || `试验组${i + 1}`,
-      offerId: oid,
-      subOfferId: subId,
-      trafficRatio: Number(g.trafficRatio) || 0,
-      stats: abtestAggregateReportStats(daily),
-      daily,
-    }));
-  });
-  const offer = abtestGetOffer(oid);
-  const sections = [{
-    offerId: oid,
-    region: offer?.region || '—',
-    placementType: offer?.placementType || '—',
-    rows,
-  }];
-  return abtestFinalizeReport(exp, {
-    expId: exp.id,
-    expName: exp.name,
-    scene: exp.scene,
-    isTechReport: false,
-    originalOfferId: oid,
-    status: exp.status,
-    generatedAt: campNowStr(),
-    durationDays: exp.durationDays || 14,
-    dataDays,
-    dataRangeLabel: abtestReportDataRangeLabel(exp, dataDays),
-    offerSections: sections,
-    rows,
-  });
+function abtestMatch(e,i){
+  if(i===1)return e.status==='运行中';
+  if(i===2)return !!e.reason||e.disrupted||abtestResult(e).risk;
+  if(i===3)return abtestLocked(e)&&abtestDeadline(e)-Date.now()<=abtestDay;
+  if(i===4)return !e.applied&&!e.rolled&&abtestResult(e).state==='实验组胜出';
+  return true;
 }
-function abtestFinalizeReport(exp, report) {
-  const elig = abtestReportEligible(exp);
-  report.reportHours = elig.reportHours;
-  report.isPartial = exp.status === '运行中';
-  return report;
+function abtestDelta(n,unit='%'){
+  return n==null?'—':`<b style="color:${n<0?'#c83c42':n>0?'#008a68':'inherit'}">${n>0?'+':''}${n.toFixed(2)}${unit}</b>`;
 }
+function abtestComparison(e,r){
+  return `<div class="ax-table"><table class="cm-table"><thead><tr>${[L('分组','Group'),L('组内占比','Share'),'Click','Success Click','Install','CR','Event','ER',abtestLabel('点击成功率'),abtestLabel('拒绝率'),L('主指标变化','Lift')].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.totals.map((s,i)=>{
+    const g=e.testGroups[i-1];
+    return `<tr><td>${campEsc(g?.groupName||abtestLabel('对照组'))}</td><td>${g?.trafficRatio??100-abtestTrafficSum(e.testGroups)}%</td>${['clicks','successClick','install','CR','event','ER','点击成功率','拒绝率'].map(k=>`<td style="${k===e.metric?'background:#eef5ff;color:#165dff;font-weight:600':''}">${s[k]==null?'—':['CR','ER','点击成功率','拒绝率'].includes(k)?s[k].toFixed(3)+'%':s[k].toLocaleString()}</td>`).join('')}<td>${i?abtestDelta(r.changes[i]):'—'}</td></tr>`;
+  }).join('')}</tbody></table></div>`;
+}
+
 function abtestFmtReportNum(n) {
   return Number(n || 0).toLocaleString();
-}
-function abtestRenderReportStatsRow(r, isTotal, opts) {
-  opts = opts || {};
-  const s = r.stats;
-  const bestMap = opts.bestMap;
-  const trCls = isTotal ? ' class="ppr-total-row"' : (r.role === 'control' ? ' class="is-control"' : '');
-  const techTag = opts.showTech && r.techStrategyLabel
-    ? `<span class="abtest-report-tech-tag">${campEsc(r.techStrategyLabel)}</span>` : '';
-  const roleCell = r.role === 'control'
-    ? `<span style="font-weight:600">对照组</span>${techTag}<div class="abtest-report-subid">${campEsc(r.subOfferId)}</div>${opts.showTech ? '' : '<div style="font-size:10px;color:#86909c">原 Offer ID（不变）</div>'}`
-    : r.role === 'total'
-      ? `<span style="font-weight:600">${campEsc(r.groupName)}</span>`
-      : `<span>${campEsc(r.groupName)}</span>${techTag}<div class="abtest-report-subid">${campEsc(r.subOfferId)}</div>`;
-  const metricCells = bestMap
-    ? ABTEST_REPORT_METRICS.map(m => abtestFmtReportMetricCell(s[m.key], m.key, bestMap)).join('')
-    : `<td>${abtestFmtReportNum(s.clicks)}</td><td>${abtestFmtReportNum(s.successClick)}</td><td>${abtestFmtReportNum(s.install)}</td><td>${s.cr}%</td><td>${abtestFmtReportNum(s.event)}</td><td>${s.er}%</td><td style="color:#cf1322">${abtestFmtReportNum(s.rejected)}</td>`;
-  return `<tr${trCls}>
-    <td>${roleCell}</td>
-    <td>${r.trafficRatio === '—' ? '—' : `${r.trafficRatio}%`}</td>
-    ${metricCells}
-  </tr>`;
-}
-function abtestRenderReportOverview(exp, report) {
-  exp = exp || {};
-  const ids = abtestGetExpOfferIds(exp);
-  const campIds = abtestExpCampaignIds(exp);
-  const campNote = campIds.map(cid => {
-    const c = campaignList.find(x => x.id === cid);
-    return c ? `${cid} · ${c.appName || ''}` : cid;
-  }).join('；') || '—';
-  const offerNote = ids.map(oid => {
-    const o = abtestGetOffer(oid);
-    return o ? `${oid}（${o.region} · ${o.status || '—'}）` : oid;
-  }).join('；') || '—';
-  const groupNote = (exp.testGroups || []).map((g, i) => {
-    if (abtestIsTechScene(exp.scene)) {
-      const tech = abtestGetTechMeta(g.testConfig?.techProfileId || g.testConfig?.techId);
-      return `${g.groupName || `试验组${i + 1}`} ${g.trafficRatio}% · ${tech.label}`;
-    }
-    return `${g.groupName || `试验组${i + 1}`} ${g.trafficRatio}%`;
-  }).join('；') || '—';
-  const ctrlPct = report.isTechReport
-    ? Math.max(0, 100 - (report.techTrafficPercent || 0))
-    : Math.max(0, 100 - abtestTrafficSum(exp.testGroups));
-  const items = [
-    ['实验 ID', exp.id],
-    ['实验名称', exp.name],
-    ['实验场景', exp.scene],
-    ['运行状态', exp.status],
-    ['计划时长', abtestDurationLabel(exp)],
-    ['剩余时长', abtestRemainingDaysLabel(exp)],
-    ['启动时间', exp.startTime || '—'],
-    ['统计区间', report.dataRangeLabel || `近 ${report.dataDays || report.durationDays} 天`],
-    ['报告生成', report.generatedAt || '—'],
-    ['创建人', exp.createUser || '—'],
-    ['创建时间', exp.createTime || '—'],
-    ['更新人', exp.updateUser || '—'],
-    ['更新时间', exp.updateTime || '—'],
-    ['测试 Offer', `${ids.length} 个`],
-    ['Offer 明细', offerNote],
-    ['对照组流量', `${ctrlPct}%`],
-    ['试验组配置', groupNote],
-  ];
-  if (report.isTechReport) {
-    items.splice(9, 0, ['App', report.targetAppName || exp.targetAppId || '—']);
-    items.push(['对照策略', report.ctrlTechLabel || '—']);
-    if (report.techTrafficPercent != null) items.push(['试验流量合计', `${report.techTrafficPercent}%`]);
-  } else {
-    items.splice(9, 0, ['Campaign', campNote]);
-  }
-  if (report.reportHours != null) items.push(['已运行', `${report.reportHours} 小时`]);
-  const note = report.isPartial
-    ? `实验仍在运行中，报告自启动满 ${ABTEST_REPORT_MIN_HOURS} 小时起可查看，数据随运行持续更新。`
-    : '报告数据为演示 Mock，正式环境将对接投放与 MMP 回传。';
-  return `<section class="abtest-report-sec">
-    <h3 class="abtest-report-sec-hd">一、实验概述</h3>
-    <dl class="abtest-report-overview">${items.map(([k, v]) =>
-      `<div><dt>${campEsc(k)}</dt><dd>${campEsc(String(v ?? '—'))}</dd></div>`
-    ).join('')}</dl>
-    <p class="abtest-report-note">${campEsc(note)}</p>
-  </section>`;
-}
-function abtestRenderReportPart2(report) {
-  const showTech = !!report.isTechReport;
-  const groupCol = showTech ? '分组 / 技术方案' : '分组';
-  const sections = (report.offerSections || []).map(sec => {
-    const bestMap = abtestFindBestMetrics(sec.rows);
-    const bodyRows = sec.rows.map(r => abtestRenderReportStatsRow(r, false, { showTech, bestMap })).join('');
-    const offer = abtestGetOffer(sec.offerId);
-    return `<div class="abtest-report-offer-sec">
-      <div class="abtest-report-offer-sec-hd"><code class="mono">${campEsc(sec.offerId)}</code> · ${campEsc(sec.region)} · ${campEsc(sec.placementType)} · ${campEsc(offer?.status || '—')}</div>
-      <div class="abtest-report-table" style="padding:0 12px 12px">
-        <table class="cm-table"><thead><tr>
-          <th>${groupCol}</th><th>流量%</th><th>点击</th><th>成功点击</th><th>Install</th><th>CR%</th><th>Event</th><th>ER%</th><th>被拒</th>
-        </tr></thead><tbody>${bodyRows}</tbody></table>
-      </div>
-    </div>`;
-  }).join('');
-  return `<section class="abtest-report-sec">
-    <h3 class="abtest-report-sec-hd">二、实验数据 <small>按 Offer ID 拆分 · 最优指标已标注</small></h3>
-    ${sections || '<div style="color:#86909c;padding:12px">暂无数据</div>'}
-  </section>`;
 }
 function abtestReportGroupColor(r, idx) {
   if (r.role === 'control') return '#52c41a';
@@ -31902,8 +31659,7 @@ function abtestRenderReportLineChartSvg(rows, metricKey, gran, dateYmd) {
   const padB = 32;
   const chartW = vbW - padL - padR;
   const chartH = vbH - padT - padB;
-  const metricMeta = ABTEST_REPORT_METRICS.find(m => m.key === metricKey);
-  const isPct = !!metricMeta?.pct;
+  const isPct = metricKey !== 'install';
   let labels = [];
   const series = rows.map((r, ri) => {
     let values = [];
@@ -31926,7 +31682,7 @@ function abtestRenderReportLineChartSvg(rows, metricKey, gran, dateYmd) {
   for (let i = 0; i <= yTicks; i++) {
     const y = padT + chartH - (i / yTicks) * chartH;
     const val = maxVal * i / yTicks;
-    const lbl = isPct ? `${val.toFixed(1)}%` : abtestFmtReportNum(Math.round(val));
+    const lbl = isPct ? `${val.toFixed(maxVal<1?2:1)}%` : abtestFmtReportNum(Math.round(val));
     grid.push(`<line x1="${padL}" y1="${y}" x2="${padL + chartW}" y2="${y}" stroke="#f0f0f0"/>`);
     grid.push(`<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#86909c">${lbl}</text>`);
   }
@@ -31956,11 +31712,12 @@ function abtestRenderReportLineChartSvg(rows, metricKey, gran, dateYmd) {
   }).join('');
   return `<svg class="abtest-rpt-svg" viewBox="0 0 ${vbW} ${vbH}" preserveAspectRatio="xMidYMid meet">${grid.join('')}${lines}${xLabels}</svg>`;
 }
-function abtestRenderReportUnifiedChart(rows, offerId, lastDate) {
+function abtestRenderReportUnifiedChart(rows, offerId, lastDate,metric) {
   const chartId = `rptChart_${String(offerId).replace(/[^a-zA-Z0-9]/g, '_')}`;
   const views = [
+    { key: metric, gran:'daily',label:abtestLabel(metric)+L(' 分日',' daily') },
+    { key: metric, gran:'hourly',label:abtestLabel(metric)+L(' 分时',' hourly')+' · '+lastDate.slice(5) },
     { key: 'install', gran: 'daily', label: 'Install 分日' },
-    { key: 'cr', gran: 'daily', label: 'CR% 分日' },
     { key: 'install', gran: 'hourly', label: `Install 分时${lastDate ? ` · ${lastDate.slice(5)}` : ''}` },
   ];
   const tabs = views.map((v, i) =>
@@ -31982,31 +31739,18 @@ function abtestSwitchReportChart(chartId, idx) {
   root.querySelectorAll('.abtest-rpt-tab').forEach((t, i) => t.classList.toggle('is-active', i === idx));
   root.querySelectorAll('.abtest-rpt-chart-panel').forEach((p, i) => p.classList.toggle('is-hidden', i !== idx));
 }
-function abtestRenderReportRanking(rows) {
-  const sorted = [...rows].sort((a, b) => (b.stats?.install || 0) - (a.stats?.install || 0));
-  const cards = sorted.map((r, i) => {
-    const sub = r.techStrategyLabel ? ` · ${r.techStrategyLabel}` : '';
-    return `<div class="abtest-rpt-rank-card"><strong>Install 排行 #${i + 1}</strong><span>${campEsc(r.groupName)}${campEsc(sub)}<span class="abtest-rpt-rank-pos">${abtestFmtReportNum(r.stats?.install)}</span></span></div>`;
-  }).join('');
-  const crSorted = [...rows].sort((a, b) => (b.stats?.cr || 0) - (a.stats?.cr || 0));
-  const crCards = crSorted.map((r, i) => {
-    const sub = r.techStrategyLabel ? ` · ${r.techStrategyLabel}` : '';
-    return `<div class="abtest-rpt-rank-card"><strong>CR% 排行 #${i + 1}</strong><span>${campEsc(r.groupName)}${campEsc(sub)}<span class="abtest-rpt-rank-pos">${r.stats?.cr || 0}%</span></span></div>`;
-  }).join('');
-  return `<div class="abtest-rpt-rank">${cards}${crCards}</div>`;
-}
 function abtestRenderReportPart3(report) {
   const blocks = (report.offerSections || []).map(sec => {
     const lastDate = sec.rows[0]?.daily?.slice(-1)[0]?.date || '';
-    const chart = abtestRenderReportUnifiedChart(sec.rows, sec.offerId, lastDate);
-    const rank = abtestRenderReportRanking(sec.rows);
+    const chart = abtestRenderReportUnifiedChart(sec.rows, sec.offerId, lastDate,report.metric);
+
     return `<div class="abtest-report-offer-sec">
-      <div class="abtest-report-offer-sec-hd"><code class="mono">${campEsc(sec.offerId)}</code> · 趋势与排行</div>
-      <div style="padding:0 12px 12px">${chart}${rank}</div>
+      <div class="abtest-report-offer-sec-hd"><code class="mono">${campEsc(sec.offerId)}</code> · 趋势</div>
+      <div style="padding:0 12px 12px">${chart}</div>
     </div>`;
   }).join('');
   return `<section class="abtest-report-sec">
-    <h3 class="abtest-report-sec-hd">三、数据图表 <small>分日 / 分小时趋势与指标排行</small></h3>
+    <h3 class="abtest-report-sec-hd">趋势分析 <small>分日 / 分小时</small></h3>
     ${blocks || '<div style="color:#86909c;padding:12px">暂无图表数据</div>'}
   </section>`;
 }
@@ -32018,7 +31762,7 @@ function abtestRenderReportDetailGroupHead(r, showTech) {
 }
 function abtestRenderReportDetailMetricRow(row, mode) {
   const cells = `<td>${abtestFmtReportNum(row.clicks)}</td><td>${abtestFmtReportNum(row.successClick)}</td>
-    <td>${abtestFmtReportNum(row.install)}</td><td>${row.cr}%</td><td>${abtestFmtReportNum(row.event)}</td><td>${row.er}%</td>
+    <td>${abtestFmtReportNum(row.install)}</td><td>${row.cr==null?"—":row.cr+"%"}</td><td>${abtestFmtReportNum(row.event)}</td><td>${row.er==null?"—":row.er+"%"}</td>
     <td style="color:#cf1322">${abtestFmtReportNum(row.rejected)}</td>`;
   if (mode === 'hourly') {
     return `<tr><td>${campEsc(row.date)}</td><td>${campEsc(row.hourLabel)}</td>${cells}</tr>`;
@@ -32063,30 +31807,32 @@ function abtestRenderReportPart4(report) {
     </div>`;
   }).join('');
   return `<section class="abtest-report-sec">
-    <h3 class="abtest-report-sec-hd">四、明细数据 <small>可切换分天 / 分小时查看</small></h3>
+    <h3 class="abtest-report-sec-hd">明细数据 <small>可切换分天 / 分小时查看</small></h3>
     ${blocks || '<div style="color:#86909c;padding:12px">暂无明细</div>'}
   </section>`;
 }
-function abtestRenderExperimentReportHtml(report, exp) {
-  if (!report) return '<div style="color:#86909c;padding:24px;text-align:center">暂无报告数据</div>';
-  exp = exp || { id: report.expId, name: report.expName, scene: report.scene, status: report.status, durationDays: report.durationDays };
-  return [
-    abtestRenderReportOverview(exp, report),
-    abtestRenderReportPart2(report),
-    abtestRenderReportPart3(report),
-    abtestRenderReportPart4(report),
-  ].join('');
+function abtestOpenReportDrawer(e){
+  if(!e.startMs)return;
+  const r=abtestResult(e,true),g=e.testGroups[r.index-1];
+  const drawer=document.getElementById('abtestReportDrawer');
+  drawer.dataset.exp=e.id;
+  const body=document.getElementById('abtestReportBody');
+  document.getElementById('abtestReportTitle').textContent=e.name+' · '+abtestLabel(e.status);
+  const win=r.state==='实验组胜出';
+  const actions=win&&abtestCanOperate()&&!e.rolled?`<button class="cm-btn cm-btn-primary" onclick="abtestApply('${e.id}')">${e.applied?L('回滚方案','Roll back'):L('应用优胜方案','Apply winner')}</button>`:'';
+  body.innerHTML=`<div class="ax-result"><div style="float:right">${actions}</div>
+    <b>${L('模拟结论','Simulated result')} · ${abtestLabel(r.state)} ${win?' · '+campEsc(g.groupName):''} ${e.applied?abtestLabel('已应用'):e.rolled?abtestLabel('已回滚'):''}</b>
+    <p>${e.startTime} — ${abtestNowStr(new Date(e.endMs||Date.now()))}　·　${e.id}</p>
+    <div class="ax-grid">${[[abtestLabel(e.metric)+' · '+campEsc(g.groupName),abtestDelta(r.delta)],[L('绝对变化','Absolute'),abtestDelta(r.absolute,' pp')],[abtestLabel(e.guard),r.risk?L('超限','Exceeded'):r.low?'—':L('正常','OK')],[L('最小组点击','Smallest group'),Math.min(...r.totals.map(s=>s.clicks)).toLocaleString()]].map(([k,v])=>`<div class="ax-cell">${k}<b>${v}</b></div>`).join('')}</div>
+    <p>${L('演示规则：每组至少 1,000 点击且有安装，按预设提升和保护上限比较。未做统计显著性检验，仅供原型演示。','Demo only. Each group needs 1,000 clicks and an install. Threshold comparison without significance testing.')}</p></div>
+    <h3 class="ax-title">${L('效果对比','Performance')} · ${abtestLabel(e.metric)} ↑ ${e.lift}%</h3>${abtestComparison(e,r)}
+    <p class="ax-note">CR = Install / Click　·　ER = Event / Install　·　${L('拒绝率','Reject rate')} = Rejected / Install</p>
+    ${r.isTechReport?r.offerSections.map(sec=>`<h4>${campEsc(sec.offerId)}</h4>${abtestComparison(e,{totals:sec.rows.map(row=>row.stats),changes:sec.rows.map(row=>sec.rows[0].stats[e.metric]?(row.stats[e.metric]/sec.rows[0].stats[e.metric]-1)*100:null)})}`).join(''):''}
+    ${abtestDiff(e)}${abtestHistory(e)}
+    ${abtestRenderReportPart3(r)}${abtestRenderReportPart4(r)}`;
+  body.scrollTop=0;drawer.classList.add('open');
 }
-function abtestOpenReportDrawer(exp) {
-  const elig = abtestReportEligible(exp);
-  if (!elig.ok) { showToast(elig.msg); return; }
-  const report = abtestBuildExperimentReport(exp);
-  if (!report) { showToast('无法生成报告：未关联 Offer'); return; }
-  exp.report = report;
-  document.getElementById('abtestReportTitle').textContent = `实验报告 · ${exp.name || exp.id}`;
-  document.getElementById('abtestReportBody').innerHTML = abtestRenderExperimentReportHtml(report, exp);
-  document.getElementById('abtestReportDrawer').classList.add('open');
-}
+
 function abtestCloseReportDrawer() {
   document.getElementById('abtestReportDrawer')?.classList.remove('open');
 }
@@ -32204,8 +31950,8 @@ function abtestRenderTechTargetSection(f) {
   const regionOpts = `<option value="">全部区域</option>${regions.map(r => `<option value="${campEsc(r)}"${regionFilt === r ? ' selected' : ''}>${campEsc(r)}</option>`).join('')}`;
   const offerRows = pool.length ? pool.map(o => {
     const conflict = abtestFindTechOfferConflict(o.id, excludeId);
-    const occupied = !!conflict && !picked.has(o.id);
-    const checked = mode === 'all' ? availableAll.some(x => x.id === o.id) : picked.has(o.id);
+    const occupied = !!conflict;
+    const checked = !occupied && (mode === 'all' ? availableAll.some(x => x.id === o.id) : picked.has(o.id));
     const dis = occupied ? ' disabled' : '';
     const cls = occupied ? ' is-occupied' : '';
     const camp = campaignList.find(c => c.id === o.campaignId);
@@ -32329,9 +32075,9 @@ function abtestRenderTechGroupsBoard() {
   const sum = groups.reduce((a, g) => a + (Number(g.trafficRatio) || 0), 0);
   const ctrlPct = Math.max(0, 100 - sum);
   const ctrlFrac = abtestTrafficFraction(ctrlPct);
-  const defTech = abtestGetDefaultTechMeta();
+  const defTech = abtestGetTechMeta(_abtestForm.originalOfferSnapshot?.techProfile?.techId||'tech_a');
   const maxG = abtestSceneMaxTestGroups('技术测试');
-  const warn = sum <= 0 || sum > 100;
+  const warn = sum <= 0 || sum >= 100;
 
   const controlCol = `<div class="abtest-group-col is-control">
     <div class="abtest-group-col-hd">对照组</div>
@@ -32396,7 +32142,7 @@ function abtestRenderTechGroupsBoard() {
     </div>
     <div class="abtest-traffic-bar${warn ? ' is-warn' : ''}" id="abtestTrafficBar">
       试验组流量合计：<strong>${sum}%</strong> · 对照组：<strong>${ctrlPct}%</strong>
-      ${warn ? ' · 试验组比例总和须大于 0 且不超过 100%' : ''}
+      ${warn ? ' · 试验组和对照组均须保留流量' : ''}
     </div>
   </div>`;
 }
@@ -32634,7 +32380,7 @@ function abtestBuildOfferSnapshot(offerId) {
       };
     })(),
     techProfile: (() => {
-      const t = abtestGetTechMeta('tech_a');
+      const t = abtestGetTechMeta(o.techProfileId||'tech_a');
       return { brief: t.label, techId: t.id, lines: [['说明', t.desc]] };
     })(),
     _meta: { advertiser: camp?.advertiserName || '—', app: camp?.appName || '—', region: o.region || '—', placement: o.placementType || '—' },
@@ -33142,7 +32888,7 @@ function abtestBuildMockExp(base) {
 
 let abtestList = [
   abtestBuildMockExp({
-    id: 'EXP-24001', name: '落地页模板 A/B', scene: '模板测试', status: '运行中', createTime: '2026-04-28 10:20', startTime: '2026-05-10 09:00',
+    id: 'EXP-24001', name: '落地页模板 A/B', scene: '模板测试', status: '已结束', createTime: '2026-04-28 10:20', startTime: '2026-05-10 09:00',
     createUser: '张三', updateUser: '张三', updateTime: '2026-05-12 16:30',
     campaignId: 'CP-0001', originalOfferId: 'OF-0001',
     testGroups: [
@@ -33173,7 +32919,7 @@ let abtestList = [
     audiencePackageId: 10001, audienceRatio: 10,
   }),
   abtestBuildMockExp({
-    id: 'EXP-24005', name: '压缩传输链路验证', scene: '技术测试', status: '运行中', createTime: '2026-05-19 09:30', startTime: '2026-05-19 06:00',
+    id: 'EXP-24005', name: '压缩传输链路验证', scene: '技术测试', status: '草稿', createTime: '2026-05-19 09:30',
     createUser: '周九', updateUser: '周九', updateTime: '2026-05-19 14:20',
     targetAppId: 'APP_001', targetOfferIds: ['OF-0001', 'OF-0002'], offerPickMode: 'partial',
     campaignId: 'CP-0001', originalOfferId: 'OF-0001',
@@ -33191,27 +32937,154 @@ abtestList.forEach(e => {
   abtestNormalizeTechExpFields(e);
   abtestNormalizeExpMeta(e);
   if (e.status === '运行中' && !e.startTime) e.startTime = e.createTime;
-  const hasReportTarget = e.originalOfferId || (e.targetOfferIds || []).length;
-  if (hasReportTarget) e.report = abtestBuildExperimentReport(e);
+  abtestSeed(e);
 });
 
-function abtestCanWrite() {
-  return isTopAdmin() || curRoleId === 2 || curPerms.buttons.has('abtest_add') || curPerms.buttons.has('abtest_edit');
+let abtestSource='', abtestQuick=0;
+const abtestDay=86400000;
+function abtestLabel(k){
+  return L(k,({'草稿':'Draft','运行中':'Running','已暂停':'Paused','待启动':'Scheduled','数据回补中':'Attributing','已结束':'Ended','点击成功率':'Click success','拒绝率':'Reject rate','对照组':'Control','正常投放':'Regular traffic','数据不足':'Insufficient data','观察中':'Observing','存在风险':'At risk','仅效果对比':'Descriptive only','实验组胜出':'Variant wins','对照组胜出':'Control wins','未达目标':'Below target','实验受干扰':'Disrupted','已应用':'Applied','已回滚':'Rolled back'})[k]||k);
 }
-function abtestCanCreate() { return abtestCanWrite(); }
-function abtestCanOperate() { return abtestCanWrite(); }
+function abtestDefaults(scene){
+  return {share:20,metric:['技术测试','甩点击测试'].includes(scene)?'点击成功率':'CR',lift:10,guard:'拒绝率',limit:2,schedule:'',mode:scene==='UA/RT测试'?'compare':'random'};
+}
+function abtestSettings(e){
+  const settings=abtestDefaults(e.scene);
+  for(const k in settings) settings[k]=e[k]??settings[k];
+  return settings;
+}
+function abtestSeed(e){
+  Object.assign(e,abtestDefaults(e.scene));
+  if(e.id==='EXP-24003') e.mode='compare';
+  if(e.id==='EXP-24004') {
+    e.status='运行中';e.startTime=abtestNowStr(new Date(Date.now()-3*86400000));
+    e.createTime=e.updateTime=e.startTime;
+    e.originalOfferId='OF-0002';
+    e.testGroups[0].testConfig.strategyId='strategy2';
+  }
+  e.targetOfferIds=abtestIsTechScene(e.scene)?e.targetOfferIds:[e.originalOfferId];
+  e.originalOfferSnapshot=structuredClone(abtestBuildOfferSnapshot(e.originalOfferId));
+  abtestAssignSubOfferIds(e);
+  if(e.startTime){
+    e.startMs=+abtestParseDateTime(e.startTime);
+    if(e.status==='已结束') e.endMs=e.startMs+e.durationDays*86400000;
+    e.volumes=Object.fromEntries(abtestGetExpOfferIds(e).map(id=>[id,abtestDailyVolume(id)]));
+    e.baseline=abtestBaseline(e);
+  }
+}
+function abtestLocked(e){return ['运行中','已暂停'].includes(e.status)}
+function abtestOfferEntry(o){
+  if(!curPerms.menus.has('abtest')) return '';
+  const e=abtestPrimaryExpForOffer(o.id);
+  return e||abtestCanCreate()?`<br><button class="ax-link" onclick="${e?'abtestShowOfferExpDetail':'abtestOpenTypePicker'}('${campEsc(o.id)}')"><i class="fa-solid fa-flask"></i> ${e?abtestLabel(e.status):L('创建实验','New test')}</button>`:'';
+}
+function abtestSnapKey(e){return ABTEST_SCENE_CTRL_KEYS[e.scene][0]}
+function abtestControl(e){
+  const s=e.originalOfferSnapshot||{}, k=abtestSnapKey(e),v=s[k]||{};
+  return ({linkTemplate:v.templateId,linkParams:v.items,audience:v.audienceConfig,uaRt:v.offerKind,time:v.timeCurveConfig?.timeConfig,curve:v.curveType,sendStrategy:v.strategyId,subRule:v.brief,brake:v.brakeConfig,clickRedirect:v.clickRedirectConfig,techProfile:v.techId})[k];
+}
+function abtestVariant(e,c){
+  const k=abtestSnapKey(e);
+  return ({linkTemplate:c.linkTemplateId,linkParams:c.parameters,audience:c.audienceConfig,uaRt:c.offerKind,time:c.timeCurveConfig?.timeConfig,curve:c.curveType,sendStrategy:c.strategyId,subRule:c.subRuleId,brake:c.brakeConfig,clickRedirect:c.clickRedirectConfig,techProfile:c.techProfileId})[k];
+}
+function abtestCanonical(v){
+  if(Array.isArray(v)) return v.map(abtestCanonical);
+  if(v&&typeof v==='object')return Object.fromEntries(Object.keys(v).sort().filter(k=>k!=='expanded').map(k=>[k,abtestCanonical(v[k])]));
+  return v;
+}
+function abtestKey(v){return JSON.stringify(abtestCanonical(v))}
+function abtestBaseline(e){
+  return abtestKey(abtestGetExpOfferIds(e).map(id=>{
+    const o=abtestGetOffer(id);
+    if(!o)return null;
+    return [o.campaignId,o.region,o.placementType,o.offerKind,o.audienceConfig,o.timeCurveConfig,o.deliveryStrategy,o.sendStrategy,o.clickRedirectConfig,o.brakeConfig,o.linkParamSelections,o.abTemplate,o.techProfileId,abtestResolveOfferPrimaryLink(o).url];
+  }));
+}
+function abtestFieldChanged(row,next){
+  const e=abtestPrimaryExpForOffer(row.id);
+  const value=o=>({linkTemplate:o.placementType,linkParams:o.linkParamSelections,audience:o.audienceConfig,uaRt:o.offerKind,time:o.timeCurveConfig?.timeConfig,curve:o.timeCurveConfig?.curveConfig,sendStrategy:o.sendStrategy,subRule:o.deliveryStrategy?.subRuleId,brake:o.brakeConfig,clickRedirect:o.clickRedirectConfig})[abtestSnapKey(e)];
+  return abtestKey(value(row))!==abtestKey(value(next));
+}
+function abtestIssue(e){
+  for(const id of abtestGetExpOfferIds(e)){
+    const o=abtestGetOffer(id),c=offerGetCampaignById(o?.campaignId);
+    if(!o||!c)return id+L(' 已失效',' unavailable');
+    if(offerNormalizeStatusValue(o.status)!=='启用'||campNormalizeStatusValue(c.status)!=='正常')return id+L(' 或 Campaign 未启用',' or Campaign inactive');
+  }
+  if(e.baseline&&e.baseline!==abtestBaseline(e))return L('投放配置已变化','Configuration changed');
+  return '';
+}
+function abtestDiff(e){
+  const snap=e.originalOfferSnapshot||{};
+  return `<div class="ax-note">${campEsc(e.scene)} · ${e.share}% ${L('参与实验','enrolled')} · ${abtestLabel(e.metric)} ↑ ${e.lift}% · ${abtestLabel(e.guard)} ${L('恶化上限','limit')} ${e.limit} pp · ${e.mode==='compare'?L('仅效果对比','Descriptive only'):L('按设备稳定分组','Stable device split')}</div>
+    <div class="ax-grid"><div class="ax-cell"><strong>${L('对照组','Control')} · ${100-abtestTrafficSum(e.testGroups)}%</strong><p>${campEsc(snap[abtestSnapKey(e)]?.brief||'—')}</p></div>${e.testGroups.map(g=>`<div class="ax-cell"><strong>${campEsc(g.groupName)} · ${g.trafficRatio}%</strong>${abtestFormatTestConfigPreview(e.scene,g.testConfig,snap)}</div>`).join('')}</div>`;
+}
+function abtestLog(e,msg){
+  abtestTouchExpMeta(e,false);
+  (e.log??=[]).unshift([abtestNowStr(),abtestCurrentUserName(),msg].join(' · '));
+}
+function abtestHistory(e){
+  return `<div class="ax-note">${[e.schedule?L('计划启动 ','Scheduled ')+e.schedule:'',e.endMs?L('停止分流 ','Traffic stopped ')+abtestNowStr(new Date(e.endMs)):'',...(e.log||[])].filter(Boolean).map(campEsc).join('<br>')}</div>`;
+}
+function abtestDeadline(e){return e.startMs+e.durationDays*abtestDay}
+function abtestPause(e,msg){
+  e.status='已暂停';e.reason=msg;e.pausedMs=Date.now();
+  abtestLog(e,msg);
+}
+function abtestFinish(e,ms){
+  e.endMs=ms;e.status='数据回补中';e.reason='';
+  abtestLog(e,L('已停止分流，模拟回补 1 分钟','Traffic stopped · 1 min simulated attribution'));
+}
+function abtestTick(){
+  let changed=false;
+  for(const e of abtestList){
+    const prev=e.status;
+    if(e.status==='待启动'&&Date.now()>=Date.parse(e.schedule))abtestLaunch(e);
+    if(abtestLocked(e)){
+      const issue=abtestIssue(e);
+      if(issue && abtestGetExpOfferIds(e).some(id=>{
+        const o=abtestGetOffer(id),camp=offerGetCampaignById(o?.campaignId);
+        return !o||!camp||offerNormalizeStatusValue(o.status)==='停用'||campNormalizeStatusValue(camp.status)==='停止';
+      })){
+        e.disrupted=true;
+        abtestLog(e,issue);
+        abtestFinish(e,Math.min(Date.now(),abtestDeadline(e)));
+      }else if(issue && e.status==='运行中')abtestPause(e,issue);
+      if(issue&&e.baseline!==abtestBaseline(e)) e.disrupted=true;
+      if(abtestLocked(e)&&abtestDeadline(e)<=Date.now())abtestFinish(e,abtestDeadline(e));
+    }
+    if(e.status==='数据回补中'&&Date.now()>=e.endMs+60000){
+      e.status='已结束';abtestLog(e,L('回补完成','Attribution complete'));
+    }
+    changed ||= prev!==e.status;
+  }
+  if(changed){
+    if (_abtestForm && (_abtestForm.step || 1) === 1) abtestRenderForm();
+    abtestRefresh();
+  }
+}
+function abtestRefresh(){
+  renderAbtestTable();
+  if(document.getElementById('offerPage')?.offsetWidth) renderOfferTable();
+  const d=document.getElementById('abtestReportDrawer');
+  if(d.classList.contains('open')&&d.dataset.exp)abtestViewReport(d.dataset.exp);
+}
+setInterval(abtestTick,5000);
+
+
+function abtestCanCreate() { return isTopAdmin() || curPerms.buttons.has('abtest_add'); }
+function abtestCanOperate() { return isTopAdmin() || curPerms.buttons.has('abtest_edit'); }
 
 function abtestStatusHtml(status) {
-  const map = { '草稿': 'draft', '运行中': 'running', '已结束': 'ended' };
+  const map = { '草稿': 'draft', '运行中': 'running', '已结束': 'ended', '已暂停':'debug', '待启动':'published','数据回补中':'published' };
   const cls = map[status] || 'draft';
-  return `<span class="abtest-st abtest-st--${cls}"><span class="abtest-st-dot"></span>${campEsc(status)}</span>`;
+  return `<span class="abtest-st abtest-st--${cls}"><span class="abtest-st-dot"></span>${campEsc(abtestLabel(status))}</span>`;
 }
 
 function abtestCampName(campaignId) {
   return campaignList.find(c => c.id === campaignId)?.appName || campaignId;
 }
-function abtestNowStr() {
-  const now = new Date();
+function abtestNowStr(now=new Date()) {
   const pad = n => String(n).padStart(2, '0');
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
 }
@@ -33252,75 +33125,12 @@ function abtestDurationLabel(exp) {
 function abtestRemainingDaysLabel(exp) {
   const days = Number(exp?.durationDays) || 14;
   if (exp?.status === '草稿') return '—';
-  if (exp?.status === '已结束') return '0 天';
+  if (exp?.endMs) return '0 天';
   const start = abtestParseDateTime(exp?.startTime);
   if (!start) return `${days} 天`;
   const elapsed = Math.floor((Date.now() - start.getTime()) / 86400000);
   return `${Math.max(0, days - elapsed)} 天`;
 }
-function abtestOfferStatusPill(status) {
-  const cls = status === '启用' ? 'pill-ok' : status === '停用' ? 'pill-off' : '';
-  return `<span class="pill ${cls}" style="font-size:11px;padding:1px 8px">${campEsc(status || '—')}</span>`;
-}
-function abtestListCampaignCell(exp) {
-  if (abtestIsTechScene(exp.scene)) {
-    const app = abtestCollectAppOptions().find(a => a.id === exp.targetAppId);
-    return `<div style="font-size:12px">${campEsc(app?.name || exp.targetAppId || '—')}</div><div style="font-size:11px;color:#86909c">App</div>`;
-  }
-  const c = campaignList.find(x => x.id === exp.campaignId);
-  return `<div class="mono" style="font-size:12px">${campEsc(exp.campaignId || '—')}</div><div style="font-size:11px;color:#86909c">${campEsc(c?.appName || '—')}</div>`;
-}
-function abtestListOfferCell(exp) {
-  const ids = abtestGetExpOfferIds(exp);
-  if (!ids.length) return '<span style="color:#86909c">—</span>';
-  const preview = ids.length <= 2 ? ids.join('、') : `${ids.slice(0, 2).join('、')}…`;
-  return `<div class="mono" style="font-size:12px;line-height:1.4">${campEsc(preview)}</div>`;
-}
-function abtestListOfferCount(exp) {
-  return abtestGetExpOfferIds(exp).length;
-}
-function abtestListOfferStatusCell(exp) {
-  const ids = abtestGetExpOfferIds(exp);
-  if (!ids.length) return '—';
-  const statuses = ids.map(id => abtestGetOffer(id)?.status || '—');
-  const uniq = [...new Set(statuses)];
-  if (uniq.length === 1) return abtestOfferStatusPill(uniq[0]);
-  const on = statuses.filter(s => s === '启用').length;
-  const off = statuses.length - on;
-  return `<span style="font-size:11px;color:#4e5969">启用 ${on}${off ? ` · 停用 ${off}` : ''}</span>`;
-}
-function abtestReportBaseMeta(exp, report) {
-  const ids = abtestGetExpOfferIds(exp);
-  const items = [
-    ['实验 ID', exp?.id],
-    ['实验名称', exp?.name],
-    ['场景', exp?.scene],
-    ['运行状态', exp?.status],
-    ['计划时长', abtestDurationLabel(exp)],
-    ['剩余时长', abtestRemainingDaysLabel(exp)],
-    ['启动时间', exp?.startTime || '—'],
-    ['创建时间', exp?.createTime || '—'],
-    ['创建人', exp?.createUser || '—'],
-    ['更新人', exp?.updateUser || '—'],
-    ['更新时间', exp?.updateTime || '—'],
-    ['测试 Offer', `${ids.length} 个`],
-  ];
-  if (abtestIsTechScene(exp?.scene)) {
-    const app = abtestCollectAppOptions().find(a => a.id === exp.targetAppId);
-    items.push(['App', app?.name || exp.targetAppId || '—']);
-    const labels = (exp.testGroups || []).map(g => abtestGetTechMeta(g.testConfig?.techProfileId || g.testConfig?.techId).label).filter(l => l && l !== '—');
-    if (labels.length) items.push(['试验策略', labels.join('、')]);
-    if (exp.techTrafficPercent != null) items.push(['试验流量合计', `${exp.techTrafficPercent}%`]);
-  } else {
-    items.push(['Campaign', exp?.campaignId || '—']);
-    if (exp?.originalOfferId) items.push(['主 Offer', exp.originalOfferId]);
-  }
-  if (report?.generatedAt) items.push(['报告生成', report.generatedAt]);
-  return `<div class="abtest-report-meta">${items.map(([k, v]) =>
-    `<span><strong>${campEsc(k)}</strong> ${campEsc(String(v ?? '—'))}</span>`
-  ).join('')}</div>`;
-}
-
 function abtestExpCampaignIds(exp) {
   if (!exp) return [];
   if (abtestIsTechScene(exp.scene)) {
@@ -33330,7 +33140,7 @@ function abtestExpCampaignIds(exp) {
 }
 function abtestExpsUsingOffer(offerId, activeOnly) {
   return abtestList.filter(e => {
-    if (activeOnly && e.status !== '草稿' && e.status !== '运行中') return false;
+    if (activeOnly && !abtestLocked(e)) return false;
     return abtestExpUsesOffer(e, offerId);
   });
 }
@@ -33339,6 +33149,12 @@ function abtestPrimaryExpForOffer(offerId) {
   return list.find(e => e.status === '运行中') || list[0] || null;
 }
 function abtestFillFilterSelects() {
+  const result=document.getElementById('abtestFiltResult'),prev=result.value;
+  result.innerHTML=['','观察中','实验组胜出','对照组胜出','数据不足','存在风险','未达目标','实验受干扰','仅效果对比','已应用','已回滚'].map(k=>`<option value="${k}">${k?abtestLabel(k):L('全部结论','All results')}</option>`).join('');
+  result.value=prev;
+  const st=document.getElementById('abtestFiltStatus'), old=st.value;
+  st.innerHTML=['','草稿','待启动','运行中','已暂停','数据回补中','已结束'].map(k=>`<option value="${k}">${k?abtestLabel(k):L('全部状态','All states')}</option>`).join('');
+  st.value=old;
   const sc = document.getElementById('abtestFiltScene');
   if (sc) {
     const cur = sc.value;
@@ -33366,6 +33182,7 @@ function abtestFillFilterSelects() {
 
 function abtestReadFiltersFromDom() {
   _abtestFilters = {
+    result:document.getElementById('abtestFiltResult').value,
     kw: (document.getElementById('abtestFiltKw')?.value || '').trim().toLowerCase(),
     status: document.getElementById('abtestFiltStatus')?.value || '',
     scene: document.getElementById('abtestFiltScene')?.value || '',
@@ -33374,8 +33191,9 @@ function abtestReadFiltersFromDom() {
   };
 }
 
-function abtestResetFilters() {
-  ['abtestFiltKw', 'abtestFiltStatus', 'abtestFiltScene', 'abtestFiltOffer', 'abtestFiltCampaign'].forEach(id => {
+function abtestResetFilters(quick=0) {
+  abtestQuick=quick;
+  ['abtestFiltKw','abtestFiltResult', 'abtestFiltStatus', 'abtestFiltScene', 'abtestFiltOffer', 'abtestFiltCampaign'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.value = '';
   });
@@ -33397,7 +33215,9 @@ function abtestFilteredRows() {
     if (f.scene && r.scene !== f.scene) return false;
     if (f.offer && !abtestExpUsesOffer(r, f.offer)) return false;
     if (f.campaign && !abtestExpCampaignIds(r).includes(f.campaign)) return false;
-    if (f.kw && !String(r.name || '').toLowerCase().includes(f.kw)) return false;
+    if (f.result && f.result!==(r.applied?'已应用':r.rolled?'已回滚':abtestResult(r).state)) return false;
+    if (!abtestMatch(r,abtestQuick)) return false;
+    if (f.kw && ![r.name,r.id,r.createUser].join(' ').toLowerCase().includes(f.kw)) return false;
     return true;
   });
 }
@@ -33423,13 +33243,11 @@ function abtestApplyEvenTraffic() {
   const pcts = abtestEvenTrafficPercents(1 + groups.length);
   groups.forEach((g, i) => { g.trafficRatio = pcts[i + 1]; });
 }
-function abtestValidateTraffic(groups, requireFull) {
-  const sum = abtestTrafficSum(groups);
-  if (sum <= 0 || sum > 100) return '测试组流量比例须大于 0 且不超过 100%';
-  if (requireFull && sum + (100 - sum) !== 100) return '流量分配须合计 100%';
+function abtestValidateTraffic(groups) {
+  if(groups.some(g=>!Number.isInteger(g.trafficRatio)||g.trafficRatio<=0)||abtestTrafficSum(groups)>=100)
+    return L('每组至少分配 1% 的整数流量，需保留对照组','Allocate at least 1% to every group including control');
   return '';
 }
-
 function renderAbtestTable() {
   const tbody = document.getElementById('abtestTbody');
   if (!tbody) return;
@@ -33440,44 +33258,36 @@ function renderAbtestTable() {
   if (_abtestPage > pages) _abtestPage = pages;
   const start = (_abtestPage - 1) * ABTEST_PAGE_SIZE;
   const pageRows = rows.slice(start, start + ABTEST_PAGE_SIZE);
-  const canOp = abtestCanOperate();
-  const colSpan = 16;
-  if (!pageRows.length) {
-    tbody.innerHTML = `<tr><td colspan="${colSpan}" style="text-align:center;color:#86909c;padding:32px">暂无数据</td></tr>`;
-  } else {
-    tbody.innerHTML = pageRows.map(r => {
-      const acts = [];
-      if (canOp && r.status === '草稿') {
-        acts.push(`<button type="button" class="row-act" onclick="abtestEdit('${campEsc(r.id)}')"><i class="fa-regular fa-pen-to-square"></i> 编辑</button>`);
-        acts.push(`<button type="button" class="row-act" onclick="abtestStart('${campEsc(r.id)}')"><i class="fa-solid fa-play"></i> 启动</button>`);
+  const cards=[L('全部实验','All'),L('运行中','Running'),L('异常实验','Issues'),L('24h 内结束','Ending in 24h'),L('待应用','Ready to apply')];
+  document.getElementById('axSummary').innerHTML=cards.map((label,i)=>`<button class="ax-card ${abtestQuick===i?'selected':''}" onclick="abtestResetFilters(${i})">${label}<b>${abtestList.filter(e=>abtestMatch(e,i)).length}</b></button>`).join('');
+  tbody.closest('table').querySelector('thead tr').innerHTML=[L('实验名称 / ID','Experiment / ID'),'Offer',L('场景','Scene'),L('运行状态','Status'),L('进度','Progress'),L('实验流量','Share'),L('主指标','Metric'),L('相对变化 · 模拟','Lift · demo'),L('操作','Actions')].map((k,i)=>`<th class="${i===8?'act-col':''}">${k}</th>`).join('');
+  tbody.innerHTML=pageRows.map(e=>{
+    const a=[], id=e.id, r=abtestResult(e);
+    const btn=(label,action)=>`<button class="ax-link" onclick="${action}">${label}</button>`;
+    const op=(label,key)=>a.push(btn(label,`abtestAct('${id}','${key}')`));
+    if(e.startTime)a.push(btn(L('报告','Report'),`abtestViewReport('${id}')`));
+    if(abtestCanOperate()){
+      if(e.status==='草稿'){
+        a.push(btn(L('编辑','Edit'),`abtestEdit('${id}')`),btn(L('启动','Start'),`abtestOpenForm('${id}');abtestStep(4)`));
+        op(L('删除','Delete'),'del');
       }
-      if (canOp && r.status === '运行中') {
-        acts.push(`<button type="button" class="row-act" onclick="abtestStop('${campEsc(r.id)}')"><i class="fa-solid fa-stop"></i> 停止</button>`);
-      }
-      acts.push(`<button type="button" class="row-act" onclick="abtestViewReport('${campEsc(r.id)}')"><i class="fa-solid fa-chart-column"></i> 实验报告</button>`);
-      const offerCnt = abtestListOfferCount(r);
-      return `<tr>
-        <td class="mono">${campEsc(r.id)}</td>
-        <td class="abtest-td-wrap">${abtestListCampaignCell(r)}</td>
-        <td class="abtest-td-wrap">${abtestListOfferCell(r)}</td>
-        <td style="text-align:center">${offerCnt || '—'}</td>
-        <td>${abtestListOfferStatusCell(r)}</td>
-        <td class="abtest-td-wrap">${campEsc(r.name)}</td>
-        <td style="font-size:12px">${campEsc(r.scene)}</td>
-        <td>${campEsc(abtestDurationLabel(r))}</td>
-        <td>${abtestStatusHtml(r.status)}</td>
-        <td>${campEsc(abtestRemainingDaysLabel(r))}</td>
-        <td style="font-size:12px;color:#4e5969">${campEsc(r.startTime || '—')}</td>
-        <td style="font-size:12px;color:#4e5969">${campEsc(r.createTime || '—')}</td>
-        <td style="font-size:12px">${campEsc(r.createUser || '—')}</td>
-        <td style="font-size:12px">${campEsc(r.updateUser || '—')}</td>
-        <td style="font-size:12px;color:#4e5969">${campEsc(r.updateTime || '—')}</td>
-        <td class="act-col"><div style="display:flex;flex-wrap:wrap;gap:4px">${acts.join('')}</div></td>
-      </tr>`;
-    }).join('');
-  }
-  const pi = document.getElementById('abtestPagInfo');
-  if (pi) pi.textContent = `共 ${total} 条`;
+      if(e.status==='待启动')op(L('取消定时','Unschedule'),'cancel');
+      if(e.status==='运行中')op(L('暂停','Pause'),'pause');
+      if(e.status==='已暂停')op(L('恢复','Resume'),'resume');
+      if(abtestLocked(e))op(L('结束','End'),'stop');
+      if(abtestCanCreate()&&(isTopAdmin()||curPerms.buttons.has('abtest_copy')))op(L('复制','Copy'),'copy');
+    }
+    const days=e.startMs?Math.min(e.durationDays,Math.ceil(((e.endMs||Date.now())-e.startMs)/abtestDay)):0;
+    const ids=abtestGetExpOfferIds(e);
+    return `<tr><td><button class="ax-link ax-name" onclick="abtestShowExpDetail('${id}')">${campEsc(e.name)}</button><small>${id} · ${campEsc(e.createUser)}</small></td>
+    <td title="${campEsc(ids.join(', '))}">${ids.length>1?ids.length+' Offers':ids[0]||'—'}</td><td>${campEsc(e.scene)}</td>
+    <td>${abtestStatusHtml(e.status)}<small class="ax-name">${campEsc(e.reason||e.schedule||'')}</small></td>
+    <td>${days} / ${e.durationDays} ${L('天','d')}<small><progress value="${days}" max="${e.durationDays}"></progress></small></td><td>${e.share}%</td>
+    <td>${abtestLabel(e.metric)}</td><td>${abtestDelta(r.delta)}<small>${abtestLabel(e.applied?'已应用':e.rolled?'已回滚':r.state)}</small></td>
+    <td class="act-col">${a.join(' ')}</td></tr>`;
+  }).join('')||`<tr><td colspan="9" style="padding:36px;text-align:center">${L('暂无匹配的实验','No matching tests')}</td></tr>`;
+  document.getElementById('abtestPagInfo').textContent=L('共 '+total+' 条',total+' tests');
+
   renderPagBtns('abtestPagBtns', _abtestPage, pages, p => { _abtestPage = p; renderAbtestTable(); });
 }
 
@@ -33502,6 +33312,7 @@ function abtestBindCreateButton() {
 }
 
 function initAbtestPage() {
+  abtestTick();
   abtestFillFilterSelects();
   abtestUpdateActionButtons();
   abtestBindCreateButton();
@@ -33521,13 +33332,6 @@ function abtestRenderExpDetailHtml(exp) {
     const c = campaignList.find(x => x.id === cid);
     return c ? `${cid} · ${c.appName || ''}` : cid;
   }).join('；') || '—';
-  const groupRows = (exp.testGroups || []).map((g, i) => {
-    if (abtestIsTechScene(exp.scene)) {
-      const tech = abtestGetTechMeta(g.testConfig?.techProfileId || g.testConfig?.techId);
-      return `${g.groupName || `试验组${i + 1}`} · ${g.trafficRatio}% · ${tech.label}`;
-    }
-    return `${g.groupName || `试验组${i + 1}`} · ${g.trafficRatio}%`;
-  }).join('<br>');
   const rows = [
     ['实验 ID', exp.id],
     ['实验名称', exp.name],
@@ -33538,7 +33342,6 @@ function abtestRenderExpDetailHtml(exp) {
     ['启动时间', exp.startTime || '—'],
     ['Campaign', campNote],
     ['测试 Offer', ids.length ? ids.join('、') : '—'],
-    ['试验组', groupRows || '—'],
     ['创建人', exp.createUser || '—'],
     ['创建时间', exp.createTime || '—'],
     ['更新人', exp.updateUser || '—'],
@@ -33550,8 +33353,8 @@ function abtestRenderExpDetailHtml(exp) {
     if (exp.techTrafficPercent != null) rows.push(['试验流量合计', `${exp.techTrafficPercent}%`]);
   }
   if (exp.description) rows.push(['描述', exp.description]);
-  return `<dl class="abtest-exp-detail-dl">${rows.map(([k, v]) =>
-    `<dt>${campEsc(k)}</dt><dd>${typeof v === 'string' && v.includes('<br>') ? v : campEsc(String(v ?? '—'))}</dd>`
+  return abtestDiff(exp)+abtestHistory(exp)+`<dl class="abtest-exp-detail-dl">${rows.map(([k, v]) =>
+    `<dt>${campEsc(k)}</dt><dd>${campEsc(String(v ?? '—'))}</dd>`
   ).join('')}</dl>`;
 }
 function abtestShowExpDetail(expId) {
@@ -33559,7 +33362,7 @@ function abtestShowExpDetail(expId) {
   if (!exp) { showToast('实验不存在'); return; }
   document.getElementById('moAbtestDetailTitle').textContent = `实验详情 · ${exp.name || exp.id}`;
   document.getElementById('moAbtestDetailBody').innerHTML = abtestRenderExpDetailHtml(exp);
-  const hasReport = exp.originalOfferId || (exp.targetOfferIds || []).length;
+  const hasReport = !!exp.startTime;
   document.getElementById('moAbtestDetailFt').innerHTML = `${hasReport
     ? `<button type="button" class="mo-btn mo-btn-primary" onclick="closeMo('moAbtestDetail');abtestViewReport('${campEsc(exp.id)}')">实验报告</button>`
     : ''}<button type="button" class="mo-btn mo-btn-cancel" onclick="closeMo('moAbtestDetail')">关闭</button>`;
@@ -33581,43 +33384,109 @@ function abtestConfirm(title, msg, okText, onOk) {
   openMo('moConfirm');
 }
 
-function abtestStart(id) {
-  if (!abtestCanOperate()) { showToast('无权限'); return; }
-  const exp = abtestList.find(e => e.id === id);
-  if (!exp || exp.status !== '草稿') return;
-  const offerIds = abtestIsTechScene(exp.scene)
-    ? (exp.targetOfferIds || (exp.originalOfferId ? [exp.originalOfferId] : []))
-    : (exp.originalOfferId ? [exp.originalOfferId] : []);
-  for (const oid of offerIds) {
-    const conflict = abtestFindOfferConflict(oid, exp.id);
-    if (conflict) {
-      showToast(`${abtestOfferConflictMsg(oid, conflict)}，无法启动`);
-      return;
-    }
+function abtestPatch(e,o,c){
+  const k=abtestSnapKey(e),v=structuredClone(abtestVariant(e,c));
+  if(k==='time')return {timeCurveConfig:{...o.timeCurveConfig,timeConfig:v}};
+  if(k==='curve')return {timeCurveConfig:{...o.timeCurveConfig,curveConfig:{...o.timeCurveConfig?.curveConfig,curveType:v}}};
+  if(k==='subRule')return {deliveryStrategy:{...o.deliveryStrategy,subRuleId:v.toLowerCase().replace(' ','_'),subRuleName:v}};
+  if(k==='linkParams'){
+    const sel=offerResolveLinkParamSelectionsForOffer(o),role=abtestOfferLinkRole(o);
+    sel[role]={...sel[role],...Object.fromEntries(v.map(p=>[p.key,p.value]))};
+    return {linkParamSelections:sel,linkParamSelectionsByPlacement:{...o.linkParamSelectionsByPlacement,[o.placementType]:sel}};
   }
-  const trafficErr = abtestValidateTraffic(exp.testGroups, false);
-  if (trafficErr) { showToast(trafficErr); return; }
-  abtestConfirm('启动实验', `确认启动实验「${exp.name}」？测试组与对照组流量合计 100%，启动后将进入运行中状态。`, '确认启动', () => {
-    exp.status = '运行中';
-    exp.startTime = abtestNowStr();
-    abtestTouchExpMeta(exp, false);
-    abtestAssignSubOfferIds(exp);
-    exp.report = abtestBuildExperimentReport(exp);
-    renderAbtestTable();
-    showToast('实验已启动，可查看报告');
+  return {linkTemplate:{abTemplate:v},audience:{audienceConfig:v},uaRt:{offerKind:v},brake:{brakeConfig:v},clickRedirect:{clickRedirectConfig:v},sendStrategy:{sendStrategy:{strategyId:v}},techProfile:{techProfileId:v}}[k];
+}
+function abtestApply(id){
+  const e=abtestList.find(x=>x.id===id),r=abtestResult(e);
+  if(r.state!=='实验组胜出'||e.rolled||!abtestCanOperate())return;
+  const g=e.testGroups[r.index-1],undo=!!e.applied;
+  const offers=abtestGetExpOfferIds(e).map(abtestGetOffer);
+  const blocked=()=>offers.some(o=>!o||!_offerCanEditRow(o)||abtestPrimaryExpForOffer(o.id))||abtestBaseline(e)!==(undo?e.appliedKey:e.baseline);
+  if(blocked())return showToast(L('配置变化、实验占用或无编辑权限，无法操作','Changed configuration, active experiment or missing permission'));
+  const label=undo?L('回滚方案','Roll back'):L('应用优胜方案','Apply winner');
+  const snap=e.originalOfferSnapshot[abtestSnapKey(e)];
+  const preview=document.createElement('div');
+  preview.innerHTML=abtestFormatTestConfigPreview(e.scene,g.testConfig,e.originalOfferSnapshot);
+  const diff=[snap.brief,preview.innerText||preview.textContent];
+  abtestConfirm(label,[e.name,offers.map(o=>o.id).join(', '),e.scene+' · '+(undo?diff.reverse():diff).join(' → '),L('仅更新本次测试字段，刷新页面后模拟数据重置。','Only tested fields change. Reload resets demo data.')].join('\n'),label,()=>{
+    if(blocked())return showToast(L('配置冲突','Conflict'));
+    const patches=offers.map((o,i)=>undo?e.before[i]:abtestPatch(e,o,g.testConfig));
+    if(!undo)e.before=offers.map((o,i)=>structuredClone(Object.fromEntries(Object.keys(patches[i]).map(k=>[k,o[k]]))));
+    offers.forEach((o,i)=>Object.assign(o,patches[i],{updatedAt:abtestNowStr(),updatedBy:CUR_USER_ID}));
+    e.applied=!undo;e.rolled=undo;e.appliedKey=abtestBaseline(e);
+    abtestLog(e,label+' · '+g.groupName);abtestRefresh();showToast(label+' ✓');
   });
 }
 
-function abtestStop(id) {
-  if (!abtestCanOperate()) { showToast('无权限'); return; }
-  const exp = abtestList.find(e => e.id === id);
-  if (!exp || exp.status !== '运行中') return;
-  abtestConfirm('停止实验', `确认停止实验「${exp.name}」？停止后状态将变为已结束。`, '确认停止', () => {
-    exp.status = '已结束';
-    abtestTouchExpMeta(exp, false);
-    exp.report = abtestBuildExperimentReport(exp);
-    renderAbtestTable();
-    showToast('实验已停止，报告已更新');
+function abtestCheck(e,groupsOnly=false){
+  const err=abtestValidate(e)||abtestIssue(e);
+  if(!err&&!groupsOnly&&e.status!=='待启动'){
+    const start=e.schedule?Date.parse(e.schedule):Date.now();
+    const overlap=abtestList.find(other=>other.status==='待启动' && other.id!==e.editingId &&
+      abtestGetExpOfferIds(e).some(id=>abtestExpUsesOffer(other,id)) &&
+      start<Date.parse(other.schedule)+other.durationDays*abtestDay && start+e.durationDays*abtestDay>Date.parse(other.schedule));
+    if(overlap)return L('定时实验冲突 ','Schedule conflict ')+overlap.id;
+  }
+  if(err)return err;
+  if(!groupsOnly&&(!Number.isInteger(e.durationDays)||e.durationDays<1||e.durationDays>365||!(e.share>=1&&e.share<=100&&e.lift>0&&e.limit!=null&&e.limit>=0&&e.limit<=100)||e.guard===e.metric))return L('请检查时长、比例和目标，主指标与保护指标不能相同','Check duration, share and distinct metrics');
+  const names=new Set(['对照组','Control']),values=new Set([abtestKey(abtestControl(e))]);
+  for(const g of e.testGroups){
+    const v=abtestVariant(e,g.testConfig);
+    if(v==null||names.has(g.groupName.trim()))return L('请检查组名及配置，组名不能重复','Check configuration and unique group names');
+    names.add(g.groupName.trim());
+    let key=abtestKey(v);
+    if(e.scene==='参数测试'){
+      if(new Set(v.map(p=>p.key)).size!==v.length)return L('参数名重复','Duplicate key');
+      const params=Object.fromEntries((abtestControl(e)||[]).map(p=>[p.key,p.value]));
+      values.add(abtestKey(params));key=abtestKey({...params,...Object.fromEntries(v.map(p=>[p.key,p.value]))});
+    }
+    if(e.scene==='人群测试'){
+      const o=abtestGetOffer(e.originalOfferId);
+      const msg=offerValidateAudienceConfig(v,offerGetCampaignById(o.campaignId),o.offerKind,o);
+      if(msg)return msg;
+    }
+    if(e.scene==='时间测试'&&(!v.startDate||!v.endDate||v.startDate>v.endDate||!Object.values(v.schedule||{}).some(a=>a.length)))return L('请选择有效的日期和时段','Choose valid dates and hours');
+    if(e.scene==='甩点击测试'){
+      const msg=offerValidateClickRedirectConfig(v);if(msg)return msg;
+    }
+    if(e.scene==='模板测试'&&(!e.originalOfferSnapshot.linkTemplate.fullUrl||/[?#\s]/.test(v)))return L('请检查原链接和模板路径','Check URL and template path');
+    if(values.has(key))return g.groupName+L(' 与对照组或其他组配置相同',' matches another group');
+    values.add(key);
+  }
+  return '';
+}
+function abtestLaunch(e){
+  const err=abtestCheck(e);
+  if(err){e.status='草稿';e.reason=err;abtestLog(e,err);showToast(err);return}
+  e.originalOfferSnapshot=structuredClone(abtestBuildOfferSnapshot(e.originalOfferId));
+  e.schedule='';e.status='运行中';e.startMs=Date.now();e.startTime=abtestNowStr();e.reason='';
+  e.baseline=abtestBaseline(e);
+  e.volumes=Object.fromEntries(abtestGetExpOfferIds(e).map(id=>[id,abtestDailyVolume(id)]));
+  abtestLog(e,L('启动实验，锁定分流','Started with fixed allocation'));
+}
+function abtestAct(id,op){
+  const e=abtestList.find(x=>x.id===id);
+  if(!e||!abtestCanOperate())return;
+  if(op==='copy'){
+    _abtestForm={...abtestDefaultFormState(e),...abtestSettings(e),editingId:null,schedule:'',name:e.name+L(' 副本',' copy')};
+    _abtestForm.testGroups.forEach(g=>delete g.groupId);
+    document.getElementById('abtestFormDrawerTitle').textContent=abtestFormTitle();
+    abtestRenderForm();document.getElementById('abtestFormDrawer').classList.add('open');return;
+  }
+  const prev=e.status;
+  const label={pause:L('暂停','Pause'),resume:L('恢复','Resume'),stop:L('结束','End'),cancel:L('取消定时','Cancel schedule'),del:L('删除','Delete')}[op];
+  abtestConfirm(label,e.name+' · '+(op==='stop'?L('停止分流并进入 1 分钟模拟回补','Stop traffic and simulate attribution for one minute'):label),label,()=>{
+    if(prev!==e.status)return;
+    if(op==='pause')abtestPause(e,L('手动暂停','Manually paused'));
+    if(op==='resume'){
+      const err=abtestIssue(e);
+      if(err)return showToast(err);
+      (e.breaks??=[]).push([e.pausedMs,Date.now()]);e.pausedMs=null;e.status='运行中';e.reason='';abtestLog(e,label);
+    }
+    if(op==='stop')abtestFinish(e,Date.now());
+    if(op==='cancel'){e.status='草稿';delete e.baseline;e.schedule='';abtestLog(e,label)}
+    if(op==='del')abtestList.splice(abtestList.indexOf(e),1);
+    abtestRefresh();
   });
 }
 
@@ -33693,13 +33562,14 @@ function abtestFormTitle() {
   return scene ? `创建实验 - ${scene}` : '创建实验';
 }
 
-function abtestOpenTypePicker() {
+function abtestOpenTypePicker(oid="") {
   if (!abtestCanCreate()) { showToast('无权限创建实验'); return; }
   abtestCloseForm();
+  abtestSource=oid;
   const body = document.getElementById('moAbtestTypePickBody');
   if (!body) { showToast('场景选择弹窗未就绪'); return; }
   try {
-    body.innerHTML = `<div class="abtest-type-grid">${ABTEST_TYPE_CARDS.map((c, idx) => `
+    body.innerHTML = [[L('链接实验','Links'),[0,1]],[L('人群实验','Audience'),[2,3]],[L('投放策略实验','Delivery'),[4,5,6,8,9,10]],[L('技术实验','Technical'),[7]]].map(([label,ids])=>`<h3 class="ax-title">${label}</h3><div class="abtest-type-grid">${ids.map(idx=>{const c=ABTEST_TYPE_CARDS[idx];return `
       <div class="abtest-type-card">
         <div class="abtest-type-card-hd">
           <span class="abtest-type-card-ic"><i class="fa-solid ${c.icon}"></i></span>
@@ -33707,8 +33577,8 @@ function abtestOpenTypePicker() {
         </div>
         <p class="abtest-type-card-desc">${campEsc(c.desc)}</p>
         <p class="abtest-type-card-feat">${campEsc(c.feat)}</p>
-        <button type="button" class="cm-btn cm-btn-primary cm-btn-sm abtest-scene-pick-btn" data-scene-idx="${idx}">选择</button>
-      </div>`).join('')}</div>`;
+        <button type="button" class="cm-btn cm-btn-primary cm-btn-sm abtest-scene-pick-btn" aria-label="${campEsc(c.title)}" data-scene-idx="${idx}" ${idx===0 && abtestSource && abtestGetOffer(abtestSource)?.placementType==='CTA'?'disabled':''}>${idx===0?L('选择 · VTA / CTV','Select · VTA / CTV'):L('选择','Select')}</button>
+      </div>`}).join('')}</div>`).join('');
     body.querySelectorAll('.abtest-scene-pick-btn').forEach(btn => {
       const idx = Number(btn.dataset.sceneIdx);
       const card = ABTEST_TYPE_CARDS[idx];
@@ -33730,10 +33600,17 @@ function abtestPickType(scene) {
   if (!abtestCanCreate()) { showToast('无权限创建实验'); return; }
   _abtestForm = abtestDefaultFormState(null);
   _abtestForm.scene = scene;
+  Object.assign(_abtestForm, abtestDefaults(scene));
+  if(abtestSource){
+    _abtestForm.originalOfferId=abtestSource;
+    _abtestForm.originalOfferSnapshot=abtestBuildOfferSnapshot(abtestSource);
+    _abtestForm.campaignId=abtestGetOffer(abtestSource).campaignId;
+    _abtestForm.name=abtestSource+' · '+scene;
+  }
   if (abtestIsTechScene(scene)) {
     _abtestForm.offerPickMode = 'offer';
     _abtestForm.targetAppId = '';
-    _abtestForm.targetOfferIds = [];
+    _abtestForm.targetOfferIds = abtestSource?[abtestSource]:[];
     _abtestForm.techCampaignFilter = '';
     _abtestForm.testGroups = [abtestMakeGroup('试验组', 20, scene)];
   } else {
@@ -33750,7 +33627,7 @@ function abtestOpenForm(editingId) {
   const exp = abtestList.find(e => e.id === editingId);
   if (!exp) return;
   if (exp.status !== '草稿') { showToast('仅草稿状态可编辑'); return; }
-  _abtestForm = abtestDefaultFormState(exp);
+  _abtestForm = {...abtestDefaultFormState(exp),...abtestSettings(exp)};
   if (!_abtestForm.testGroups.length && _abtestForm.scene) {
     _abtestForm.testGroups = [abtestMakeGroup('组A', 50, _abtestForm.scene)];
   }
@@ -33763,6 +33640,7 @@ function abtestOpenForm(editingId) {
 function abtestCloseForm() {
   document.getElementById('abtestFormDrawer')?.classList.remove('open');
   _abtestForm = null;
+  abtestSource="";
 }
 
 function abtestParseTimeSlot(slot) {
@@ -33915,7 +33793,7 @@ function abtestRenderGroupsBoard() {
     const del = groups.length > 1
       ? `<button type="button" class="cm-btn cm-btn-ghost cm-btn-sm abtest-col-del" onclick="abtestRemoveTestGroup(${idx})" title="删除"><i class="fa-solid fa-trash"></i></button>`
       : '';
-    const groupOfferId = g.subOfferId || abtestBuildGroupOfferId(_abtestForm.originalOfferId, idx, g.groupName);
+    const groupOfferId = g.subOfferId || g.groupId;
     return `
     <div class="abtest-group-col" data-idx="${idx}">
       <div class="abtest-group-col-hd"><span>试验组${idx + 1}</span>${del}</div>
@@ -33942,7 +33820,7 @@ function abtestRenderGroupsBoard() {
       </div>`
     : '';
 
-  const warn = sum > 100 || sum <= 0;
+  const warn = sum >= 100 || sum <= 0;
   const mode = _abtestForm.trafficMode;
 
   const boardCls = scene === '参数测试' ? ' abtest-groups-board--param' : '';
@@ -33973,7 +33851,7 @@ function abtestRenderGroupsBoard() {
         ${mode === 'avg'
           ? `平均分配（含对照组共 ${1 + groups.length} 组）：对照组 <strong>${ctrlPct}%</strong> · 试验组合计 <strong>${sum}%</strong>`
           : `试验组流量合计：<strong>${sum}%</strong> · 对照组：<strong>${ctrlPct}%</strong>`}
-        ${warn ? ' · 试验组比例总和须大于 0 且不超过 100%' : ''}
+        ${warn ? ' · 试验组和对照组均须保留流量' : ''}
       </div>
     </div>`;
 }
@@ -34006,18 +33884,26 @@ function abtestRenderOfferSummary() {
 function abtestRenderForm() {
   if (!_abtestForm) return;
   const f = _abtestForm;
+  // Drafts and copies may refer to Offers that have since entered another experiment.
+  const ids = abtestIsTechScene(f.scene) ? f.targetOfferIds : [f.originalOfferId].filter(Boolean);
+  const occupiedIds = ids.filter(id => abtestOfferIsOccupied(id, f.editingId));
+  if (occupiedIds.length) {
+    f.targetOfferIds = ids.filter(id => !occupiedIds.includes(id));
+    f.originalOfferId = f.targetOfferIds[0] || '';
+    f.originalOfferSnapshot = f.originalOfferId ? abtestBuildOfferSnapshot(f.originalOfferId) : {};
+    f.step = 1;
+    showToast(occupiedIds.join(', ') + L(' 已被占用，请重新确认实验对象', ' occupied. Review the selected Offers.'));
+  }
+  abtestAssignSubOfferIds(f);
   const excludeId = f.editingId || null;
   const campOpts = campaignList.map(c => `<option value="${campEsc(c.id)}"${f.campaignId === c.id ? ' selected' : ''}>${campEsc(c.appName)} (${campEsc(c.id)})</option>`).join('');
   const offerOpts = offerList.filter(o => !f.campaignId || o.campaignId === f.campaignId).map(o => {
     const occupied = abtestOfferIsOccupied(o.id, excludeId);
     const sel = f.originalOfferId === o.id ? ' selected' : '';
-    const dis = occupied && f.originalOfferId !== o.id ? ' disabled' : '';
-    const tag = occupied && f.originalOfferId !== o.id ? ' · 已占用' : '';
+    const dis = occupied || (f.scene==='模板测试' && o.placementType==='CTA') ? ' disabled' : '';
+    const tag = occupied ? L(' · 已占用',' · Occupied') : offerListResolveStatusLabel(o)==='正常'?'':' · '+offerListResolveStatusLabel(o);
     return `<option value="${campEsc(o.id)}"${sel}${dis}>${campEsc(o.id)} · ${campEsc(o.region)} · ${campEsc(o.placementType)}${tag}</option>`;
   }).join('');
-  const sceneBanner = f.scene ? `<div class="abtest-offer-sum" style="margin-bottom:14px;background:#f7f8fa;border-color:#ebedf0">
-    <strong style="color:#1d2129">实验场景</strong>：${campEsc(f.scene)}${f.sceneLocked ? ' <span style="color:#86909c;font-size:11px">（编辑时不可修改）</span>' : ''}
-  </div>` : '';
   const isTech = abtestIsTechScene(f.scene);
   const targetSec = isTech
     ? `<div class="abtest-form-sec"><div class="abtest-form-sec-hd">选择测试对象</div>${abtestRenderTechTargetSection(f)}</div>`
@@ -34031,26 +33917,87 @@ function abtestRenderForm() {
     ? (isTech ? abtestRenderTechGroupsBoard() : abtestRenderGroupsBoard())
     : '<div style="font-size:12px;color:#86909c">请先选择实验场景</div>';
   const body = document.getElementById('abtestFormBody');
-  body.innerHTML = `${sceneBanner}
-    <div class="abtest-form-sec">
-      <div class="abtest-form-sec-hd">基本信息</div>
-      <div class="fi-row"><label class="fi-lbl">实验名称 <span class="req">*</span></label><input class="cm-inp fi" id="abtestFName" value="${campEsc(f.name)}" maxlength="80" placeholder="支持中英文、数字与符号"></div>
-      <div class="fi-row"><label class="fi-lbl">描述</label><textarea class="cm-inp fi" id="abtestFDesc" rows="2" placeholder="选填">${campEsc(f.description)}</textarea></div>
-      <div class="fi-row"><label class="fi-lbl">运行时长（天）</label><input class="cm-inp fi" type="number" min="1" max="365" id="abtestFDuration" value="${f.durationDays}"></div>
-    </div>
+  const step=f.step||1;
+  const steps=[L('实验对象','Scope'),L('实验方案','Variants'),L('流量与目标','Traffic & goals'),L('确认启动','Review')];
+  const input=(key,title,type='text',attrs='')=>`<label>${title}<input class="cm-inp" type="${type}" value="${campEsc(String(f[key]))}" ${attrs} data-ax="${key}"></label>`;
+  const select=(key,title,items)=>`<label>${title}<select class="cm-sel" data-ax="${key}">${items.map(([k,v])=>`<option value="${k}" ${f[key]===k?'selected':''}>${v}</option>`).join('')}</select></label>`;
+  const meta=f.originalOfferSnapshot?._meta;
+  const titles=steps.map((label,i)=>`<button class="${step===i+1?'selected':''}" onclick="abtestStep(${i+1})">${i+1}　${label}</button>`).join('');
+  body.innerHTML=`<div class="ax-body"><div class="ax-steps">${titles}</div>
+    <div class="ax-title">${campEsc(f.scene)}　·　${steps[step-1]}</div>
+    <div class="abtest-form-sec" ${step===1?'':'hidden'}>
+    <div class="ax-fields">${input('name',L('实验名称','Name'),'text','maxlength="80" id="abtestFName"')}${input('description',L('实验目的（选填）','Hypothesis (optional)'),'text','maxlength="300"')}</div>
     ${targetSec}
-    <div class="abtest-form-sec" id="abtestGroupsSec">
+    ${meta?`<div class="ax-note">${campEsc(meta.app)} · ${campEsc(meta.region)} · ${campEsc(meta.placement)}　${L('模拟日均点击','Demo daily clicks')} ${abtestVolume(f).toLocaleString()}　${L('基准','Baseline')} CR 0.30%</div>`:''}
+    </div>
+    <div class="abtest-form-sec" id="abtestGroupsSec" ${step===2?'':'hidden'}>
+      <p class="ax-note">${L('仅改变本次测试的配置，其余设置继承原 Offer。下方比例为实验内分配。','Only the tested setting changes. Shares below are within the experiment.')}</p>
       <div id="abtestTestGroupsHost">${groupsHtml}</div>
-    </div>`;
-  const ft = document.getElementById('abtestFormFooter');
-  if (ft) {
-    ft.innerHTML = `<button type="button" class="cm-btn cm-btn-ghost" onclick="abtestCloseForm()">取消</button>
-      <button type="button" class="cm-btn cm-btn-ghost" onclick="abtestSaveForm(true)">暂存</button>
-      <button type="button" class="cm-btn cm-btn-primary" onclick="abtestSaveForm(false)">完成配置</button>`;
+    </div>
+    <div class="abtest-form-sec" ${step===3?'':'hidden'}>
+      <div class="ax-fields">
+      ${input('share',L('参与实验流量 (%)','Enrolled (%)'),'number','min="1" max="100"')}
+      ${input('durationDays',L('运行天数（含暂停）','Days including pauses'),'number','min="1" max="365"')}
+      ${input('schedule',L('定时启动（留空立即启动）','Schedule (blank for now)'),'datetime-local')}
+      ${select('metric',L('主指标 ↑','Primary ↑'),['CR','ER','点击成功率'].map(k=>[k,abtestLabel(k)]))}
+      ${input('lift',L('预期相对提升 (%)','Target lift (%)'),'number','min="0.01" step="0.1"')}
+      ${select('guard',L('保护指标','Guardrail'),['拒绝率','点击成功率'].map(k=>[k,abtestLabel(k)]))}
+      ${input('limit',L('允许恶化上限（百分点）','Max deterioration (pp)'),'number','min="0" max="100" step="0.1"')}
+      ${f.scene==='人群测试'?select('mode',L('实验方式','Method'),[['random',L('稳定设备分流','Stable devices')],['compare',L('人群效果对比','Audience comparison')]]):''}
+      </div><div id="axEstimate"></div>
+    </div>
+    ${step===4?`<div class="abtest-form-sec"><h3>${campEsc(f.name)} · ${f.durationDays} ${L('天','days')} · ${f.schedule||L('立即启动','Start now')}</h3>
+    <p>${campEsc(abtestGetExpOfferIds(f).join(' / '))}　${campEsc(f.description)}</p>${abtestDiff(f)}${abtestEstimate(f)}</div>`:''}
+    <div id="axError" role="alert"></div></div>`;
+  body.oninput=ev=>{
+    const el=ev.target,k=el.dataset.ax;
+    if(!k)return;
+    f[k]=el.type==='number'?(el.value===''?null:Number(el.value)):el.value;
+    if(step===3)document.getElementById('axEstimate').innerHTML=abtestEstimate(f);
+  };
+  if(step===3)document.getElementById('axEstimate').innerHTML=abtestEstimate(f);
+  body.querySelectorAll('[id$="_ratio"]').forEach(el=>el.disabled=f.trafficMode==='avg');
+  document.getElementById('abtestFormFooter').innerHTML=`<button class="cm-btn cm-btn-ghost" onclick="abtestCloseForm()">${L('取消','Cancel')}</button>
+    <button class="cm-btn cm-btn-ghost" onclick="abtestSaveForm(true)">${L('保存草稿','Save draft')}</button>
+    ${step>1?`<button class="cm-btn cm-btn-ghost" onclick="abtestStep(${step-1})">${L('上一步','Back')}</button>`:''}
+    <button class="cm-btn cm-btn-primary" ${step===4&&!abtestCanOperate()?'disabled':''} onclick="${step===4?'abtestSaveForm(false)':'abtestStep('+(step+1)+')'}">${step===4?(f.schedule?L('确认定时','Schedule'):L('确认启动','Start test')):L('下一步','Next')}</button>`;
+}
+function abtestEstimate(f){
+  const share=Math.min(100,Math.max(0,f.share||0)),volume=abtestVolume(f);
+  const rows=[['正常投放',100-share],['对照组',share*(100-abtestTrafficSum(f.testGroups))/100],...f.testGroups.map(g=>[g.groupName,share*g.trafficRatio/100])];
+  const smallest=Math.floor(Math.min(...rows.slice(1).map(([,v])=>v))*volume*(f.durationDays||0)/100);
+  return `<div class="ax-bar">${rows.map(([,v],i)=>`<span style="width:${v}%;background:${['#dbe3ef','#3370ff','#10af90','#8459ee','#ed9b30'][i]||'#66a9ff'}"></span>`).join('')}</div>
+    <div class="ax-grid">${rows.map(([k,v])=>`<div class="ax-cell">${campEsc(abtestLabel(k))}<b>${+v.toFixed(3)}%</b>${Math.round(volume*v/100).toLocaleString()} ${L('点击 / 日','clicks/day')}</div>`).join('')}</div>
+    <p class="ax-note" style="color:${smallest<1000?'#c85a12':'#1664da'}">${L('预计最小组累计点击','Expected smallest group')} ${smallest.toLocaleString()} · ${smallest<1000?L('低于模拟门槛，建议增加流量或延长周期','Below demo threshold. Increase share or duration.'):L('达到演示点击门槛','Demo click threshold met')}</p>
+    <p class="ax-note">${L('按模拟日均点击估算。正常投放不计入对照组。启动后锁定比例，停止后模拟回补 1 分钟。','Based on demo traffic. Regular traffic is excluded. Allocation locks at start. Simulated attribution takes one minute.')}
+    ${f.mode==='compare'?L('不同人群仅比较表现，不判胜。','Descriptive only.'):L('同一设备固定分组，组内策略独立。','Each device stays in one group.')}</p>`;
+}
+function abtestError(msg){
+  const el=document.getElementById('axError');el.textContent=msg;el.scrollIntoView({block:'nearest'});
+}
+function abtestStep(next){
+  const f=_abtestForm;
+  if(!f)return;
+  abtestSyncForm();
+  if(next>(f.step||1)){
+    if(!f.name.trim()||!f.originalOfferId)return abtestError(L('请填写实验名称并选择 Offer','Name and Offer required'));
+    if(next>=3){
+      const err=abtestCheck(f,next===3);
+      if(err)return abtestError(err);
+    }
   }
+  f.step=next;abtestRenderForm();document.getElementById('abtestFormBody').scrollTop=0;
+}
+function abtestSyncForm(){
+  const f=_abtestForm;
+  if((f.step||1)===1&&abtestIsTechScene(f.scene))abtestSyncTechTargetFromDom();
+  if(!abtestIsTechScene(f.scene))f.targetOfferIds=f.originalOfferId?[f.originalOfferId]:[];
+  if(f.step===2){f.testGroups.forEach((g,i)=>abtestSyncGroupConfig(i));abtestSyncTraffic()}
 }
 
 function abtestOnCampaignChange() {
+  if(_abtestForm.name===_abtestForm.originalOfferId+' · '+_abtestForm.scene)_abtestForm.name='';
+  _abtestForm.testGroups=[];
   _abtestForm.campaignId = document.getElementById('abtestFCampaign')?.value || '';
   _abtestForm.originalOfferId = '';
   _abtestForm.originalOfferSnapshot = {};
@@ -34059,22 +34006,23 @@ function abtestOnCampaignChange() {
 
 function abtestOnOfferChange() {
   const oid = document.getElementById('abtestFOffer')?.value || '';
-  const excludeId = _abtestForm.editingId || null;
-  if (oid && abtestOfferIsOccupied(oid, excludeId)) {
-    showToast('该 Offer 已被其他草稿或运行中实验占用，请选择其他 Offer');
-    _abtestForm.originalOfferId = '';
-    _abtestForm.originalOfferSnapshot = {};
+  const f=_abtestForm;
+  const conflict = oid && abtestFindOfferConflict(oid, f.editingId);
+  if (conflict) {
     abtestRenderForm();
-    return;
+    return showToast(abtestOfferConflictMsg(oid, conflict));
   }
+  if(!f.name||f.name===f.originalOfferId+' · '+f.scene) f.name=oid?oid+' · '+f.scene:'';
+  if(oid) f.campaignId=abtestGetOffer(oid).campaignId;
   _abtestForm.originalOfferId = oid;
   _abtestForm.originalOfferSnapshot = oid ? abtestBuildOfferSnapshot(oid) : {};
-  _abtestForm.testGroups = (_abtestForm.testGroups || []).map((g, i) => abtestNormalizeGroup(g, oid, i));
+  f.testGroups=[abtestMakeGroup('组A',50,f.scene)];
   abtestRenderForm();
 }
 
 function abtestSetTrafficMode(mode) {
   _abtestForm.trafficMode = mode;
+  if(mode==='manual') abtestRenderForm();
   if (mode === 'avg') {
     abtestApplyEvenTraffic();
     abtestRenderForm();
@@ -34188,7 +34136,7 @@ function abtestSyncTraffic() {
   if (abtestIsTechScene(_abtestForm?.scene)) abtestSyncTechGroupFields();
   const sum = _abtestForm.testGroups.reduce((a, g) => a + (Number(g.trafficRatio) || 0), 0);
   const ctrl = Math.max(0, 100 - sum);
-  const warn = sum > 100 || sum <= 0;
+  const warn = !!abtestValidateTraffic(_abtestForm.testGroups);
   const frac = abtestTrafficFraction(ctrl);
   const ctrlEl = document.getElementById('abtestCtrlRatioDisplay');
   if (ctrlEl) ctrlEl.innerHTML = `${frac.main}<small>${frac.sub}</small>`;
@@ -34200,45 +34148,8 @@ function abtestSyncTraffic() {
     bar.innerHTML = (avg
       ? `平均分配（含对照组共 ${1 + nTest} 组）：对照组 <strong>${ctrl}%</strong> · 试验组合计 <strong>${sum}%</strong>`
       : `试验组流量合计：<strong>${sum}%</strong> · 对照组：<strong>${ctrl}%</strong>`)
-      + (warn ? ' · 试验组比例总和须大于 0 且不超过 100%' : '');
+      + (warn ? ' · 试验组和对照组均须保留流量' : '');
   }
-}
-
-function abtestCollectForm() {
-  if (!_abtestForm) return null;
-  if (abtestIsTechScene(_abtestForm.scene)) abtestSyncTechTargetFromDom();
-  _abtestForm.testGroups.forEach((_, idx) => abtestSyncGroupConfig(idx));
-  abtestSyncTraffic();
-  const base = {
-    editingId: _abtestForm.editingId,
-    scene: _abtestForm.scene,
-    name: (document.getElementById('abtestFName')?.value || '').trim(),
-    url: '',
-    urlFuzzy: false,
-    description: document.getElementById('abtestFDesc')?.value || '',
-    durationDays: Number(document.getElementById('abtestFDuration')?.value) || 14,
-    campaignId: document.getElementById('abtestFCampaign')?.value || _abtestForm.campaignId || '',
-    originalOfferId: document.getElementById('abtestFOffer')?.value || _abtestForm.originalOfferId || '',
-    originalOfferSnapshot: _abtestForm.originalOfferSnapshot,
-    testGroups: JSON.parse(JSON.stringify(_abtestForm.testGroups)),
-    trafficMode: _abtestForm.trafficMode,
-    audiencePackageId: '',
-    audienceRatio: 0,
-    debugDevices: [],
-    targetAppId: _abtestForm.targetAppId || '',
-    targetOfferIds: [...(_abtestForm.targetOfferIds || [])],
-    offerPickMode: _abtestForm.offerPickMode || 'partial',
-    techStrategyIds: [...(_abtestForm.techStrategyIds || [])],
-    techStrategyId: _abtestForm.techStrategyId || '',
-    techTrafficPercent: _abtestForm.techTrafficPercent,
-    techRegionFilter: _abtestForm.techRegionFilter || '',
-    techCampaignFilter: _abtestForm.techCampaignFilter || '',
-  };
-  if (abtestIsTechScene(_abtestForm.scene)) {
-    base.campaignId = base.originalOfferId ? (abtestGetOffer(base.originalOfferId)?.campaignId || '') : '';
-    abtestApplyTechSaveFields(base);
-  }
-  return base;
 }
 
 function abtestValidate(data) {
@@ -34254,13 +34165,15 @@ function abtestValidate(data) {
       const conflict = abtestFindOfferConflict(oid, data.editingId || null);
       if (conflict) return abtestOfferConflictMsg(oid, conflict);
     }
+    const controls=new Set(ids.map(id=>abtestGetOffer(id)?.techProfileId||'tech_a'));
+    if(controls.size>1)return L('请选择线上技术策略一致的 Offer','Choose Offers with the same live strategy');
     const usedTech = new Set();
     for (let i = 0; i < data.testGroups.length; i++) {
       const g = data.testGroups[i];
       const techId = g.testConfig?.techProfileId || g.testConfig?.techId;
       const gname = g.groupName || `试验组${i + 1}`;
       if (!techId) return `请选择试验组「${gname}」的技术策略`;
-      if (techId === ABTEST_DEFAULT_TECH_PROFILE) return `试验组「${gname}」不能与线上默认策略相同`;
+      if (controls.has(techId)) return `试验组「${gname}」不能与线上默认策略相同`;
       if (usedTech.has(techId)) return `试验组「${gname}」的技术策略不能与其他试验组重复`;
       usedTech.add(techId);
     }
@@ -34302,62 +34215,29 @@ function abtestValidate(data) {
   return abtestValidateTraffic(data.testGroups, false);
 }
 
-function abtestSaveForm(isDraft) {
-  const data = abtestCollectForm();
-  if (!data) return;
-  const err = abtestValidate(data);
-  if (err) { showToast(err); return; }
-  data.testGroups = data.testGroups.map((g, i) => abtestNormalizeGroup(g, data.originalOfferId, i));
-  abtestAssignSubOfferIds(data);
-  abtestApplyTechSaveFields(data);
-  const hasReportTarget = data.originalOfferId || (data.targetOfferIds || []).length;
-  if (data.editingId) {
-    const exp = abtestList.find(e => e.id === data.editingId);
-    if (!exp) return;
-    const { editingId, ...rest } = data;
-    Object.assign(exp, rest, { id: editingId, status: '草稿' });
-    abtestTouchExpMeta(exp, false);
-    abtestAssignSubOfferIds(exp);
-    abtestApplyTechSaveFields(exp);
-    if (hasReportTarget) exp.report = abtestBuildExperimentReport(exp);
-    showToast(isDraft ? '草稿已暂存' : '配置已保存');
-  } else {
-    const newExp = {
-      id: abtestNewId(),
-      name: data.name,
-      scene: data.scene,
-      url: data.url,
-      urlFuzzy: data.urlFuzzy,
-      description: data.description,
-      durationDays: data.durationDays,
-      campaignId: data.campaignId,
-      originalOfferId: data.originalOfferId,
-      originalOfferSnapshot: data.originalOfferSnapshot || abtestBuildOfferSnapshot(data.originalOfferId),
-      testGroups: data.testGroups,
-      trafficMode: data.trafficMode,
-      audiencePackageId: Number(data.audiencePackageId) || data.audiencePackageId,
-      audienceRatio: data.audienceRatio,
-      debugDevices: data.debugDevices,
-      targetAppId: data.targetAppId,
-      targetOfferIds: data.targetOfferIds,
-      offerPickMode: data.offerPickMode,
-      techCampaignFilter: data.techCampaignFilter,
-      techStrategyIds: data.techStrategyIds,
-      techStrategyId: data.techStrategyId,
-      techTrafficPercent: data.techTrafficPercent,
-      status: '草稿',
-      startTime: '',
-    };
-    abtestTouchExpMeta(newExp, true);
-    abtestAssignSubOfferIds(newExp);
-    abtestApplyTechSaveFields(newExp);
-    if (hasReportTarget) newExp.report = abtestBuildExperimentReport(newExp);
-    abtestList.unshift(newExp);
-    showToast(isDraft ? '草稿已创建' : '实验已创建（草稿）');
+function abtestSaveForm(draft){
+  const f=_abtestForm;
+  if(!draft&&!abtestCanOperate())return;
+  if(!f||!(f.editingId?abtestCanOperate():abtestCanCreate()))return;
+  abtestSyncForm();
+  if(!draft){
+    const err=abtestCheck(f);
+    if(err)return abtestError(err);
+    if(f.schedule&&!(Date.parse(f.schedule)>Date.now()))return abtestError(L('请选择未来的启动时间','Choose a future start'));
   }
-  abtestCloseForm();
-  _abtestPage = 1;
-  renderAbtestTable();
+  const old=abtestList.find(x=>x.id===f.editingId);
+  if(old&&old.status!=='草稿')return;
+  const e=old||{id:abtestNewId()};
+  const {editingId,step,...data}=structuredClone(f);
+  Object.assign(e,data,{status:'草稿',name:f.name.trim()||f.scene+L(' 草稿',' draft'),reason:''});
+  abtestTouchExpMeta(e,!old);
+  if(!old)abtestList.unshift(e);
+  delete e.baseline;
+  if(!draft){
+    if(e.schedule){e.baseline=abtestBaseline(e);e.status='待启动';abtestLog(e,L('定时启动','Scheduled'))}
+    else abtestLaunch(e);
+  }
+  abtestCloseForm();abtestResetFilters();abtestRefresh();showToast(e.id+' · '+abtestLabel(e.status));
 }
 
 // ════════════════════════════════════════
